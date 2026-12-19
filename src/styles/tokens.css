@@ -1,0 +1,400 @@
+/*
+ * WoCo designtokens, hentet fra Figma-filen "Design system WoCo".
+ * Navne: Figma "Surface/Action-hover" bliver til --surface-action-hover.
+ *
+ * Collections: Brand (rå værdier) -> Alias -> Mapped (semantisk, light/dark) samt Responsive (kun Mobile i v1).
+ * Brug Mapped-farver (surface, text, border, icon) i UI; Brand og Alias er grundlaget under dem.
+ * Typografi er i rem (Figma-px / 16), så den følger brugerens tekststørrelse.
+ */
+
+:root {
+  /* ==== WoCo - Brand ==== */
+  /* Green */
+  --green-950: #000906;
+  --green-900: #01120c;
+  --green-800: #022517;
+  --green-700: #023723;
+  --green-600: #034a2e;
+  --green-500-default: #045c3a;
+  --green-400: #347b5f;
+  --green-300: #649985;
+  --green-200: #95b8aa;
+  --green-100: #c5d6d0;
+  --green-50: #edf3f1;
+
+  /* Orange */
+  --orange-950: #140907;
+  --orange-900: #28120d;
+  --orange-800: #50241a;
+  --orange-700: #793728;
+  --orange-600: #a14935;
+  --orange-500: #c95b42;
+  --orange-400: #ce7662;
+  --orange-300: #d29081;
+  --orange-200: #d6aaa0;
+  --orange-100: #dac4bf;
+  --orange-50: #dcd1cf;
+
+  /* Blue */
+  --blue-950: #141518;
+  --blue-900: #292a2f;
+  --blue-800: #52535e;
+  --blue-700: #7a7d8d;
+  --blue-600: #a3a6bc;
+  --blue-500: #ccd0eb;
+  --blue-400: #d0d3e9;
+  --blue-300: #d3d6e6;
+  --blue-200: #d8d9e4;
+  --blue-100: #dbdce1;
+  --blue-50: #dcdde0;
+
+  /* Red */
+  --red-950: #170000;
+  --red-900: #2f0000;
+  --red-800: #5e0000;
+  --red-700: #8c0000;
+  --red-600: #bb0000;
+  --red-500: #ea0000;
+  --red-400: #e82d2d;
+  --red-300: #e55959;
+  --red-200: #e39c9c;
+  --red-100: #e1b2b2;
+  --red-50: #dfc8c8;
+
+  /* Foundation */
+  --foundation-white: #ffffff;
+  --foundation-black: #000000;
+
+  /* Grey */
+  --grey-950: #0c0c0c;
+  --grey-900: #191919;
+  --grey-800: #323232;
+  --grey-700: #4a4a4a;
+  --grey-600: #636363;
+  --grey-500: #7c7c7c;
+  --grey-400: #909090;
+  --grey-300: #a3a3a3;
+  --grey-200: #b8b8b8;
+  --grey-100: #cbcbcb;
+  --grey-50: #d4d4d4;
+
+  /* Scale */
+  --scale-0: 0px;
+  --scale-25: 1px;
+  --scale-50: 2px;
+  --scale-100: 4px;
+  --scale-200: 8px;
+  --scale-300: 12px;
+  --scale-400: 16px;
+  --scale-500: 20px;
+  --scale-600: 24px;
+  --scale-700: 32px;
+  --scale-800: 40px;
+  --scale-900: 48px;
+
+  /* ==== WoCo - Alias ==== */
+  /* Primary */
+  --primary-950: var(--green-950);
+  --primary-900: var(--green-900);
+  --primary-800: var(--green-800);
+  --primary-700: var(--green-700);
+  --primary-600: var(--green-600);
+  --primary-500: var(--green-500-default);
+  --primary-400: var(--green-400);
+  --primary-300: var(--green-300);
+  --primary-200: var(--green-200);
+  --primary-100: var(--green-100);
+  --primary-50: var(--green-50);
+
+  /* Neutral */
+  --neutral-950: var(--grey-950);
+  --neutral-900: var(--grey-900);
+  --neutral-800: var(--grey-800);
+  --neutral-700: var(--grey-700);
+  --neutral-600: var(--grey-600);
+  --neutral-500: var(--grey-500);
+  --neutral-400: var(--grey-400);
+  --neutral-300: var(--grey-300);
+  --neutral-200: var(--grey-200);
+  --neutral-100: var(--grey-100);
+  --neutral-50: var(--grey-50);
+
+  /* Error */
+  --error-950: var(--red-950);
+  --error-900: var(--red-900);
+  --error-800: var(--red-800);
+  --error-700: var(--red-700);
+  --error-600: var(--red-600);
+  --error-500: var(--red-500);
+  --error-400: var(--red-400);
+  --error-300: var(--red-300);
+  --error-200: var(--red-200);
+  --error-100: var(--red-100);
+  --error-50: var(--red-50);
+
+  /* DISCOVER */
+  --discover-950: var(--green-950);
+  --discover-900: var(--green-900);
+  --discover-800: var(--green-800);
+  --discover-700: var(--green-700);
+  --discover-600: var(--green-600);
+  --discover-500: var(--green-500-default);
+  --discover-400: var(--green-400);
+  --discover-300: var(--green-300);
+  --discover-200: var(--green-200);
+  --discover-100: var(--green-100);
+  --discover-50: var(--green-50);
+
+  /* HOP */
+  --hop-950: var(--blue-950);
+  --hop-900: var(--blue-900);
+  --hop-800: var(--blue-800);
+  --hop-700: var(--blue-700);
+  --hop-600: var(--blue-600);
+  --hop-500: var(--blue-500);
+  --hop-400: var(--blue-400);
+  --hop-300: var(--blue-300);
+  --hop-200: var(--blue-200);
+  --hop-100: var(--blue-100);
+  --hop-50: var(--blue-50);
+
+  /* Medium */
+  --medium-950: var(--orange-950);
+  --medium-900: var(--orange-900);
+  --medium-800: var(--orange-800);
+  --medium-700: var(--orange-700);
+  --medium-600: var(--orange-600);
+  --medium-500: var(--orange-500);
+  --medium-400: var(--orange-400);
+  --medium-300: var(--orange-300);
+  --medium-200: var(--orange-200);
+  --medium-100: var(--orange-100);
+  --medium-50: var(--orange-50);
+
+  /* Font Family */
+  --font-family-heading: 'Montserrat', sans-serif;
+  --font-family-body: 'Montserrat', sans-serif;
+
+  /* Border width */
+  --border-width-none: 0px;
+  --border-width-sm: 1px;
+  --border-width-lg: 2px;
+  --border-width-xl: 4px;
+  --border-width-md: 1.5px;
+
+  /* Border radius */
+  --border-radius-none: 0px;
+  --border-radius-sm: 1px;
+  --border-radius-md: 2px;
+  --border-radius-lg: 4px;
+  --border-radius-xl: 8px;
+  --border-radius-xxl: 12px;
+  --border-radius-xxxxxxl: 999px;
+
+  /* ==== WoCo - Mapped (Light) ==== */
+  /* Surface */
+  --surface-page: var(--foundation-white);
+  --surface-default: var(--green-50);
+  --surface-action: var(--green-500-default);
+  --surface-action-hover: var(--green-800);
+  --surface-success: var(--green-100);
+  --surface-error: var(--red-100);
+  --surface-warning: var(--orange-100);
+  --surface-information: var(--green-100);
+  --surface-disabled: var(--neutral-50);
+  --surface-action-hover-light: var(--green-100);
+
+  /* Text */
+  --text-heading: var(--neutral-900);
+  --text-body: var(--neutral-700);
+  --text-caption: var(--neutral-600);
+  --text-placeholder: var(--neutral-600);
+  --text-on-action: var(--foundation-white);
+  --text-on-action-hover: var(--foundation-white);
+  --text-action: var(--green-500-default);
+  --text-action-hover: var(--green-800);
+  --text-success: var(--green-500-default);
+  --text-error: var(--red-700);
+  --text-warning: var(--orange-700);
+  --text-information: var(--green-500-default);
+  --text-disabled: var(--neutral-400);
+
+  /* Border */
+  --border-default: var(--green-100);
+  --border-action: var(--green-500-default);
+  --border-action-hover: var(--green-800);
+  --border-success: var(--green-500-default);
+  --border-error: var(--red-500);
+  --border-warning: var(--orange-500);
+  --border-information: var(--green-500-default);
+  --border-disabled: var(--neutral-500);
+  --border-focus: var(--green-500-default);
+  --border-input: var(--green-400);
+
+  /* Icon */
+  --icon-default: var(--neutral-700);
+  --icon-caption: var(--neutral-600);
+  --icon-placeholder: var(--neutral-600);
+  --icon-on-action: var(--foundation-white);
+  --icon-on-action-hover: var(--foundation-white);
+  --icon-action: var(--green-500-default);
+  --icon-action-hover: var(--green-800);
+  --icon-success: var(--green-500-default);
+  --icon-error: var(--red-700);
+  --icon-warning: var(--orange-700);
+  --icon-information: var(--green-500-default);
+  --icon-disabled: var(--neutral-400);
+
+  /* ==== WoCo - Responsive (Mobile) ==== */
+  /* H1 */
+  --h1-font-size: 3rem; /* 48px */
+  --h1-line-height: 3.5rem; /* 56px */
+  --h1-paragraph-spacing: 3rem; /* 48px */
+
+  /* H2 */
+  --h2-font-size: 2rem; /* 32px */
+  --h2-line-height: 2.5rem; /* 40px */
+  --h2-paragraph-spacing: 2.5rem; /* 40px */
+
+  /* H3 */
+  --h3-font-size: 2rem; /* 32px */
+  --h3-line-height: 2.5rem; /* 40px */
+  --h3-paragraph-spacing: 2rem; /* 32px */
+
+  /* H4 */
+  --h4-font-size: 1.5rem; /* 24px */
+  --h4-line-height: 1.875rem; /* 30px */
+  --h4-paragraph-spacing: 1.75rem; /* 28px */
+
+  /* H5 */
+  --h5-font-size: 1.25rem; /* 20px */
+  --h5-line-height: 1.5rem; /* 24px */
+  --h5-paragraph-spacing: 1.5rem; /* 24px */
+
+  /* H6 */
+  --h6-font-size: 1.25rem; /* 20px */
+  --h6-line-height: 1.5rem; /* 24px */
+  --h6-paragraph-spacing: 1.25rem; /* 20px */
+
+  /* Paragraph Large */
+  --paragraph-large-font-size: 1.25rem; /* 20px */
+  --paragraph-large-line-height: 1.5rem; /* 24px */
+  --paragraph-large-paragraph-spacing: 1.25rem; /* 20px */
+
+  /* Paragraph Medium */
+  --paragraph-medium-font-size: 1rem; /* 16px */
+  --paragraph-medium-line-height: 1.5rem; /* 24px */
+  --paragraph-medium-paragraph-spacing: 1rem; /* 16px */
+
+  /* Paragraph Small */
+  --paragraph-small-font-size: 0.875rem; /* 14px */
+  --paragraph-small-line-height: 1rem; /* 16px */
+  --paragraph-small-paragraph-spacing: 0.75rem; /* 12px */
+
+  /* Caption */
+  --caption-font-size: 0.75rem; /* 12px */
+  --caption-line-height: 1rem; /* 16px */
+  --caption-paragraph-spacing: 0.75rem; /* 12px */
+
+  /* Spacing */
+  --spacing-none: 0px;
+  --spacing-sm: 4px;
+  --spacing-md: 6px;
+  --spacing-lg: 8px;
+  --spacing-xl: 12px;
+  --spacing-xxl: 16px;
+
+  /* Padding */
+  --padding-none: 0px;
+  --padding-sm: 4px;
+  --padding-md: 6px;
+  --padding-lg: 8px;
+  --padding-xl: 12px;
+
+  /* ==== Tekststyles: bruges med "font: var(--body-md-regular)" ==== */
+  /* letter-spacing kan ikke ligge i font og har derfor egne tokens */
+  --heading-h1-bold: 700 var(--h1-font-size) / var(--h1-line-height) var(--font-family-heading);
+  --heading-h1-semi-bold: 600 var(--h1-font-size) / var(--h1-line-height) var(--font-family-heading);
+  --heading-h2: 600 var(--h2-font-size) / var(--h2-line-height) var(--font-family-heading);
+  --heading-h3: 600 var(--h3-font-size) / var(--h3-line-height) var(--font-family-heading);
+  --heading-h4: 600 var(--h4-font-size) / var(--h4-line-height) var(--font-family-heading);
+  --heading-h5: 600 var(--h5-font-size) / var(--h5-line-height) var(--font-family-heading);
+  --heading-h6: 600 var(--h6-font-size) / var(--h6-line-height) var(--font-family-heading);
+  --body-lg-regular: 400 var(--paragraph-large-font-size) / var(--paragraph-large-line-height) var(--font-family-body);
+  --body-lg-medium: 500 var(--paragraph-large-font-size) / var(--paragraph-large-line-height) var(--font-family-body);
+  --body-lg-semi-bold: 600 var(--paragraph-large-font-size) / var(--paragraph-large-line-height) var(--font-family-body);
+  --body-md-regular: 400 var(--paragraph-medium-font-size) / var(--paragraph-medium-line-height) var(--font-family-body);
+  --body-md-medium: 500 var(--paragraph-medium-font-size) / var(--paragraph-medium-line-height) var(--font-family-body);
+  --body-md-semi-bold: 600 var(--paragraph-medium-font-size) / var(--paragraph-medium-line-height) var(--font-family-body);
+  --body-md-semi-bold-letter-spacing: 0.005em;
+  --body-sm-regular: 400 var(--paragraph-small-font-size) / var(--paragraph-small-line-height) var(--font-family-body);
+  --body-sm-medium: 500 var(--paragraph-small-font-size) / var(--paragraph-small-line-height) var(--font-family-body);
+  --body-sm-semi-bold: 600 var(--paragraph-small-font-size) / var(--paragraph-small-line-height) var(--font-family-body);
+  --body-caption-regular: 400 var(--caption-font-size) / var(--caption-line-height) var(--font-family-body);
+  --body-caption-regular-letter-spacing: 0.06em;
+  --body-caption-semi-bold: 600 var(--caption-font-size) / var(--caption-line-height) var(--font-family-body);
+  --body-caption-semi-bold-letter-spacing: 0.06em;
+
+  /* ==== Effect styles: bruges med "box-shadow: var(--elevation-low)" ==== */
+  --elevation-low: 0px 2px 8px 0px rgb(0 0 0 / 12%);
+  --elevation-top: 0px -4px 16px 0px rgb(0 0 0 / 15%);
+  --elevation-nav: 0px 4px 4px 0px rgb(0 0 0 / 25%);
+
+  /* ==== Kun i kode, findes ikke i Figma ==== */
+  --app-max-width: 430px;
+}
+
+/* WoCo - Mapped (Dark): kun værdier, der afviger fra Light. Aktiveres med data-theme="dark" på <html>. */
+[data-theme='dark'] {
+  /* Surface */
+  --surface-page: var(--neutral-900);
+  --surface-default: var(--neutral-800);
+  --surface-action: var(--green-300);
+  --surface-action-hover: var(--green-200);
+  --surface-success: var(--green-800);
+  --surface-error: var(--red-800);
+  --surface-warning: var(--orange-800);
+  --surface-information: var(--green-800);
+  --surface-disabled: var(--neutral-600);
+  --surface-action-hover-light: var(--green-800);
+
+  /* Text */
+  --text-heading: var(--neutral-100);
+  --text-body: var(--neutral-300);
+  --text-caption: var(--neutral-300);
+  --text-placeholder: var(--neutral-300);
+  --text-on-action: var(--foundation-black);
+  --text-on-action-hover: var(--foundation-black);
+  --text-action: var(--green-200);
+  --text-action-hover: var(--green-100);
+  --text-success: var(--green-200);
+  --text-error: var(--red-200);
+  --text-warning: var(--orange-300);
+  --text-information: var(--green-200);
+  --text-disabled: var(--neutral-200);
+
+  /* Border */
+  --border-default: var(--green-800);
+  --border-action: var(--green-300);
+  --border-action-hover: var(--green-200);
+  --border-success: var(--green-300);
+  --border-error: var(--red-300);
+  --border-warning: var(--orange-400);
+  --border-information: var(--green-300);
+  --border-focus: var(--green-200);
+  --border-input: var(--green-300);
+
+  /* Icon */
+  --icon-default: var(--neutral-300);
+  --icon-caption: var(--neutral-300);
+  --icon-placeholder: var(--neutral-300);
+  --icon-on-action: var(--foundation-black);
+  --icon-on-action-hover: var(--foundation-black);
+  --icon-action: var(--green-200);
+  --icon-action-hover: var(--green-100);
+  --icon-success: var(--green-200);
+  --icon-error: var(--red-200);
+  --icon-warning: var(--orange-300);
+  --icon-information: var(--green-200);
+  --icon-disabled: var(--neutral-200);
+}

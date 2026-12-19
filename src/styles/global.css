@@ -1,0 +1,10 @@
+/* Appen ligger i en centreret kolonne på skærme, der er bredere end en mobil. */
+body {
+  margin: var(--spacing-none);
+}
+
+#root {
+  max-width: var(--app-max-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+}
