@@ -19,6 +19,7 @@ type DialogProps = {
  * Overlays fra prototypen (Søgning øverst, pop-up i bunden, Filtre i fuld højde).
  * Bygget på <dialog> med showModal(): fokus holdes i dialogen, baggrunden er inaktiv,
  * Esc lukker, og fokus vender tilbage til knappen, der åbnede den.
+ * Et felt med data-autofocus får fokus, når dialogen åbner. Ellers er det lukkeknappen.
  * Der er altid en synlig lukkeknap. Klik uden for dialogen lukker den også.
  */
 export function Dialog({
@@ -36,7 +37,10 @@ export function Dialog({
   useEffect(() => {
     const dialog = ref.current
     if (!dialog) return
-    if (open && !dialog.open) dialog.showModal()
+    if (open && !dialog.open) {
+      dialog.showModal()
+      dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus()
+    }
     if (!open && dialog.open) dialog.close()
   }, [open])
 

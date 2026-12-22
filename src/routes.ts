@@ -4,7 +4,6 @@ import { useSyncExternalStore } from 'react'
 export const routes = {
   list: '#/liste',
   map: '#/kort',
-  search: '#/soegning',
   favorites: '#/favoritter',
   menu: '#/menu',
   chooseCard: '#/vaelg-kort',

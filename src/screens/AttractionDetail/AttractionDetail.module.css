@@ -1,8 +1,4 @@
-/*
- * Attraktionssiden. To flader ligger oven på billedet: "Inkluderet i" og indholdet.
- * Figma bruger ubundne værdier til dem: hjørner på 20 px, #f3f6f4 og en skygge på 0 -3 8.
- * Vi bruger Border radius/XXXL (16 px, som i Dialog), Surface/Default og elevation/top.
- */
+/* Attraktionssiden. To flader ligger oven på billedet: "Inkluderet i" og indholdet. */
 .screen {
   position: relative;
   display: flex;
@@ -44,9 +40,9 @@
   align-items: center;
   gap: var(--spacing-xl);
   padding: var(--spacing-xl) var(--spacing-xl) calc(2 * var(--spacing-xl));
-  border-start-start-radius: var(--border-radius-xxxl);
-  border-start-end-radius: var(--border-radius-xxxl);
-  background-color: var(--surface-default);
+  border-start-start-radius: var(--border-radius-xxxxl);
+  border-start-end-radius: var(--border-radius-xxxxl);
+  background-color: var(--surface-subtle);
 }
 
 .includedLabel {
@@ -80,10 +76,10 @@
   gap: var(--spacing-xxl);
   margin-block-start: calc(-1 * var(--spacing-xl));
   padding-block-end: var(--padding-xl);
-  border-start-start-radius: var(--border-radius-xxxl);
-  border-start-end-radius: var(--border-radius-xxxl);
+  border-start-start-radius: var(--border-radius-xxxxl);
+  border-start-end-radius: var(--border-radius-xxxxl);
   background-color: var(--surface-page);
-  box-shadow: var(--elevation-top);
+  box-shadow: var(--elevation-sheet);
 }
 
 /* Knapper og links må ikke ligge skjult bag handlingslinjen, når de får fokus. */
@@ -101,7 +97,7 @@
 .heading {
   display: flex;
   flex-direction: column-reverse;
-  gap: var(--spacing-md);
+  gap: var(--attraction-page-title-gap);
 }
 
 .category {

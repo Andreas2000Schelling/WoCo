@@ -21,6 +21,7 @@
   --green-200: #95b8aa;
   --green-100: #c5d6d0;
   --green-50: #edf3f1;
+  --green-25: #f3f6f4;
 
   /* Orange */
   --orange-950: #140907;
@@ -190,12 +191,14 @@
   --border-radius-xl: 8px;
   --border-radius-xxl: 12px;
   --border-radius-xxxl: 16px;
+  --border-radius-xxxxl: 20px;
   --border-radius-xxxxxxl: 999px;
 
   /* ==== WoCo - Mapped (Light) ==== */
   /* Surface */
   --surface-page: var(--foundation-white);
   --surface-default: var(--green-50);
+  --surface-subtle: var(--green-25);
   --surface-action: var(--green-500-default);
   --surface-action-hover: var(--green-800);
   --surface-success: var(--green-100);
@@ -320,6 +323,9 @@
   /* Attraction card */
   --attraction-card-gap: 14px;
 
+  /* Attraction page */
+  --attraction-page-title-gap: 10px;
+
   /* List */
   --list-side-padding: 10px;
 
@@ -354,6 +360,7 @@
   /* ==== Effect styles: bruges med "box-shadow: var(--elevation-low)" ==== */
   --elevation-low: 0px 2px 8px 0px rgb(0 0 0 / 12%);
   --elevation-top: 0px -4px 16px 0px rgb(0 0 0 / 15%);
+  --elevation-sheet: 0px -3px 8px 0px rgb(0 0 0 / 12%);
   --elevation-nav: 0px 4px 4px 0px rgb(0 0 0 / 25%);
 
   /* ==== Kun i kode, findes ikke i Figma ==== */
@@ -365,6 +372,7 @@
   /* Surface */
   --surface-page: var(--neutral-900);
   --surface-default: var(--neutral-800);
+  --surface-subtle: var(--neutral-800);
   --surface-action: var(--green-300);
   --surface-action-hover: var(--green-200);
   --surface-success: var(--green-800);

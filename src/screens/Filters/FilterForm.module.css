@@ -1,0 +1,46 @@
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.needs {
+  gap: var(--spacing-lg);
+}
+
+.legend {
+  margin: 0;
+  padding: 0;
+  color: var(--text-heading);
+  font: var(--body-md-semi-bold);
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+  text-transform: uppercase;
+}
+
+/* 48 px høje rækker: boksen (24 px) plus luft. Afstanden mellem dem er Spacing/Sm. */
+.option {
+  margin-block-start: var(--spacing-sm);
+  padding-block: var(--spacing-lg);
+}
+
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  /* 10 px i Figma: Spacing/Sm plus 6 px, som er samme mål som mærkets egen luft. */
+  padding-block-start: calc(var(--spacing-sm) + var(--badge-spacing));
+}
+
+.submit {
+  margin-block-start: auto;
+}

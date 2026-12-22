@@ -1,5 +1,6 @@
 import type { AccessLevel } from '../components/AccessBadge/AccessBadge'
 import type { AccessFeature } from '../components/AccessibilityCard/AccessibilityCard'
+import type { Feature } from './filters'
 import type { Product } from '../components/ProductSwitch/ProductSwitch'
 import danskJoediskMuseum from '../assets/attractions/dansk-joedisk-museum.jpg'
 import kongensHave from '../assets/attractions/kongens-have.jpg'
@@ -43,6 +44,11 @@ export type Attraction = {
   /* Fast demoafstand i meter, indtil appen kender brugerens placering. */
   distance: number
   access: { level: AccessLevel; label: string }
+  /*
+   * Det, vi ved, stedet har. Bruges af filtrene. Listen er ikke fuldstændig: det, der ikke står her, er ukendt.
+   * Trinfrie steder har trinfri indgang. Elevatoren på Dansk Jødisk Museum er nævnt i anmeldelsen.
+   */
+  features: Feature[]
   /* Prototypen har kun det samlede niveau, så detaljerne mangler for alle seks. */
   accessDetails: { features: AccessFeature[]; source: string; lastChecked: string } | null
   /* Lille billede til listen og pins. */
@@ -73,6 +79,7 @@ export const attractions: Attraction[] = [
     coordinates: { lat: 55.674654, lng: 12.565659 },
     distance: 600,
     access: fewSteps,
+    features: [],
     accessDetails: null,
     imageSrc: tivoli,
     heroSrc: tivoliHero,
@@ -105,6 +112,7 @@ export const attractions: Attraction[] = [
     coordinates: { lat: 55.679736, lng: 12.590886 },
     distance: 900,
     access: fewSteps,
+    features: [],
     accessDetails: null,
     imageSrc: nyhavn,
     heroSrc: nyhavnHero,
@@ -124,6 +132,7 @@ export const attractions: Attraction[] = [
     coordinates: { lat: 55.674365, lng: 12.582303 },
     distance: 1400,
     access: stepFree,
+    features: ['step-free-entrance', 'elevator'],
     accessDetails: null,
     imageSrc: danskJoediskMuseum,
     heroSrc: danskJoediskMuseumHero,
@@ -157,6 +166,7 @@ export const attractions: Attraction[] = [
     coordinates: { lat: 55.67471, lng: 12.574355 },
     distance: 1500,
     access: manySteps,
+    features: [],
     accessDetails: null,
     imageSrc: nationalmuseet,
     heroSrc: nationalmuseetHero,
@@ -176,6 +186,7 @@ export const attractions: Attraction[] = [
     coordinates: { lat: 55.685078, lng: 12.579981 },
     distance: 1800,
     access: stepFree,
+    features: ['step-free-entrance'],
     accessDetails: null,
     imageSrc: kongensHave,
     heroSrc: kongensHaveHero,
@@ -196,6 +207,7 @@ export const attractions: Attraction[] = [
     coordinates: { lat: 55.672432, lng: 12.59012 },
     distance: 2000,
     access: stepFree,
+    features: ['step-free-entrance'],
     accessDetails: null,
     /* Pladsholder: prototypen genbruger billedet af Kongens Have. */
     imageSrc: kongensHave,

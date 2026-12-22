@@ -1,0 +1,19 @@
+/* Plads til dialogens lukkeknap (44 px) til højre for feltet. */
+.searchBar {
+  margin-inline-end: calc(2.75rem + var(--spacing-lg));
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding-block-end: var(--spacing-md);
+}
+
+.heading {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--body-md-semi-bold);
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+  text-transform: uppercase;
+}

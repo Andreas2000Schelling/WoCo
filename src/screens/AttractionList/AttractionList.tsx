@@ -1,10 +1,11 @@
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { Button } from '../../components/Button/Button'
 import { AttractionCard } from '../../components/AttractionCard/AttractionCard'
 import { Header } from '../../components/Header/Header'
 import { Navigation } from '../../components/Navigation/Navigation'
 import type { Product } from '../../components/ProductSwitch/ProductSwitch'
 import { ViewSwitch } from '../../components/ViewSwitch/ViewSwitch'
-import { attractions, type AttractionGroup } from '../../data/attractions'
+import type { Attraction, AttractionGroup } from '../../data/attractions'
 import { formatDistance } from '../../data/formatDistance'
 import { products } from '../../data/products'
 import { navigate, routes } from '../../routes'
@@ -29,19 +30,27 @@ function useSavedScroll() {
 type AttractionListProps = {
   product: Product
   onProductChange: (product: Product) => void
+  /* Attraktionerne i kortet, der passer til søgning og filtre, nærmeste først. */
+  results: Attraction[]
+  onSearch: () => void
+  onResetFilters: () => void
 }
 
 /* "02 Kort discover listeform" og "02 Kort hop listeform" fra prototypen. Toppen og navigationen bliver stående, når listen ruller. */
-export function AttractionList({ product, onProductChange }: AttractionListProps) {
+export function AttractionList({
+  product,
+  onProductChange,
+  results,
+  onSearch,
+  onResetFilters,
+}: AttractionListProps) {
+  const titleRef = useRef<HTMLHeadingElement>(null)
   useSavedScroll()
   useEffect(() => {
     document.title = 'Attraktioner – WoCo'
   }, [])
 
   const { title, subtitle, total } = products[product]
-  const results = attractions
-    .filter((attraction) => attraction.products.includes(product))
-    .sort((a, b) => a.distance - b.distance)
 
   return (
     <div className={styles.screen}>
@@ -51,7 +60,7 @@ export function AttractionList({ product, onProductChange }: AttractionListProps
           title={title}
           subtitle={subtitle}
           onSwitchProduct={() => onProductChange(product === 'discover' ? 'hop' : 'discover')}
-          onSearch={() => navigate(routes.search)}
+          onSearch={onSearch}
         />
         <div className={styles.controls}>
           <ViewSwitch value="list" onChange={(view) => view === 'map' && navigate(routes.map)} />
@@ -67,7 +76,27 @@ export function AttractionList({ product, onProductChange }: AttractionListProps
       </div>
 
       <main className={styles.results}>
-        <h1 className="visually-hidden">Attraktioner</h1>
+        <h1 ref={titleRef} tabIndex={-1} className="visually-hidden">
+          Attraktioner
+        </h1>
+        {results.length === 0 && (
+          <div className={styles.empty}>
+            <h2 className={styles.groupTitle}>Ingen attraktioner passer</h2>
+            <p className={styles.emptyText}>
+              Prøv en anden søgning, eller fjern et filter. Vi mangler oplysninger om nogle steder, så de vises ikke her.
+            </p>
+            <Button
+              variant="outline"
+              onClick={() => {
+                onResetFilters()
+                /* Knappen forsvinder, så fokus flyttes til toppen af listen. */
+                titleRef.current?.focus()
+              }}
+            >
+              Nulstil søgning og filtre
+            </Button>
+          </div>
+        )}
         {groups.map((group) => {
           const items = results.filter((attraction) => attraction.group === group)
           if (items.length === 0) return null
