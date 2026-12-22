@@ -29,9 +29,10 @@
 
 .header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-self: stretch;
-  gap: var(--spacing-md);
+  gap: var(--spacing-none) var(--spacing-md);
 }
 
 .name {

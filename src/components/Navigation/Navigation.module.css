@@ -104,6 +104,18 @@
   }
 }
 
+/* Smalle skærme og 400 % zoom (320 px): mindre luft, så navigationen ikke løber ud over kanten. */
+@media (max-width: 22.5rem) {
+  .navigation {
+    gap: var(--spacing-md);
+  }
+
+  .menu {
+    gap: var(--spacing-none);
+    padding-inline: var(--spacing-md);
+  }
+}
+
 @media (forced-colors: active) {
   .menu,
   .card {

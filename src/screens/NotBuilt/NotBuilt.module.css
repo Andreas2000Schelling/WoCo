@@ -1,0 +1,9 @@
+.screen {
+  padding: calc(2 * var(--spacing-xxl)) var(--spacing-xl);
+}
+
+.title {
+  margin: 0 0 var(--spacing-xl);
+  color: var(--text-heading);
+  font: var(--heading-h5);
+}
