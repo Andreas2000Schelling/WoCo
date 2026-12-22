@@ -21,6 +21,30 @@ const cards: { product: Product; name: string; image: string }[] = [
   { product: 'discover', name: 'Discover kort', image: discoverImage },
 ]
 
+/* Linket til anmeldelserne, som man lander ved igen, når man går tilbage. */
+const reviewsLinkId = 'alle-anmeldelser'
+
+/*
+ * Linkets plads på skærmen gemmes i browserens historik, lige før man går til anmeldelserne.
+ * Så gælder den kun, når man går tilbage, og ikke når attraktionen åbnes på ny.
+ */
+function saveReviewsPosition() {
+  const link = document.getElementById(reviewsLinkId)
+  if (link) window.history.replaceState({ reviewsLinkTop: link.getBoundingClientRect().top }, '')
+}
+
+function savedReviewsPosition(): number | null {
+  const top: unknown = window.history.state?.reviewsLinkTop
+  return typeof top === 'number' ? top : null
+}
+
+function restoreReviewsPosition(top: number) {
+  const link = document.getElementById(reviewsLinkId)
+  if (!link) return
+  window.scrollTo(0, window.scrollY + link.getBoundingClientRect().top - top)
+  link.focus({ preventScroll: true })
+}
+
 type AttractionDetailProps = {
   attraction: Attraction
   /* De valgte behov, stedet passer til. */
@@ -34,8 +58,14 @@ export function AttractionDetail({ attraction, needs, favorite, onFavoriteChange
   const { name, category, address, website, food, about, reviews } = attraction
   const titleRef = useRef<HTMLHeadingElement>(null)
 
-  /* Ny skærm: start øverst, og flyt fokus til overskriften, så skærmlæsere hører, hvor man er. */
+  /* Tilbage fra anmeldelserne: land ved linket igen. Ellers en ny skærm: start øverst, og flyt fokus til overskriften, så skærmlæsere hører, hvor man er. */
   useLayoutEffect(() => {
+    const top = savedReviewsPosition()
+    if (top !== null) {
+      /* Venter, til "Læs mere" er på plads i anmeldelsen, fordi knappen flytter linket. Det sker, før siden tegnes. */
+      const frame = requestAnimationFrame(() => restoreReviewsPosition(top))
+      return () => cancelAnimationFrame(frame)
+    }
     window.scrollTo(0, 0)
     titleRef.current?.focus({ preventScroll: true })
   }, [])
@@ -93,7 +123,12 @@ export function AttractionDetail({ attraction, needs, favorite, onFavoriteChange
               <>
                 <ReviewSummary score={reviews.score} count={reviews.count} />
                 <Testimonial {...reviews.items[0]} />
-                <Button href={routes.reviews(attraction.id)} variant="outline">
+                <Button
+                  id={reviewsLinkId}
+                  href={routes.reviews(attraction.id)}
+                  variant="outline"
+                  onClick={saveReviewsPosition}
+                >
                   Se alle anmeldelser
                 </Button>
               </>

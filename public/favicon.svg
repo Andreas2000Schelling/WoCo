@@ -1,0 +1,5 @@
+<!-- Farverne er Green/500 og Foundation/White fra tokens.css. Et favicon kan ikke læse CSS-variabler. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <circle cx="16" cy="16" r="16" fill="#045c3a" />
+  <path d="M7.5 11L12 21.5L16 12L20 21.5L24.5 11" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
