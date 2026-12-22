@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { AccessLevel } from '../AccessBadge/AccessBadge'
 import { AccessSummary } from '../AccessSummary/AccessSummary'
 import styles from './AttractionCard.module.css'
@@ -12,6 +13,8 @@ export type AttractionCardProps = {
   needs?: string[]
   /* Overskriftsniveau afhænger af skærmen. På listen ligger kortene under en sektionsoverskrift. */
   headingLevel?: 2 | 3 | 4
+  /* En knap nederst til højre, f.eks. hjertet på Favoritter. Den ligger oven på kortets link. */
+  action?: ReactNode
   className?: string
 }
 
@@ -29,6 +32,7 @@ export function AttractionCard({
   access,
   needs,
   headingLevel = 3,
+  action,
   className,
 }: AttractionCardProps) {
   const Heading = `h${headingLevel}` as const
@@ -47,8 +51,13 @@ export function AttractionCard({
             {distance}
           </p>
         </div>
-        <p className={styles.category}>{category}</p>
-        <AccessSummary access={access} needs={needs} />
+        <div className={styles.details}>
+          <div className={styles.facts}>
+            <p className={styles.category}>{category}</p>
+            <AccessSummary access={access} needs={needs} />
+          </div>
+          {action && <div className={styles.action}>{action}</div>}
+        </div>
       </div>
     </article>
   )

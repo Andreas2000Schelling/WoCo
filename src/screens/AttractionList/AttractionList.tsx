@@ -11,23 +11,10 @@ import { formatDistance } from '../../data/formatDistance'
 import { mainNavigation } from '../../data/navigation'
 import { products } from '../../data/products'
 import { navigate, routes } from '../../routes'
+import { useSavedScroll } from '../useSavedScroll'
 import styles from './AttractionList.module.css'
 
 const groups: AttractionGroup[] = ['Familie og sjov', 'Kunst og kultur']
-
-/* Listens rulleposition, så man lander samme sted, når man går tilbage fra en attraktion. */
-let savedScroll = 0
-
-function useSavedScroll() {
-  useLayoutEffect(() => {
-    window.scrollTo(0, savedScroll)
-    const save = () => {
-      savedScroll = window.scrollY
-    }
-    window.addEventListener('scroll', save, { passive: true })
-    return () => window.removeEventListener('scroll', save)
-  }, [])
-}
 
 type AttractionListProps = {
   product: Product
@@ -50,7 +37,7 @@ export function AttractionList({
   onResetFilters,
 }: AttractionListProps) {
   const titleRef = useRef<HTMLHeadingElement>(null)
-  useSavedScroll()
+  useSavedScroll('list')
   /* Ny skærm: flyt fokus til overskriften uden at rulle, så skærmlæsere hører, hvor man er. */
   useLayoutEffect(() => {
     titleRef.current?.focus({ preventScroll: true })

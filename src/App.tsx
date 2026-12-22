@@ -3,10 +3,12 @@ import { Dialog } from './components/Dialog/Dialog'
 import type { Product } from './components/ProductSwitch/ProductSwitch'
 import { attractions } from './data/attractions'
 import { matchesFilters, matchesQuery, needTags, noFilters } from './data/filters'
+import { useFavorites } from './data/useFavorites'
 import { navigate, routes, useRoute } from './routes'
 import { AttractionDetail } from './screens/AttractionDetail/AttractionDetail'
 import { AttractionList } from './screens/AttractionList/AttractionList'
 import { ChooseCard } from './screens/ChooseCard/ChooseCard'
+import { Favorites } from './screens/Favorites/Favorites'
 import { FilterForm } from './screens/Filters/FilterForm'
 import { FrontPage } from './screens/FrontPage/FrontPage'
 import { NotBuilt } from './screens/NotBuilt/NotBuilt'
@@ -21,7 +23,7 @@ type Overlay = 'search' | 'filters'
 function App() {
   const route = useRoute()
   const [product, setProduct] = useState<Product>('discover')
-  const [favorites, setFavorites] = useState<string[]>([])
+  const [favorites, changeFavorite] = useFavorites()
   const [filters, setFilters] = useState(noFilters)
   const [query, setQuery] = useState('')
   const [overlay, setOverlay] = useState<Overlay | null>(null)
@@ -29,12 +31,13 @@ function App() {
   /* Lukker kun den dialog, der beder om det, så Søgning kan lukke, mens Filtre åbner. */
   const close = (closing: Overlay) => setOverlay((current) => (current === closing ? null : current))
 
-  const changeFavorite = (id: string, favorite: boolean) =>
-    setFavorites((ids) => (favorite ? [...ids, id] : ids.filter((item) => item !== id)))
-
   if (route === '' || route === routes.home) return <FrontPage />
 
   if (route === routes.chooseCard) return <ChooseCard onShowAttractions={setProduct} />
+
+  if (route === routes.favorites) {
+    return <Favorites favorites={favorites} onFavoriteChange={changeFavorite} needs={filters.needs} />
+  }
 
   if (route === routes.onboarding) {
     return (

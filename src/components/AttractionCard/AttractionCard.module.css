@@ -78,6 +78,28 @@
   font: var(--body-md-medium);
 }
 
+.details {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  align-self: stretch;
+  gap: var(--spacing-md);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  min-inline-size: 0;
+}
+
+/* Over linket, der dækker hele kortet. */
+.action {
+  position: relative;
+  flex-shrink: 0;
+}
+
 .category {
   margin: 0;
   color: var(--text-body);

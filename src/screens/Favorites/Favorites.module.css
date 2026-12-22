@@ -1,0 +1,69 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background-color: var(--surface-page);
+}
+
+/* Toppen har plads til telefonens statuslinje som i Header. */
+.main {
+  flex: 1;
+  padding: calc(2 * var(--spacing-xxl)) var(--spacing-xl) var(--padding-xl);
+}
+
+.title {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h5);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.count {
+  margin: 0;
+  padding-block: var(--spacing-md);
+  color: var(--text-body);
+  font: var(--list-result-count);
+  letter-spacing: var(--list-result-count-letter-spacing);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xl);
+  padding-block-start: var(--spacing-xl);
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-md-regular);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Når et kort eller hjerte får fokus med tastaturet, må det ikke ligge skjult under navigationen. */
+.list a,
+.list button {
+  scroll-margin-block: var(--spacing-xxl) 14rem;
+}
+
+.navigation {
+  position: sticky;
+  z-index: 1;
+  inset-block-end: max(var(--spacing-xxl), env(safe-area-inset-bottom));
+  justify-content: center;
+  /* Kun knapperne kan rammes, så kortene kan trykkes på begge sider af dem. */
+  pointer-events: none;
+}
+
+.navigation > * {
+  pointer-events: auto;
+}
