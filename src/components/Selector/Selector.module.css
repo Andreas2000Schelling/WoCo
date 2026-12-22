@@ -1,0 +1,67 @@
+/* Selector fra designsystemet. Kanten tegnes med box-shadow, så 1 og 2 px ikke flytter layoutet. */
+.selector {
+  --_ring-width: var(--border-width-sm);
+  --_ring-color: var(--border-input);
+
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--padding-md);
+  border-radius: var(--border-radius-xxxxxxl);
+  box-shadow: 0 0 0 var(--_ring-width) var(--_ring-color);
+  color: var(--text-body);
+  font: var(--body-md-medium);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.selector:has(:checked) {
+  --_ring-width: var(--border-width-lg);
+  --_ring-color: var(--surface-action);
+  background-color: var(--surface-success);
+  color: var(--text-heading);
+  font: var(--body-md-semi-bold);
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+}
+
+@media (hover: hover) {
+  .selector:hover {
+    --_ring-color: var(--border-action-hover);
+    background-color: var(--surface-action-hover-light);
+  }
+
+  .selector:has(:checked):hover {
+    --_ring-color: var(--surface-action-hover);
+  }
+}
+
+.selector:has(:focus-visible) {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+.selector:has(:disabled) {
+  --_ring-width: var(--border-width-sm);
+  --_ring-color: var(--border-disabled);
+  background-color: var(--surface-disabled);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selector {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .selector {
+    border: var(--border-width-sm) solid CanvasText;
+  }
+
+  .selector:has(:checked) {
+    border-width: var(--border-width-xl);
+  }
+}

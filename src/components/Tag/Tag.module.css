@@ -1,0 +1,85 @@
+/* Tag fra designsystemet. Kanten tegnes med box-shadow, så skift mellem 1 og 2 px ikke flytter layoutet. */
+.tag {
+  --_ring-width: var(--border-width-sm);
+  --_ring-color: var(--border-default);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: none;
+  border-radius: var(--border-radius-xxxxxxl);
+  box-shadow: 0 0 0 var(--_ring-width) var(--_ring-color);
+  background-color: transparent;
+  color: var(--text-body);
+  font: var(--body-md-medium);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.icon {
+  color: var(--icon-default);
+}
+
+.selected {
+  --_ring-width: var(--border-width-lg);
+  --_ring-color: var(--border-action);
+  background-color: var(--surface-action);
+  color: var(--text-on-action);
+}
+
+.selected .icon {
+  color: var(--icon-on-action);
+}
+
+.tag:focus-visible {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+@media (hover: hover) {
+  .tag:hover {
+    --_ring-color: var(--border-action-hover);
+    background-color: var(--surface-action-hover-light);
+    color: var(--text-action-hover);
+  }
+
+  .tag:hover .icon {
+    color: var(--icon-action-hover);
+  }
+
+  .selected:hover {
+    background-color: var(--surface-action-hover);
+    color: var(--text-on-action);
+  }
+
+  .selected:hover .icon {
+    color: var(--icon-on-action);
+  }
+}
+
+.tag:disabled {
+  --_ring-color: var(--border-disabled);
+  background-color: var(--surface-disabled);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.tag:disabled .icon {
+  color: var(--icon-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tag {
+    border: var(--border-width-sm) solid ButtonText;
+  }
+}

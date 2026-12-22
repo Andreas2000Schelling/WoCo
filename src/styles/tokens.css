@@ -2,7 +2,7 @@
  * WoCo designtokens, hentet fra Figma-filen "Design system WoCo".
  * Navne: Figma "Surface/Action-hover" bliver til --surface-action-hover.
  *
- * Collections: Brand (rå værdier) -> Alias -> Mapped (semantisk, light/dark) samt Responsive (kun Mobile i v1).
+ * Collections: Brand (rå værdier) -> Alias -> Mapped (semantisk, light/dark) samt Responsive (kun Desktop i v1, som prototypen er tegnet med).
  * Brug Mapped-farver (surface, text, border, icon) i UI; Brand og Alias er grundlaget under dem.
  * Typografi er i rem (Figma-px / 16), så den følger brugerens tekststørrelse.
  */
@@ -245,30 +245,30 @@
   --icon-information: var(--green-500-default);
   --icon-disabled: var(--neutral-400);
 
-  /* ==== WoCo - Responsive (Mobile) ==== */
+  /* ==== WoCo - Responsive (Desktop) ==== */
   /* H1 */
-  --h1-font-size: 3rem; /* 48px */
-  --h1-line-height: 3.5rem; /* 56px */
-  --h1-paragraph-spacing: 3rem; /* 48px */
+  --h1-font-size: 3.75rem; /* 60px */
+  --h1-line-height: 4.5rem; /* 72px */
+  --h1-paragraph-spacing: 3.75rem; /* 60px */
 
   /* H2 */
-  --h2-font-size: 2rem; /* 32px */
-  --h2-line-height: 2.5rem; /* 40px */
-  --h2-paragraph-spacing: 2.5rem; /* 40px */
+  --h2-font-size: 3rem; /* 48px */
+  --h2-line-height: 3.5rem; /* 56px */
+  --h2-paragraph-spacing: 3rem; /* 48px */
 
   /* H3 */
-  --h3-font-size: 2rem; /* 32px */
-  --h3-line-height: 2.5rem; /* 40px */
-  --h3-paragraph-spacing: 2rem; /* 32px */
+  --h3-font-size: 2.5rem; /* 40px */
+  --h3-line-height: 3rem; /* 48px */
+  --h3-paragraph-spacing: 2.5rem; /* 40px */
 
   /* H4 */
-  --h4-font-size: 1.5rem; /* 24px */
-  --h4-line-height: 1.875rem; /* 30px */
-  --h4-paragraph-spacing: 1.75rem; /* 28px */
+  --h4-font-size: 2rem; /* 32px */
+  --h4-line-height: 2.5rem; /* 40px */
+  --h4-paragraph-spacing: 2rem; /* 32px */
 
   /* H5 */
-  --h5-font-size: 1.25rem; /* 20px */
-  --h5-line-height: 1.5rem; /* 24px */
+  --h5-font-size: 1.5rem; /* 24px */
+  --h5-line-height: 1.75rem; /* 28px */
   --h5-paragraph-spacing: 1.5rem; /* 24px */
 
   /* H6 */
@@ -283,33 +283,38 @@
 
   /* Paragraph Medium */
   --paragraph-medium-font-size: 1rem; /* 16px */
-  --paragraph-medium-line-height: 1.5rem; /* 24px */
+  --paragraph-medium-line-height: 1.25rem; /* 20px */
   --paragraph-medium-paragraph-spacing: 1rem; /* 16px */
 
   /* Paragraph Small */
-  --paragraph-small-font-size: 0.875rem; /* 14px */
+  --paragraph-small-font-size: 0.75rem; /* 12px */
   --paragraph-small-line-height: 1rem; /* 16px */
   --paragraph-small-paragraph-spacing: 0.75rem; /* 12px */
 
   /* Caption */
-  --caption-font-size: 0.75rem; /* 12px */
-  --caption-line-height: 1rem; /* 16px */
+  --caption-font-size: 0.8125rem; /* 13px */
+  --caption-line-height: 1.125rem; /* 18px */
   --caption-paragraph-spacing: 0.75rem; /* 12px */
 
   /* Spacing */
   --spacing-none: 0px;
   --spacing-sm: 4px;
-  --spacing-md: 6px;
-  --spacing-lg: 8px;
-  --spacing-xl: 12px;
-  --spacing-xxl: 16px;
+  --spacing-md: 8px;
+  --spacing-lg: 12px;
+  --spacing-xl: 16px;
+  --spacing-xxl: 20px;
 
   /* Padding */
   --padding-none: 0px;
-  --padding-sm: 4px;
-  --padding-md: 6px;
-  --padding-lg: 8px;
-  --padding-xl: 12px;
+  --padding-sm: 8px;
+  --padding-md: 12px;
+  --padding-lg: 16px;
+  --padding-xl: 24px;
+
+  /* Badge */
+  --badge-spacing: 6px;
+  --badge-padding-start: 10px;
+  --badge-font-size: 0.875rem; /* 14px */
 
   /* ==== Tekststyles: bruges med "font: var(--body-md-regular)" ==== */
   /* letter-spacing kan ikke ligge i font og har derfor egne tokens */

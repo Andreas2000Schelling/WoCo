@@ -1,0 +1,79 @@
+/* Access badge fra designsystemet: Success, Warning og Error. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--badge-spacing);
+  padding: var(--badge-spacing) var(--spacing-lg) var(--badge-spacing) var(--badge-padding-start);
+  border-radius: var(--border-radius-xxxxxxl);
+  font-family: var(--font-family-body);
+  font-size: var(--badge-font-size);
+  font-weight: 600;
+  line-height: normal;
+}
+
+.success {
+  background-color: var(--surface-success);
+  color: var(--text-success);
+}
+
+.success .icon {
+  color: var(--icon-success);
+}
+
+.warning {
+  background-color: var(--surface-warning);
+  color: var(--text-warning);
+}
+
+.warning .icon {
+  color: var(--icon-warning);
+}
+
+.error {
+  background-color: var(--surface-error);
+  color: var(--text-error);
+}
+
+.error .icon {
+  color: var(--icon-error);
+}
+
+/* Valgbart mærke (Filtre) */
+.selectable {
+  cursor: pointer;
+}
+
+.selectable:has(:checked) {
+  color: var(--text-on-action);
+}
+
+.selectable:has(:checked) .icon {
+  color: var(--icon-on-action);
+}
+
+.success:has(:checked) {
+  background-color: var(--surface-action);
+}
+
+.warning:has(:checked) {
+  background-color: var(--icon-warning);
+}
+
+.error:has(:checked) {
+  background-color: var(--icon-error);
+}
+
+.selectable:has(:focus-visible) {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+@media (forced-colors: active) {
+  .badge {
+    border: var(--border-width-sm) solid CanvasText;
+  }
+
+  .selectable:has(:checked) {
+    border-width: var(--border-width-xl);
+  }
+}

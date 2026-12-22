@@ -1,0 +1,117 @@
+/*
+ * Button fra designsystemet: Default, Outline og Transparent.
+ * Kanten tegnes med box-shadow, så den ligger uden for knappen som i Figma og ikke flytter layoutet.
+ * Pilleform efter beslutning (se CLAUDE.md).
+ */
+.button {
+  --_ring-width: var(--border-width-md);
+  --_ring-color: var(--border-default);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Ubundne værdier i Figma (12 og 16 px). Navnene er valgt, så værdierne passer i Desktop-tilstanden. */
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+  border: none;
+  border-radius: var(--border-radius-xxxxxxl);
+  box-shadow:
+    0 0 0 var(--_ring-width) var(--_ring-color),
+    var(--elevation-low);
+  /* Figmas label har automatisk linjehøjde (20 px), så knappen bliver 52 px høj. */
+  font: var(--body-md-semi-bold);
+  line-height: normal;
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.button:focus-visible {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+/* Default */
+.default {
+  --_ring-width: var(--border-width-sm);
+  --_ring-color: var(--border-action);
+  background-color: var(--surface-action);
+  color: var(--text-on-action);
+}
+
+/* Outline */
+.outline {
+  background-color: var(--foundation-white);
+  color: var(--text-action);
+}
+
+/* Transparent */
+.transparent {
+  background-color: transparent;
+  color: var(--text-action);
+}
+
+/* Hover findes ikke på touch, så den gælder kun for enheder med mus. */
+@media (hover: hover) {
+  .default:hover {
+    --_ring-color: var(--border-action-hover);
+    background-color: var(--primary-600);
+    color: var(--text-on-action-hover);
+  }
+
+  .outline:hover {
+    --_ring-color: var(--border-action-hover);
+    background-color: var(--surface-action-hover-light);
+    color: var(--text-action-hover);
+  }
+
+  .transparent:hover {
+    --_ring-color: var(--border-action-hover);
+    color: var(--text-action-hover);
+  }
+}
+
+/* Active (mens der trykkes) */
+.default:active {
+  --_ring-color: var(--border-action-hover);
+  background-color: var(--surface-action-hover);
+  color: var(--text-on-action-hover);
+}
+
+.outline:active {
+  --_ring-color: var(--border-action-hover);
+  background-color: var(--surface-action-hover);
+  color: var(--text-on-action);
+}
+
+.transparent:active {
+  --_ring-color: var(--border-action-hover);
+  color: var(--text-action-hover);
+}
+
+/* Disabled er ens for alle tre typer. Gælder kun <button>; et link kan ikke være disabled. */
+.button:disabled {
+  --_ring-width: var(--border-width-sm);
+  --_ring-color: var(--border-disabled);
+  background-color: var(--surface-disabled);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+
+/* I Windows' høj kontrast forsvinder box-shadow, så kanten tegnes med en rigtig border. */
+@media (forced-colors: active) {
+  .button {
+    border: var(--border-width-sm) solid ButtonText;
+  }
+}

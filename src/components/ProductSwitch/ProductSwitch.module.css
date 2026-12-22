@@ -1,0 +1,74 @@
+/*
+ * Switch label (Type=Product) og .Switch item (Discover/Hop) fra designsystemet.
+ * Figma har ingen tokens til knoppens og sporets størrelse, så de er regnet ud fra tokens:
+ * knop 40 px = ikon (20 px) + Spacing/XXL, spor 64 px = knop + 2 × Padding/Md.
+ */
+.productSwitch {
+  --_knob: calc(1.25rem + var(--spacing-xxl));
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--padding-none);
+  border: none;
+  border-radius: var(--border-radius-xxxxxxl);
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.track {
+  display: inline-flex;
+  flex-shrink: 0;
+  inline-size: calc(var(--_knob) + 2 * var(--padding-md));
+  block-size: var(--_knob);
+  border-radius: var(--border-radius-xxxxxxl);
+  box-shadow: 0 0 0 var(--border-width-lg) var(--border-default);
+  background-position: center;
+  background-size: cover;
+}
+
+.knob {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--_knob);
+  block-size: var(--_knob);
+  border-radius: var(--border-radius-xxxxxxl);
+  background-color: var(--surface-page);
+  color: var(--icon-action-hover);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+.title {
+  color: var(--text-heading);
+  font: var(--body-md-semi-bold);
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+}
+
+.subtitle {
+  color: var(--text-body);
+  font: var(--body-sm-medium);
+}
+
+.productSwitch:focus-visible {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+@media (hover: hover) {
+  .productSwitch:hover .knob {
+    background-color: var(--surface-action-hover-light);
+  }
+}
+
+@media (forced-colors: active) {
+  .track {
+    border: var(--border-width-sm) solid ButtonText;
+  }
+}

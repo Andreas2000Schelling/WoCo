@@ -1,0 +1,44 @@
+/* Link fra designsystemet: Body/md - Medium, med eller uden understregning, valgfrie ikoner. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  border-radius: var(--border-radius-lg);
+  color: var(--text-action);
+  font: var(--body-md-medium);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.underline .label {
+  text-decoration-line: underline;
+  text-decoration-color: var(--border-action);
+  text-decoration-thickness: var(--border-width-sm);
+  text-underline-offset: var(--spacing-sm);
+}
+
+.icon {
+  color: var(--icon-action-hover);
+}
+
+/* Figma tegner fokus med 1 px. Vi bruger 2 px som på de andre komponenter, så den er tydelig. */
+.link:focus-visible {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--text-action-hover);
+  }
+
+  .underline:hover .label {
+    text-decoration-color: var(--border-action-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

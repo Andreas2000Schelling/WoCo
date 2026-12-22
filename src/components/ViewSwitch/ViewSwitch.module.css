@@ -1,0 +1,91 @@
+/*
+ * Switch label (Type=Map) og .Switch item (Switch map) fra designsystemet.
+ * Hvert felt er 44 × 44: ikonet (20 px) plus Padding/Md på hver side.
+ */
+.switchLabel {
+  --_cell: calc(1.25rem + 2 * var(--padding-md));
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm) var(--spacing-xl);
+  border-radius: var(--border-radius-xxxxxxl);
+  background-color: var(--surface-page);
+  box-shadow: var(--elevation-low);
+}
+
+.label {
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+.track {
+  position: relative;
+  display: flex;
+  border-radius: var(--border-radius-xxxxxxl);
+  box-shadow: 0 0 0 var(--border-width-lg) var(--border-input);
+  background-color: var(--surface-default);
+  transition: background-color 200ms ease;
+}
+
+.track[data-view='list'] {
+  background-color: var(--surface-action);
+}
+
+.knob {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--_cell);
+  block-size: var(--_cell);
+  border-radius: var(--border-radius-xxxxxxl);
+  background-color: var(--surface-page);
+  transition: transform 200ms ease;
+}
+
+.track[data-view='list'] .knob {
+  transform: translateX(100%);
+  background-color: var(--icon-on-action);
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--_cell);
+  block-size: var(--_cell);
+  border-radius: var(--border-radius-xxxxxxl);
+  color: var(--icon-action-hover);
+  cursor: pointer;
+}
+
+.option:has(:checked) {
+  color: var(--icon-action);
+}
+
+.track[data-view='list'] .option:not(:has(:checked)) {
+  color: var(--icon-on-action);
+}
+
+.option:has(:focus-visible) {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .knob {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .track {
+    border: var(--border-width-sm) solid CanvasText;
+  }
+
+  .knob {
+    border: var(--border-width-lg) solid Highlight;
+  }
+}

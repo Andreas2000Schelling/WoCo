@@ -1,0 +1,47 @@
+/* Search bar fra designsystemet: Default og Active (når feltet har fokus). */
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xl) var(--spacing-xxl);
+  border: var(--border-width-sm) solid var(--border-input);
+  border-radius: var(--border-radius-xxxxxxl);
+  background-color: var(--surface-default);
+  transition: background-color 150ms ease;
+}
+
+.searchBar:focus-within {
+  background-color: var(--surface-page);
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--padding-none);
+  border: none;
+  background: none;
+  color: var(--text-heading);
+  font: var(--body-md-medium);
+}
+
+.input::placeholder {
+  color: var(--text-placeholder);
+  opacity: 1;
+}
+
+/* Fokus vises på hele feltet. */
+.input:focus {
+  outline: none;
+}
+
+.icon {
+  color: var(--icon-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchBar {
+    transition: none;
+  }
+}

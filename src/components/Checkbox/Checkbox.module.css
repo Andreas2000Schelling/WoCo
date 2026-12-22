@@ -1,0 +1,84 @@
+/*
+ * .Checkbox_item og Checkbox label fra designsystemet.
+ * Boksen er rund som i Figma. Boksens størrelse er fast geometri: ikonet (20 px) plus Spacing/Sm.
+ * Kanten tegnes med box-shadow uden for boksen som i Figma.
+ */
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  color: var(--text-body);
+  font: var(--body-md-medium);
+  cursor: pointer;
+}
+
+.box {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: calc(1.25rem + var(--spacing-sm));
+  block-size: calc(1.25rem + var(--spacing-sm));
+  border-radius: var(--border-radius-xxxxxxl);
+  box-shadow: 0 0 0 var(--border-width-sm) var(--border-input);
+  background-color: var(--surface-default);
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.check {
+  color: var(--icon-on-action);
+  visibility: hidden;
+}
+
+:checked + .box {
+  box-shadow: 0 0 0 var(--border-width-sm) var(--border-action);
+  background-color: var(--surface-action);
+}
+
+:checked + .box .check {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  label:hover > :not(:checked, :disabled) + .box {
+    box-shadow: 0 0 0 var(--border-width-sm) var(--border-action-hover);
+    background-color: var(--surface-action-hover-light);
+  }
+}
+
+.checkbox :focus-visible + .box {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+:disabled + .box {
+  box-shadow: 0 0 0 var(--border-width-sm) var(--border-disabled);
+  background-color: var(--surface-disabled);
+}
+
+:disabled + .box .check {
+  color: var(--icon-disabled);
+}
+
+.checkbox:has(:disabled) {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .box {
+    border: var(--border-width-sm) solid CanvasText;
+  }
+
+  .check {
+    color: CanvasText;
+  }
+}

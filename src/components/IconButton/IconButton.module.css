@@ -1,0 +1,74 @@
+/*
+ * Button icon fra designsystemet: 44 × 44 (Padding/Md + 20 px ikon), rund, Default, Outline og Transparent.
+ * Kanten tegnes med box-shadow uden for knappen som i Figma.
+ */
+.iconButton {
+  --_ring-color: var(--border-default);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-md);
+  border: none;
+  border-radius: var(--border-radius-xxxxxxl);
+  box-shadow:
+    0 0 0 var(--border-width-md) var(--_ring-color),
+    var(--elevation-low);
+  color: var(--icon-action);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.iconButton:focus-visible {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+.default {
+  --_ring-color: var(--border-action);
+  background-color: var(--surface-action);
+  color: var(--icon-on-action);
+}
+
+.outline {
+  background-color: var(--foundation-white);
+}
+
+.transparent {
+  background-color: transparent;
+}
+
+@media (hover: hover) {
+  .default:hover {
+    --_ring-color: var(--border-action-hover);
+    background-color: var(--surface-action-hover);
+  }
+
+  .outline:hover,
+  .transparent:hover {
+    --_ring-color: var(--border-action-hover);
+    background-color: var(--surface-action-hover-light);
+  }
+}
+
+.iconButton:disabled {
+  --_ring-color: var(--border-disabled);
+  background-color: var(--surface-disabled);
+  color: var(--icon-disabled);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconButton {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .iconButton {
+    border: var(--border-width-sm) solid ButtonText;
+  }
+}

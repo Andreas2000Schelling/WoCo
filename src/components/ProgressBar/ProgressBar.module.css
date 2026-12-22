@@ -1,0 +1,45 @@
+/* Progress bar fra designsystemet: Body/caption over en 8 px høj, rund bjælke. */
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.label {
+  color: var(--text-caption);
+  font: var(--body-caption-regular);
+  letter-spacing: var(--body-caption-regular-letter-spacing);
+  text-transform: uppercase;
+}
+
+.bar {
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: var(--spacing-lg);
+  border: none;
+  border-radius: var(--border-radius-xxxxxxl);
+  overflow: hidden;
+  background-color: var(--surface-action-hover-light);
+  color: var(--surface-action);
+}
+
+.bar::-webkit-progress-bar {
+  background-color: var(--surface-action-hover-light);
+}
+
+.bar::-webkit-progress-value {
+  border-radius: var(--border-radius-xxxxxxl);
+  background-color: var(--surface-action);
+}
+
+.bar::-moz-progress-bar {
+  border-radius: var(--border-radius-xxxxxxl);
+  background-color: var(--surface-action);
+}
+
+@media (forced-colors: active) {
+  .bar {
+    border: var(--border-width-sm) solid CanvasText;
+  }
+}
