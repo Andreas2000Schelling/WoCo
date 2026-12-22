@@ -1,0 +1,160 @@
+/* Kortet fylder skærmen. Toppen og navigationen ligger ovenpå. */
+.screen {
+  position: relative;
+  block-size: 100dvh;
+  overflow: hidden;
+  background-color: var(--surface-page);
+}
+
+.main {
+  position: absolute;
+  inset: 0;
+}
+
+/* MapLibre sætter selv position: relative på elementet. */
+.map {
+  inline-size: 100%;
+  block-size: 100%;
+  isolation: isolate;
+}
+
+.map :global(.maplibregl-canvas):focus-visible {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: calc(-1 * var(--border-width-xl));
+}
+
+.marker {
+  z-index: var(--_order);
+}
+
+/* Den pin, man står på, ligger forrest. */
+.marker:focus-within {
+  z-index: calc(var(--_order) * 2);
+}
+
+/* Toningerne gør toppen og bunden tydelige. Kortet kan betjenes gennem de tomme områder. */
+.top,
+.bottom {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+.top > *,
+.bottom > *,
+.controls > * {
+  pointer-events: auto;
+}
+
+.top {
+  inset-block-start: 0;
+  background-image: linear-gradient(to bottom, var(--overlay-medium) 55%, transparent);
+}
+
+.top .controls {
+  padding: var(--attraction-card-gap) var(--list-side-padding) var(--spacing-lg);
+  pointer-events: none;
+}
+
+.bottom {
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl) var(--spacing-xl) max(var(--spacing-xxl), env(safe-area-inset-bottom));
+  background-image: linear-gradient(to top, var(--overlay-strong), var(--overlay-medium) 40%, transparent);
+}
+
+.bottom .navigation {
+  justify-content: center;
+  pointer-events: none;
+}
+
+.navigation > * {
+  pointer-events: auto;
+}
+
+/* Ikonet er 32 px i Figma, og knappen er 44 px som de andre ikonknapper. */
+.bottom .locate {
+  align-self: flex-start;
+  padding: calc((2.75rem - 2rem) / 2);
+  color: var(--icon-location);
+}
+
+.locate svg {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.locationMessage {
+  margin: 0;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--border-radius-xxl);
+  background-color: var(--surface-page);
+  box-shadow: var(--elevation-low);
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+.locationMessage:empty {
+  position: absolute;
+  padding: 0;
+}
+
+/* Kildeangivelsen skal altid kunne ses. */
+.attribution {
+  margin: 0;
+  padding-inline: var(--spacing-md);
+  border-radius: var(--border-radius-xl);
+  background-color: var(--surface-page);
+  color: var(--text-body);
+  font: var(--body-sm-medium);
+}
+
+.attribution a {
+  color: inherit;
+}
+
+.attribution a:focus-visible {
+  outline: var(--border-width-lg) solid var(--border-focus);
+}
+
+.position {
+  display: block;
+  inline-size: var(--spacing-xl);
+  block-size: var(--spacing-xl);
+  border: var(--border-width-xl) solid var(--foundation-white);
+  border-radius: var(--border-radius-xxxxxxl);
+  background-color: var(--icon-location);
+  box-shadow: var(--elevation-low);
+}
+
+.notice {
+  position: absolute;
+  z-index: 2;
+  inset-inline: var(--spacing-xl);
+  inset-block-start: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius-xxxl);
+  background-color: var(--surface-page);
+  box-shadow: var(--elevation-low);
+  transform: translateY(-50%);
+}
+
+.noticeTitle {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h6);
+}
+
+.noticeText {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-md-regular);
+}

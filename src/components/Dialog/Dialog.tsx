@@ -11,6 +11,8 @@ type DialogProps = {
   title: string
   titleHidden?: boolean
   placement?: DialogPlacement
+  /* Uden luft om indholdet, f.eks. når et billede går helt ud til kanten. */
+  flush?: boolean
   children: ReactNode
   className?: string
 }
@@ -28,6 +30,7 @@ export function Dialog({
   title,
   titleHidden = false,
   placement = 'bottom',
+  flush = false,
   children,
   className,
 }: DialogProps) {
@@ -54,7 +57,7 @@ export function Dialog({
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <div className={styles.content}>
+      <div className={[styles.content, flush && styles.flush].filter(Boolean).join(' ')}>
         <div className={styles.titleRow}>
           <h2 id={titleId} className={titleHidden ? 'visually-hidden' : styles.title}>
             {title}

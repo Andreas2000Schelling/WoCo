@@ -66,6 +66,9 @@
   --foundation-white: #ffffff;
   --foundation-black: #000000;
 
+  /* Location: den blå farve for "her er du" */
+  --location-500: #1947ff;
+
   /* Black alpha */
   --black-alpha-33: rgb(0 0 0 / 33%);
   --black-alpha-60: rgb(0 0 0 / 60%);
@@ -252,6 +255,7 @@
   --icon-warning: var(--orange-700);
   --icon-information: var(--green-500-default);
   --icon-disabled: var(--neutral-400);
+  --icon-location: var(--location-500);
 
   /* Overlay: toning oven på fotos. Ens i lyst og mørkt tema. */
   --overlay-medium: var(--black-alpha-33);

@@ -25,6 +25,10 @@
   padding: var(--spacing-xxl) var(--spacing-xl);
 }
 
+.flush {
+  padding: 0;
+}
+
 .titleRow {
   display: flex;
   justify-content: space-between;

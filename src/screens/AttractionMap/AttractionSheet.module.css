@@ -1,0 +1,67 @@
+/* 34 px luft i bunden i Figma er plads til telefonens kanter. */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+  padding-block-end: max(calc(2 * var(--spacing-xl)), env(safe-area-inset-bottom));
+}
+
+/* Billedet er 184 px højt i Figma (fast geometri). */
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: 11.5rem;
+  object-fit: cover;
+}
+
+.intro,
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding-inline: var(--spacing-xxl);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.category {
+  margin: 0;
+  color: var(--text-caption);
+  font: var(--body-caption-semi-bold);
+  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
+  text-transform: uppercase;
+}
+
+/* 24 px i prototypen, som er H5 med Desktop-tokens. */
+.name {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h5);
+}
+
+.text {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-md-regular);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding-inline: var(--spacing-xxl);
+}
+
+.directions {
+  flex: 1;
+}
+
+/* Lige så høj som knappen ved siden af: 52 px. */
+.actions .favorite {
+  padding: var(--spacing-xl);
+}

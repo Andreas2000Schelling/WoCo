@@ -10,6 +10,7 @@ import type { Product } from '../../components/ProductSwitch/ProductSwitch'
 import { ReviewSummary } from '../../components/ReviewSummary/ReviewSummary'
 import { Testimonial } from '../../components/Testimonial/Testimonial'
 import type { Attraction } from '../../data/attractions'
+import { directionsUrl } from '../../data/directionsUrl'
 import { formatDistance } from '../../data/formatDistance'
 import { goBack, routes } from '../../routes'
 import styles from './AttractionDetail.module.css'
@@ -129,11 +130,6 @@ export function AttractionDetail({ attraction, needs, favorite, onFavoriteChange
       </ActionBar>
     </div>
   )
-}
-
-/* Rutevejledning i Google Maps. På mobil åbner linket appen, hvis den er installeret. */
-function directionsUrl({ coordinates }: Attraction) {
-  return `https://www.google.com/maps/dir/?api=1&destination=${coordinates.lat},${coordinates.lng}`
 }
 
 function InfoRow({ icon, label, children }: { icon: IconName; label: string; children: ReactNode }) {

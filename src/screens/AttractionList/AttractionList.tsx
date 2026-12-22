@@ -8,6 +8,7 @@ import { ViewSwitch } from '../../components/ViewSwitch/ViewSwitch'
 import type { Attraction, AttractionGroup } from '../../data/attractions'
 import { needTags, type Need } from '../../data/filters'
 import { formatDistance } from '../../data/formatDistance'
+import { mainNavigation } from '../../data/navigation'
 import { products } from '../../data/products'
 import { navigate, routes } from '../../routes'
 import styles from './AttractionList.module.css'
@@ -131,15 +132,7 @@ export function AttractionList({
         })}
       </main>
 
-      <Navigation
-        className={styles.navigation}
-        items={[
-          { label: 'Attraktioner', icon: 'attractions', href: routes.list, current: true },
-          { label: 'Favoritter', icon: 'heart', href: routes.favorites },
-          { label: 'Menu', icon: 'burger-menu', href: routes.menu },
-        ]}
-        card={{ label: 'DIT KORT', href: routes.chooseCard, active: true }}
-      />
+      <Navigation className={styles.navigation} {...mainNavigation(routes.list)} />
     </div>
   )
 }

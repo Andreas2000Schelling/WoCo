@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Dialog } from './components/Dialog/Dialog'
 import type { Product } from './components/ProductSwitch/ProductSwitch'
 import { attractions } from './data/attractions'
@@ -13,6 +13,9 @@ import { NotBuilt } from './screens/NotBuilt/NotBuilt'
 import { Onboarding } from './screens/Onboarding/Onboarding'
 import { Search } from './screens/Search/Search'
 
+/* Kortet hentes først, når det skal bruges, fordi MapLibre fylder meget. */
+const AttractionMap = lazy(() => import('./screens/AttractionMap/AttractionMap'))
+
 type Overlay = 'search' | 'filters'
 
 function App() {
@@ -26,25 +29,27 @@ function App() {
   /* Lukker kun den dialog, der beder om det, så Søgning kan lukke, mens Filtre åbner. */
   const close = (closing: Overlay) => setOverlay((current) => (current === closing ? null : current))
 
+  const changeFavorite = (id: string, favorite: boolean) =>
+    setFavorites((ids) => (favorite ? [...ids, id] : ids.filter((item) => item !== id)))
+
   if (route === '' || route === routes.home) return <FrontPage />
 
   if (route === routes.chooseCard) return <ChooseCard onShowAttractions={setProduct} />
 
-  /* Onboarding fører til listen, indtil kortet er bygget. */
   if (route === routes.onboarding) {
     return (
       <Onboarding
         needs={filters.needs}
         onSubmit={(needs) => {
           setFilters({ ...filters, needs })
-          navigate(routes.list)
+          navigate(routes.map)
         }}
-        nextHref={routes.list}
+        nextHref={routes.map}
       />
     )
   }
 
-  if (route === routes.list) {
+  if (route === routes.list || route === routes.map) {
     const results = attractions
       .filter(
         (attraction) =>
@@ -54,19 +59,28 @@ function App() {
       )
       .sort((a, b) => a.distance - b.distance)
 
+    /* Listen og kortet er to visninger af de samme resultater. */
+    const viewProps = {
+      product,
+      onProductChange: setProduct,
+      results,
+      needs: filters.needs,
+      onSearch: () => setOverlay('search'),
+      onResetFilters: () => {
+        setFilters(noFilters)
+        setQuery('')
+      },
+    }
+
     return (
       <>
-        <AttractionList
-          product={product}
-          onProductChange={setProduct}
-          results={results}
-          needs={filters.needs}
-          onSearch={() => setOverlay('search')}
-          onResetFilters={() => {
-            setFilters(noFilters)
-            setQuery('')
-          }}
-        />
+        {route === routes.map ? (
+          <Suspense fallback={<p role="status">Henter kortet …</p>}>
+            <AttractionMap {...viewProps} favorites={favorites} onFavoriteChange={changeFavorite} />
+          </Suspense>
+        ) : (
+          <AttractionList {...viewProps} />
+        )}
         <Dialog
           open={overlay === 'search'}
           onClose={() => close('search')}
@@ -109,9 +123,7 @@ function App() {
         attraction={attraction}
         needs={needTags(attraction, filters.needs)}
         favorite={favorites.includes(attraction.id)}
-        onFavoriteChange={(favorite) =>
-          setFavorites((ids) => (favorite ? [...ids, attraction.id] : ids.filter((id) => id !== attraction.id)))
-        }
+        onFavoriteChange={(favorite) => changeFavorite(attraction.id, favorite)}
       />
     )
   }
