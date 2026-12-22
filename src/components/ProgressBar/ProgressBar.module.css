@@ -7,16 +7,15 @@
 
 .label {
   color: var(--text-caption);
-  font: var(--body-caption-regular);
-  letter-spacing: var(--body-caption-regular-letter-spacing);
-  text-transform: uppercase;
+  font: var(--body-caption-semi-bold);
+  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
 }
 
 .bar {
   appearance: none;
   display: block;
   inline-size: 100%;
-  block-size: var(--spacing-lg);
+  block-size: var(--spacing-md);
   border: none;
   border-radius: var(--border-radius-xxxxxxl);
   overflow: hidden;

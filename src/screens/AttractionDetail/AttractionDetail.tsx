@@ -22,12 +22,14 @@ const cards: { product: Product; name: string; image: string }[] = [
 
 type AttractionDetailProps = {
   attraction: Attraction
+  /* De valgte behov, stedet passer til. */
+  needs: string[]
   favorite: boolean
   onFavoriteChange: (favorite: boolean) => void
 }
 
 /* "04 Attraktion" og "05 Attraktion" fra prototypen. */
-export function AttractionDetail({ attraction, favorite, onFavoriteChange }: AttractionDetailProps) {
+export function AttractionDetail({ attraction, needs, favorite, onFavoriteChange }: AttractionDetailProps) {
   const { name, category, address, website, food, about, reviews } = attraction
   const titleRef = useRef<HTMLHeadingElement>(null)
 
@@ -85,7 +87,7 @@ export function AttractionDetail({ attraction, favorite, onFavoriteChange }: Att
             </ul>
           </div>
 
-          <AccessibilityCard access={attraction.access} details={attraction.accessDetails}>
+          <AccessibilityCard access={attraction.access} needs={needs} details={attraction.accessDetails}>
             {reviews ? (
               <>
                 <ReviewSummary score={reviews.score} count={reviews.count} />

@@ -1,4 +1,5 @@
-import { AccessBadge, type AccessLevel } from '../AccessBadge/AccessBadge'
+import type { AccessLevel } from '../AccessBadge/AccessBadge'
+import { AccessSummary } from '../AccessSummary/AccessSummary'
 import styles from './AttractionCard.module.css'
 
 export type AttractionCardProps = {
@@ -8,6 +9,7 @@ export type AttractionCardProps = {
   distance: string
   imageSrc: string
   access: { level: AccessLevel; label: string }
+  needs?: string[]
   /* Overskriftsniveau afhænger af skærmen. På listen ligger kortene under en sektionsoverskrift. */
   headingLevel?: 2 | 3 | 4
   className?: string
@@ -16,7 +18,7 @@ export type AttractionCardProps = {
 /*
  * Attraction card fra designsystemet. Hele kortet kan trykkes, men der er kun ét link: navnet.
  * Linket strækkes over kortet med CSS, så skærmlæsere ikke møder flere links eller knapper i ét kort.
- * Mærket er statisk her (ikke klikbart).
+ * Mærkerne er statiske her (ikke klikbare).
  */
 export function AttractionCard({
   name,
@@ -25,6 +27,7 @@ export function AttractionCard({
   distance,
   imageSrc,
   access,
+  needs,
   headingLevel = 3,
   className,
 }: AttractionCardProps) {
@@ -45,7 +48,7 @@ export function AttractionCard({
           </p>
         </div>
         <p className={styles.category}>{category}</p>
-        <AccessBadge level={access.level} label={access.label} />
+        <AccessSummary access={access} needs={needs} />
       </div>
     </article>
   )

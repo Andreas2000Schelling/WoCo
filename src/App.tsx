@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { Dialog } from './components/Dialog/Dialog'
 import type { Product } from './components/ProductSwitch/ProductSwitch'
 import { attractions } from './data/attractions'
-import { matchesFilters, matchesQuery, noFilters } from './data/filters'
-import { routes, useRoute } from './routes'
+import { matchesFilters, matchesQuery, needTags, noFilters } from './data/filters'
+import { navigate, routes, useRoute } from './routes'
 import { AttractionDetail } from './screens/AttractionDetail/AttractionDetail'
 import { AttractionList } from './screens/AttractionList/AttractionList'
 import { FilterForm } from './screens/Filters/FilterForm'
 import { NotBuilt } from './screens/NotBuilt/NotBuilt'
+import { Onboarding } from './screens/Onboarding/Onboarding'
 import { Search } from './screens/Search/Search'
 
 type Overlay = 'search' | 'filters'
@@ -23,8 +24,21 @@ function App() {
   /* Lukker kun den dialog, der beder om det, så Søgning kan lukke, mens Filtre åbner. */
   const close = (closing: Overlay) => setOverlay((current) => (current === closing ? null : current))
 
-  /* Listen er startskærm, indtil forsiden er bygget. */
-  if (route === '' || route === routes.list) {
+  /* Onboarding er startskærm, indtil forsiden er bygget. Den fører til listen, indtil kortet er bygget. */
+  if (route === '' || route === routes.onboarding) {
+    return (
+      <Onboarding
+        needs={filters.needs}
+        onSubmit={(needs) => {
+          setFilters({ ...filters, needs })
+          navigate(routes.list)
+        }}
+        nextHref={routes.list}
+      />
+    )
+  }
+
+  if (route === routes.list) {
     const results = attractions
       .filter(
         (attraction) =>
@@ -40,6 +54,7 @@ function App() {
           product={product}
           onProductChange={setProduct}
           results={results}
+          needs={filters.needs}
           onSearch={() => setOverlay('search')}
           onResetFilters={() => {
             setFilters(noFilters)
@@ -86,6 +101,7 @@ function App() {
       <AttractionDetail
         key={attraction.id}
         attraction={attraction}
+        needs={needTags(attraction, filters.needs)}
         favorite={favorites.includes(attraction.id)}
         onFavoriteChange={(favorite) =>
           setFavorites((ids) => (favorite ? [...ids, attraction.id] : ids.filter((id) => id !== attraction.id)))

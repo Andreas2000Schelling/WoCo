@@ -326,6 +326,11 @@
   /* Attraction page */
   --attraction-page-title-gap: 10px;
 
+  /* Onboarding */
+  --onboarding-padding-top: 56px;
+  --onboarding-padding-bottom: 40px;
+  --onboarding-title-gap: 10px;
+
   /* List */
   --list-side-padding: 10px;
 

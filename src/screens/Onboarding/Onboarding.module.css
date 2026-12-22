@@ -1,0 +1,71 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-xl);
+  box-sizing: border-box;
+  min-block-size: 100dvh;
+  padding: var(--onboarding-padding-top) var(--padding-xl) var(--onboarding-padding-bottom);
+  background-color: var(--surface-page);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--onboarding-title-gap);
+}
+
+/* 32/40 px i prototypen, som er H4 med Desktop-tokens. */
+.title {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h4);
+}
+
+/* Overskriften får kun fokus fra koden og kan ikke betjenes, så den har ingen fokusramme. */
+.title:focus {
+  outline: none;
+}
+
+.intro {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-md-regular);
+}
+
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--padding-xl);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+/* En legend følger ikke fieldsettets gap, så afstanden ligger på den selv. */
+.legend {
+  margin-block-end: var(--spacing-xl);
+  padding: 0;
+  color: var(--text-body);
+  font: var(--body-caption-semi-bold);
+  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
+}
+
+/* Knapperne ligger nederst på skærmen, når der er plads. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-xl);
+  margin-block-start: auto;
+}
+
+.skip {
+  align-self: center;
+}

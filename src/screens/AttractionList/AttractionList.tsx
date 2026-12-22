@@ -6,6 +6,7 @@ import { Navigation } from '../../components/Navigation/Navigation'
 import type { Product } from '../../components/ProductSwitch/ProductSwitch'
 import { ViewSwitch } from '../../components/ViewSwitch/ViewSwitch'
 import type { Attraction, AttractionGroup } from '../../data/attractions'
+import { needTags, type Need } from '../../data/filters'
 import { formatDistance } from '../../data/formatDistance'
 import { products } from '../../data/products'
 import { navigate, routes } from '../../routes'
@@ -32,6 +33,8 @@ type AttractionListProps = {
   onProductChange: (product: Product) => void
   /* Attraktionerne i kortet, der passer til søgning og filtre, nærmeste først. */
   results: Attraction[]
+  /* De valgte behov, som vises på kortene. */
+  needs: Need[]
   onSearch: () => void
   onResetFilters: () => void
 }
@@ -41,11 +44,16 @@ export function AttractionList({
   product,
   onProductChange,
   results,
+  needs,
   onSearch,
   onResetFilters,
 }: AttractionListProps) {
   const titleRef = useRef<HTMLHeadingElement>(null)
   useSavedScroll()
+  /* Ny skærm: flyt fokus til overskriften uden at rulle, så skærmlæsere hører, hvor man er. */
+  useLayoutEffect(() => {
+    titleRef.current?.focus({ preventScroll: true })
+  }, [])
   useEffect(() => {
     document.title = 'Attraktioner – WoCo'
   }, [])
@@ -113,6 +121,7 @@ export function AttractionList({
                       distance={formatDistance(attraction.distance)}
                       imageSrc={attraction.imageSrc}
                       access={attraction.access}
+                      needs={needTags(attraction, needs)}
                     />
                   </li>
                 ))}

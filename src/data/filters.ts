@@ -46,18 +46,34 @@ export function toggle<Value>(values: Value[], value: Value) {
 }
 
 /*
+ * Et handicaptoilet skal findes på stedet. Kørestol passer kun til trinfrie steder.
+ * De andre behov passer til alle steder undtagen dem med mange trin.
+ */
+function meetsNeed({ access, features }: Attraction, need: Need) {
+  if (need === 'accessible-toilet') return features.includes('accessible-toilet')
+  if (need === 'wheelchair') return access.level === 'success'
+  return access.level !== 'error'
+}
+
+/* Mærkerne på en attraktion: de valgte behov, som stedet passer til. */
+export function needTags(attraction: Attraction, needs: Need[]) {
+  return needOptions
+    .filter(({ value }) => needs.includes(value) && meetsNeed(attraction, value))
+    .map(({ tag }) => tag)
+}
+
+/*
  * Et sted vises, når det passer til alle grupper:
- * - Behov: et handicaptoilet skal findes. De andre behov skjuler steder med mange trin,
- *   medmindre man selv har valgt niveauer under "Hele attraktionen".
+ * - Behov: stedet skal passe til alle de valgte.
  * - Indgang og faciliteter: stedet skal have alt det valgte. Ukendt tæller som nej.
  * - Niveauer: stedet skal have et af de valgte.
  */
-export function matchesFilters({ access, features }: Attraction, { needs, features: wanted, levels }: Filters) {
-  if (needs.includes('accessible-toilet') && !features.includes('accessible-toilet')) return false
-  if (!wanted.every((feature) => features.includes(feature))) return false
-  if (levels.length > 0) return levels.includes(access.level)
-  const avoidsSteps = needs.some((need) => need !== 'accessible-toilet')
-  return !(avoidsSteps && access.level === 'error')
+export function matchesFilters(attraction: Attraction, { needs, features, levels }: Filters) {
+  return (
+    needs.every((need) => meetsNeed(attraction, need)) &&
+    features.every((feature) => attraction.features.includes(feature)) &&
+    (levels.length === 0 || levels.includes(attraction.access.level))
+  )
 }
 
 /* Søger i navn og kategori. */

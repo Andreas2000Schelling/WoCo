@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from 'react'
-import { AccessBadge, type AccessLevel } from '../AccessBadge/AccessBadge'
+import type { AccessLevel } from '../AccessBadge/AccessBadge'
+import { AccessSummary } from '../AccessSummary/AccessSummary'
 import { Icon } from '../Icon/Icon'
 import { IconButton } from '../IconButton/IconButton'
 import styles from './AccessibilityCard.module.css'
@@ -15,6 +16,7 @@ const featureIcon = { success: 'success', warning: 'warning', error: 'error' } a
 type AccessibilityCardProps = {
   title?: string
   access: { level: AccessLevel; label: string }
+  needs?: string[]
   /* Uden detaljer (null) viser kortet en pladsholder, når det foldes ud. */
   details: { features: AccessFeature[]; source: string; lastChecked: string } | null
   headingLevel?: 2 | 3
@@ -31,6 +33,7 @@ type AccessibilityCardProps = {
 export function AccessibilityCard({
   title = 'Tilgængelighed',
   access,
+  needs,
   details,
   headingLevel = 2,
   children,
@@ -49,7 +52,7 @@ export function AccessibilityCard({
           <Heading id={titleId} className={styles.title}>
             {title}
           </Heading>
-          <AccessBadge level={access.level} label={access.label} />
+          <AccessSummary access={access} needs={needs} />
         </div>
         <IconButton
           label={`Detaljer om ${title.toLowerCase()}`}

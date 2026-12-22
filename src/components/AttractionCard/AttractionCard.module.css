@@ -4,7 +4,7 @@
 .card {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--attraction-card-gap);
   padding-block: var(--padding-md);
   border-block-end: var(--border-width-sm) solid var(--border-default);
