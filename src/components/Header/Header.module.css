@@ -1,0 +1,15 @@
+/*
+ * Header fra designsystemet. Figma bruger en ubundet hvid flade; vi bruger Surface/Page.
+ * Toppen har plads til telefonens statuslinje (40 px i Figma = 2 × Spacing/XXL).
+ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: calc(2 * var(--spacing-xxl)) var(--spacing-xl) var(--spacing-xl);
+  border-end-start-radius: var(--border-radius-xxxl);
+  border-end-end-radius: var(--border-radius-xxxl);
+  background-color: var(--surface-page);
+  box-shadow: var(--elevation-top);
+}
