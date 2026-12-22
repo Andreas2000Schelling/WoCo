@@ -1,0 +1,33 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: var(--padding-xl);
+  overflow: hidden;
+  background: var(--surface-default);
+}
+
+.phone {
+  box-sizing: content-box;
+  inline-size: var(--phone-screen-width);
+  block-size: var(--phone-screen-height);
+  padding: var(--phone-bezel);
+  border-radius: calc(var(--phone-screen-radius) + var(--phone-bezel));
+  background: var(--neutral-950);
+  box-shadow: var(--phone-shadow);
+}
+
+.screen {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  border-radius: var(--phone-screen-radius);
+  background: var(--surface-page);
+}
+
+/* En telefon har ingen fast rullebjælke. Man kan stadig scrolle med mus, pegefelt og tastatur. */
+.inside {
+  scrollbar-width: none;
+}
