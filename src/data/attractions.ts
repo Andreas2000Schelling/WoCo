@@ -27,7 +27,8 @@ export type Review = {
   name: string
   rating: number
   role: string
-  date: string
+  /* Anmeldelserne fra 2024-prototypen har ingen dato. */
+  date: string | null
   text: string
 }
 
@@ -61,7 +62,11 @@ export type Attraction = {
   food: string | null
   openingHours: string | null
   about: { title: string; text: string | null }
-  reviews: { score: number; count: number; highlight: Review } | null
+  /*
+   * Den første i items er den, der fremhæves på attraktionssiden. count er prototypens tal og kan være større end items.
+   * Tivolis tekster er fra 2024-prototypen. Jonas og Oliver havde 2 stjerner, som ikke passede til deres tekst.
+   */
+  reviews: { score: number; count: number; items: [Review, ...Review[]] } | null
 }
 
 const stepFree = { level: 'success', label: 'Trinfri' } as const
@@ -94,13 +99,43 @@ export const attractions: Attraction[] = [
     reviews: {
       score: 3.5,
       count: 12,
-      highlight: {
-        name: 'Mathilde',
-        rating: 4,
-        role: 'Kørestolsbruger',
-        date: '3 uger siden',
-        text: 'Som kørestolsbruger var min oplevelse god. Parken er generelt tilgængelig, og personalet var hjælpsomt.....',
-      },
+      items: [
+        {
+          name: 'Mathilde',
+          rating: 4,
+          role: 'Kørestolsbruger',
+          date: '3 uger siden',
+          text: 'Som kørestolsbruger var min oplevelse god. Parken er generelt tilgængelig, og personalet var hjælpsomt. Dog kunne nogle områder være mere kørestolsvenlige. Alt i alt en dejlig oplevelse med plads til små forbedringer.',
+        },
+        {
+          name: 'Emma Kristiansen',
+          rating: 3,
+          role: 'Gangbesværet',
+          date: null,
+          text: 'Tivoli er smukt, men som gangbesværet var det en blandet oplevelse. Nogle stier er lette at gå på, men flere områder er svære at nå, og der mangler siddepladser. Personalet var venligt, men tilgængeligheden kan forbedres.',
+        },
+        {
+          name: 'Jonas Petersen',
+          rating: 5,
+          role: 'Lettere funktionsnedsat',
+          date: null,
+          text: 'Jeg er lettere funktionsnedsat og havde en fantastisk oplevelse. Parken er nem at komme rundt i, og personalet var meget hjælpsomt. En skøn dag med god tilgængelighed!',
+        },
+        {
+          name: 'Sofie Andersen',
+          rating: 3,
+          role: 'Gangbesværet og kørestolsbruger',
+          date: null,
+          text: 'Som gangbesværet og kørestolsbruger havde vi en god oplevelse i Tivoli. Brede stier og ramper gjorde det nemt at komme rundt, og personalet var hjælpsomme. Nogle forlystelser krævede lidt ekstra planlægning, men alt i alt en dejlig dag med plads til forbedringer!',
+        },
+        {
+          name: 'Oliver Hansen',
+          rating: 5,
+          role: 'Gangbesværet',
+          date: null,
+          text: 'Som gangbesværet havde jeg en fantastisk oplevelse i Tivoli! Der var brede stier, venligt personale og gode hvilepladser. Det var let at komme rundt, og jeg følte mig godt taget hånd om. En perfekt dag, som jeg gerne vil gentage!',
+        },
+      ],
     },
   },
   {
@@ -148,13 +183,15 @@ export const attractions: Attraction[] = [
     reviews: {
       score: 4.9,
       count: 8,
-      highlight: {
-        name: 'Anders',
-        rating: 4,
-        role: 'Barnevogn',
-        date: '1 måned siden',
-        text: 'Museet er indrettet godt hvis man har barnevogn med. Der er tilmed elevator til at bevæge sig imellem etager.....',
-      },
+      items: [
+        {
+          name: 'Anders',
+          rating: 4,
+          role: 'Barnevogn',
+          date: '1 måned siden',
+          text: 'Museet er indrettet godt hvis man har barnevogn med. Der er tilmed elevator til at bevæge sig imellem etager.....',
+        },
+      ],
     },
   },
   {

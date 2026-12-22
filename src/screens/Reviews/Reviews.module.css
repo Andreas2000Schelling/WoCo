@@ -1,0 +1,71 @@
+.screen {
+  min-block-size: 100dvh;
+  background-color: var(--surface-page);
+}
+
+/* Samme placering som på attraktionssiden, så tilbageknappen ikke flytter sig. */
+.actions {
+  display: flex;
+  padding: var(--padding-md) var(--spacing-xl);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-xl) var(--padding-xl);
+}
+
+/* Attraktionens navn står øverst, men kommer efter overskriften i koden som på attraktionssiden. */
+.heading {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--attraction-page-title-gap);
+}
+
+.attraction {
+  margin: 0;
+  color: var(--text-caption);
+  font: var(--body-caption-semi-bold);
+  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h5);
+}
+
+/* Overskriften får kun fokus fra koden og kan ikke betjenes, så den har ingen fokusramme. */
+.title:focus {
+  outline: none;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.text {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-md-regular);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Samme streg som mellem kortene på listen. */
+.item {
+  padding-block: var(--spacing-xl);
+  border-block-end: var(--border-width-sm) solid var(--border-default);
+}
+
+.item:last-child {
+  border-block-end: none;
+}

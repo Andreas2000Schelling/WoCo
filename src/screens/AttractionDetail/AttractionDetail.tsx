@@ -47,7 +47,7 @@ export function AttractionDetail({ attraction, needs, favorite, onFavoriteChange
   return (
     <div className={styles.screen}>
       <div className={styles.actions}>
-        <IconButton label="Tilbage" icon="chevron-left" onClick={goBack} />
+        <IconButton label="Tilbage" icon="chevron-left" onClick={() => goBack()} />
         <IconButton
           label={`Gem ${name} som favorit`}
           icon="heart"
@@ -92,7 +92,7 @@ export function AttractionDetail({ attraction, needs, favorite, onFavoriteChange
             {reviews ? (
               <>
                 <ReviewSummary score={reviews.score} count={reviews.count} />
-                <Testimonial {...reviews.highlight} />
+                <Testimonial {...reviews.items[0]} />
                 <Button href={routes.reviews(attraction.id)} variant="outline">
                   Se alle anmeldelser
                 </Button>

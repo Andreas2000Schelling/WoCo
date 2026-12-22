@@ -7,10 +7,13 @@ export type TestimonialProps = {
   name: string
   rating: number
   role: string
-  date: string
+  /* null, når datoen mangler. */
+  date: string | null
   /* Maskinlæsbar dato til <time>, f.eks. "2026-12-01". */
   dateTime?: string
   text: string
+  /* Viser hele teksten med det samme, uden "Læs mere". */
+  fullText?: boolean
   className?: string
 }
 
@@ -18,7 +21,7 @@ export type TestimonialProps = {
  * Testimonial fra designsystemet: en anmeldelse. Lang tekst vises i tre linjer,
  * og "Læs mere" folder resten ud (knap med aria-expanded, fordi den ikke skifter side).
  */
-export function Testimonial({ name, rating, role, date, dateTime, text, className }: TestimonialProps) {
+export function Testimonial({ name, rating, role, date, dateTime, text, fullText = false, className }: TestimonialProps) {
   const textId = useId()
   const textRef = useRef<HTMLParagraphElement>(null)
   const [expanded, setExpanded] = useState(false)
@@ -39,14 +42,16 @@ export function Testimonial({ name, rating, role, date, dateTime, text, classNam
           </p>
           <p className={styles.role}>{role}</p>
         </div>
-        <time className={styles.date} dateTime={dateTime}>
-          {date}
-        </time>
+        {date && (
+          <time className={styles.date} dateTime={dateTime}>
+            {date}
+          </time>
+        )}
       </header>
-      <p id={textId} ref={textRef} className={expanded ? styles.text : `${styles.text} ${styles.clamped}`}>
+      <p id={textId} ref={textRef} className={fullText || expanded ? styles.text : `${styles.text} ${styles.clamped}`}>
         {text}
       </p>
-      {(overflows || expanded) && (
+      {!fullText && (overflows || expanded) && (
         <button
           type="button"
           className={styles.more}

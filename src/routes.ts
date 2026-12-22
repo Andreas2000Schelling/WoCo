@@ -32,8 +32,8 @@ export function navigate(route: string) {
   window.location.hash = route
 }
 
-/* Åbnes en skærm direkte fra et link, fører tilbageknappen til listen i stedet for ud af appen. */
-export function goBack() {
+/* Åbnes en skærm direkte fra et link, fører tilbageknappen til fallback i stedet for ud af appen. */
+export function goBack(fallback: string = routes.list) {
   if (hasNavigated) window.history.back()
-  else navigate(routes.list)
+  else navigate(fallback)
 }

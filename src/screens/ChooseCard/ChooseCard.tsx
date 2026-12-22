@@ -35,7 +35,7 @@ export function ChooseCard({ onShowAttractions }: ChooseCardProps) {
         </h1>
         <p className={styles.eyebrow}>KØB ET CPH KORT</p>
       </div>
-      <IconButton label="Luk" icon="close" onClick={goBack} className={styles.close} />
+      <IconButton label="Luk" icon="close" onClick={() => goBack()} className={styles.close} />
       <div className={styles.options}>
         {productOffers.map(({ product, name, ...offer }) => (
           <ProductOption

@@ -13,6 +13,7 @@ import { FilterForm } from './screens/Filters/FilterForm'
 import { FrontPage } from './screens/FrontPage/FrontPage'
 import { NotBuilt } from './screens/NotBuilt/NotBuilt'
 import { Onboarding } from './screens/Onboarding/Onboarding'
+import { Reviews } from './screens/Reviews/Reviews'
 import { Search } from './screens/Search/Search'
 
 /* Kortet hentes først, når det skal bruges, fordi MapLibre fylder meget. */
@@ -130,6 +131,9 @@ function App() {
       />
     )
   }
+
+  const reviewed = attractions.find(({ id }) => route === routes.reviews(id))
+  if (reviewed) return <Reviews key={reviewed.id} attraction={reviewed} />
 
   return <NotBuilt />
 }
