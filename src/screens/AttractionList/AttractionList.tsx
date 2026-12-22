@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { AttractionCard } from '../../components/AttractionCard/AttractionCard'
 import { Header } from '../../components/Header/Header'
 import { Navigation } from '../../components/Navigation/Navigation'
@@ -34,6 +34,10 @@ type AttractionListProps = {
 /* "02 Kort discover listeform" og "02 Kort hop listeform" fra prototypen. Toppen og navigationen bliver stående, når listen ruller. */
 export function AttractionList({ product, onProductChange }: AttractionListProps) {
   useSavedScroll()
+  useEffect(() => {
+    document.title = 'Attraktioner – WoCo'
+  }, [])
+
   const { title, subtitle, total } = products[product]
   const results = attractions
     .filter((attraction) => attraction.products.includes(product))
@@ -57,6 +61,7 @@ export function AttractionList({ product, onProductChange }: AttractionListProps
           <p role="status" className={styles.count}>
             {`${results.length}/${total} attraktioner`}
           </p>
+          {/* Inaktiv, indtil det er besluttet, hvad listen kan sorteres efter. */}
           <p className={styles.sort}>Nærmeste først</p>
         </div>
       </div>

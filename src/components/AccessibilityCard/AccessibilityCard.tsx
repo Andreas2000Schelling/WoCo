@@ -15,9 +15,8 @@ const featureIcon = { success: 'success', warning: 'warning', error: 'error' } a
 type AccessibilityCardProps = {
   title?: string
   access: { level: AccessLevel; label: string }
-  features: AccessFeature[]
-  source: string
-  lastChecked: string
+  /* Uden detaljer (null) viser kortet en pladsholder, når det foldes ud. */
+  details: { features: AccessFeature[]; source: string; lastChecked: string } | null
   headingLevel?: 2 | 3
   /* Anmeldelserne under tilgængeligheden (ReviewSummary, Testimonial og knap). */
   children?: ReactNode
@@ -32,9 +31,7 @@ type AccessibilityCardProps = {
 export function AccessibilityCard({
   title = 'Tilgængelighed',
   access,
-  features,
-  source,
-  lastChecked,
+  details,
   headingLevel = 2,
   children,
   defaultExpanded = false,
@@ -64,21 +61,27 @@ export function AccessibilityCard({
       </div>
 
       <div id={detailsId} hidden={!expanded} className={styles.details}>
-        <ul className={styles.features}>
-          {features.map((feature) => (
-            <li key={feature.name} className={styles.feature}>
-              <Icon name={featureIcon[feature.level]} className={styles.featureIcon} />
-              <div>
-                <p className={styles.featureName}>{feature.name}</p>
-                <p className={styles.featureText}>{feature.description}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className={styles.meta}>
-          <span>{`Data: ${source}`}</span>
-          <span>{`Sidst tjekket ${lastChecked}`}</span>
-        </p>
+        {details ? (
+          <>
+            <ul className={styles.features}>
+              {details.features.map((feature) => (
+                <li key={feature.name} className={styles.feature}>
+                  <Icon name={featureIcon[feature.level]} className={styles.featureIcon} />
+                  <div>
+                    <p className={styles.featureName}>{feature.name}</p>
+                    <p className={styles.featureText}>{feature.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.meta}>
+              <span>{`Data: ${details.source}`}</span>
+              <span>{`Sidst tjekket ${details.lastChecked}`}</span>
+            </p>
+          </>
+        ) : (
+          <p className={styles.featureText}>Detaljer om tilgængelighed mangler</p>
+        )}
       </div>
 
       {children && <div className={styles.reviews}>{children}</div>}

@@ -15,8 +15,8 @@
 }
 
 .divider {
-  inline-size: var(--spacing-md);
-  border-block-start: var(--border-width-sm) solid var(--surface-information);
+  block-size: var(--spacing-md);
+  border-inline-start: var(--border-width-sm) solid var(--surface-information);
 }
 
 .count {

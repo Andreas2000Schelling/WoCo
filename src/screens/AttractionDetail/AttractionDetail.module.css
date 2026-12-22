@@ -1,0 +1,208 @@
+/*
+ * Attraktionssiden. To flader ligger oven på billedet: "Inkluderet i" og indholdet.
+ * Figma bruger ubundne værdier til dem: hjørner på 20 px, #f3f6f4 og en skygge på 0 -3 8.
+ * Vi bruger Border radius/XXXL (16 px, som i Dialog), Surface/Default og elevation/top.
+ */
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background-color: var(--surface-page);
+}
+
+.actions {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--padding-md) var(--spacing-xl);
+}
+
+/* Billedet er 280 px højt i Figma, og fladerne dækker de nederste 94 px (fast geometri). */
+.hero {
+  display: block;
+  inline-size: 100%;
+  block-size: 17.5rem;
+  margin-block-end: -5.875rem;
+  object-fit: cover;
+}
+
+/* I koden kommer navnet før "Inkluderet i", så skærmlæsere hører overskriften først. Visuelt er det omvendt. */
+.main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.included {
+  display: flex;
+  order: -1;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl) var(--spacing-xl) calc(2 * var(--spacing-xl));
+  border-start-start-radius: var(--border-radius-xxxl);
+  border-start-end-radius: var(--border-radius-xxxl);
+  background-color: var(--surface-default);
+}
+
+.includedLabel {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-md-semi-bold);
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+}
+
+.cards {
+  display: flex;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Kortene er 61 × 38 px (fast geometri). */
+.card {
+  display: block;
+  inline-size: 3.8125rem;
+  block-size: 2.375rem;
+  border-radius: var(--border-radius-lg);
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+  margin-block-start: calc(-1 * var(--spacing-xl));
+  padding-block-end: var(--padding-xl);
+  border-start-start-radius: var(--border-radius-xxxl);
+  border-start-end-radius: var(--border-radius-xxxl);
+  background-color: var(--surface-page);
+  box-shadow: var(--elevation-top);
+}
+
+/* Knapper og links må ikke ligge skjult bag handlingslinjen, når de får fokus. */
+.body :is(a, button) {
+  scroll-margin-block: var(--spacing-xl) 7rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl) var(--spacing-xl) 0;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--spacing-md);
+}
+
+.category {
+  margin: 0;
+  color: var(--text-caption);
+  font: var(--body-caption-semi-bold);
+  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
+  text-transform: uppercase;
+}
+
+/* 32/40 px i prototypen, som er H4 med Desktop-tokens. */
+.title {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h4);
+}
+
+/* Overskriften får kun fokus fra koden og kan ikke betjenes, så den har ingen fokusramme. */
+.title:focus {
+  outline: none;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0;
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+/* Ikonerne her er 16 px i Figma. */
+.row .rowIcon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.hoursButton {
+  border: none;
+  border-radius: var(--border-radius-lg);
+  background: none;
+  cursor: pointer;
+}
+
+.hours {
+  margin: 0;
+  padding-inline-start: calc(1rem + var(--spacing-md));
+  color: var(--text-caption);
+  font: var(--body-md-regular);
+}
+
+.website {
+  border-radius: var(--border-radius-lg);
+  color: inherit;
+  text-underline-offset: var(--spacing-sm);
+}
+
+.hoursButton:focus-visible,
+.website:focus-visible {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+@media (hover: hover) {
+  .hoursButton:hover,
+  .website:hover {
+    color: var(--text-action-hover);
+  }
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding-inline: var(--spacing-xl);
+}
+
+/* 24 px i prototypen, som er H5 med Desktop-tokens. */
+.aboutTitle {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h5);
+}
+
+.text {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-md-regular);
+}
+
+.actionBar {
+  position: sticky;
+  z-index: 1;
+  inset-block-end: 0;
+}

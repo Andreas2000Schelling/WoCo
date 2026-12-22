@@ -14,9 +14,8 @@
   background-image: linear-gradient(to bottom, var(--surface-page) 94%, transparent);
 }
 
-/* Figma har her 10 px til siden og 14 px over, uden token. */
 .controls {
-  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-xl);
+  padding: var(--spacing-md) var(--list-side-padding) var(--spacing-xl);
 }
 
 .meta {
@@ -27,20 +26,18 @@
   padding-inline: var(--spacing-xl);
 }
 
-/* Teksten er 16 px SemiBold med spatiering i Figma (6 % og 4 %), uden tekststyle. Vi bruger Caption-stylens 6 %. */
-.count,
+.count {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--list-result-count);
+  letter-spacing: var(--list-result-count-letter-spacing);
+}
+
 .sort {
   margin: 0;
-  font: var(--body-md-semi-bold);
-  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
-}
-
-.count {
-  color: var(--text-body);
-}
-
-.sort {
   color: var(--text-action);
+  font: var(--list-sort);
+  letter-spacing: var(--list-sort-letter-spacing);
 }
 
 .results {

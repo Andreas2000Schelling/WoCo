@@ -9,7 +9,14 @@ export const routes = {
   menu: '#/menu',
   chooseCard: '#/vaelg-kort',
   attraction: (id: string) => `#/attraktion/${id}`,
+  reviews: (id: string) => `#/attraktion/${id}/anmeldelser`,
 }
+
+/* Sandt, når brugeren har skiftet skærm i appen, så der er noget at gå tilbage til. */
+let hasNavigated = false
+window.addEventListener('hashchange', () => {
+  hasNavigated = true
+})
 
 function subscribe(onChange: () => void) {
   window.addEventListener('hashchange', onChange)
@@ -22,4 +29,10 @@ export function useRoute() {
 
 export function navigate(route: string) {
   window.location.hash = route
+}
+
+/* Åbnes en skærm direkte fra et link, fører tilbageknappen til listen i stedet for ud af appen. */
+export function goBack() {
+  if (hasNavigated) window.history.back()
+  else navigate(routes.list)
 }
