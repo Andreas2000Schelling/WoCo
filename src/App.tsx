@@ -4,6 +4,7 @@ import type { Product } from './components/ProductSwitch/ProductSwitch'
 import { attractions } from './data/attractions'
 import { matchesFilters, matchesQuery, needTags, noFilters } from './data/filters'
 import { useFavorites } from './data/useFavorites'
+import { useFilters } from './data/useFilters'
 import { navigate, routes, useRoute } from './routes'
 import { AttractionDetail } from './screens/AttractionDetail/AttractionDetail'
 import { AttractionList } from './screens/AttractionList/AttractionList'
@@ -11,7 +12,7 @@ import { ChooseCard } from './screens/ChooseCard/ChooseCard'
 import { Favorites } from './screens/Favorites/Favorites'
 import { FilterForm } from './screens/Filters/FilterForm'
 import { FrontPage } from './screens/FrontPage/FrontPage'
-import { NotBuilt } from './screens/NotBuilt/NotBuilt'
+import { Menu } from './screens/Menu/Menu'
 import { Onboarding } from './screens/Onboarding/Onboarding'
 import { Reviews } from './screens/Reviews/Reviews'
 import { Search } from './screens/Search/Search'
@@ -25,7 +26,7 @@ function App() {
   const route = useRoute()
   const [product, setProduct] = useState<Product>('discover')
   const [favorites, changeFavorite] = useFavorites()
-  const [filters, setFilters] = useState(noFilters)
+  const [filters, setFilters] = useFilters()
   const [query, setQuery] = useState('')
   const [overlay, setOverlay] = useState<Overlay | null>(null)
 
@@ -39,6 +40,8 @@ function App() {
   if (route === routes.favorites) {
     return <Favorites favorites={favorites} onFavoriteChange={changeFavorite} needs={filters.needs} />
   }
+
+  if (route === routes.menu) return <Menu needs={filters.needs} />
 
   if (route === routes.onboarding) {
     return (
@@ -135,7 +138,8 @@ function App() {
   const reviewed = attractions.find(({ id }) => route === routes.reviews(id))
   if (reviewed) return <Reviews key={reviewed.id} attraction={reviewed} />
 
-  return <NotBuilt />
+  /* Ukendte adresser viser forsiden. */
+  return <FrontPage />
 }
 
 export default App
