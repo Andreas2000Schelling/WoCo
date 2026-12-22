@@ -1,0 +1,27 @@
+/*
+ * Toast fra designsystemet. Figma bruger her en ubundet hvid flade og kant (#d5ddd8).
+ * Vi bruger Surface/Page og Border/Default.
+ */
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border-block-start: var(--border-width-sm) solid var(--border-default);
+  border-start-start-radius: var(--border-radius-xxxl);
+  border-start-end-radius: var(--border-radius-xxxl);
+  background-color: var(--surface-page);
+  box-shadow: var(--elevation-top);
+}
+
+.info {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-caption-semi-bold);
+  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
+}
+
+.label {
+  text-transform: uppercase;
+}

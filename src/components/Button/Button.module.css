@@ -36,6 +36,12 @@
   outline-offset: var(--spacing-sm);
 }
 
+/* Lille knap (f.eks. KØB på kortvalg): 44 px høj. */
+.small {
+  gap: var(--spacing-md);
+  padding: var(--padding-md) var(--spacing-xl);
+}
+
 /* Default */
 .default {
   --_ring-width: var(--border-width-sm);

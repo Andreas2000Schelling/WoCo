@@ -1,0 +1,75 @@
+/* Testimonial fra designsystemet. */
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--spacing-md);
+  margin-block-end: var(--spacing-md);
+}
+
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin: 0;
+}
+
+.name {
+  color: var(--text-heading);
+  font: var(--body-md-semi-bold);
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+}
+
+.role,
+.date {
+  margin: 0;
+  color: var(--text-caption);
+  font: var(--body-md-medium);
+}
+
+.text {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-md-regular);
+}
+
+.clamped {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* Ligner et link (Link uden understregning), men er en knap, fordi den folder tekst ud. */
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--padding-none);
+  border: none;
+  border-radius: var(--border-radius-lg);
+  background: none;
+  color: var(--text-action-hover);
+  font: var(--body-md-semi-bold);
+  cursor: pointer;
+}
+
+.more:focus-visible {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+@media (hover: hover) {
+  .more:hover {
+    text-decoration: underline;
+  }
+}

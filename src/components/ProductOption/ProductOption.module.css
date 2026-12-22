@@ -1,0 +1,130 @@
+/*
+ * Option fra designsystemet. Figma bruger ubundne produktfarver til fluebenene
+ * (#384936/#f9cab8 og #ccd0eb/#c95b42). Vi bruger de nærmeste tokens: Discover/500 med hvidt flueben og Hop/500 med Orange/500.
+ * Kortbilledet er 85 × 54 og drejet 15° som i Figma (fast geometri).
+ * Option er tegnet i Mobile-tilstand i Figma (navn 24 px, pris 20 px). Med Desktop-tokens svarer det til H5 og H6.
+ */
+.option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--border-radius-xxxl);
+  background-color: var(--surface-default);
+}
+
+.discover {
+  --_check-bg: var(--discover-500);
+  --_check-fg: var(--icon-on-action);
+}
+
+.hop {
+  --_check-bg: var(--hop-500);
+  --_check-fg: var(--orange-500);
+}
+
+.highlight {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-end: var(--spacing-xxl);
+  margin: 0;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-start-start-radius: var(--border-radius-xxl);
+  border-start-end-radius: var(--border-radius-xxl);
+  background-color: var(--surface-action-hover);
+  color: var(--text-on-action);
+  font: var(--body-md-medium);
+}
+
+.header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  block-size: 3.5rem;
+  /* Indre hjørne: kortets hjørne minus kanten. */
+  border-start-start-radius: calc(var(--border-radius-xxxl) - var(--border-width-sm));
+  border-start-end-radius: calc(var(--border-radius-xxxl) - var(--border-width-sm));
+  background-color: var(--surface-page);
+}
+
+.image {
+  position: absolute;
+  inset-block-start: var(--spacing-sm);
+  inset-inline-start: calc(-1 * var(--spacing-lg));
+  inline-size: 5.3125rem;
+  block-size: 3.375rem;
+  border-radius: var(--border-radius-xl);
+  transform: rotate(15deg);
+}
+
+.name {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h5);
+}
+
+.benefits {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border-end-start-radius: var(--border-radius-xxl);
+  border-end-end-radius: var(--border-radius-xxl);
+  background-color: var(--surface-page);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+.check {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: var(--border-radius-xxxxxxl);
+  background-color: var(--_check-bg);
+  color: var(--_check-fg);
+}
+
+.check svg {
+  transform: scale(0.7);
+}
+
+.purchase {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--padding-md) var(--spacing-xl);
+}
+
+.priceDetails {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.price {
+  color: var(--text-heading);
+  font: var(--heading-h6);
+}
+
+.duration {
+  color: var(--text-body);
+  font: var(--body-caption-semi-bold);
+  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
+}

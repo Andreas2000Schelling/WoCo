@@ -1,0 +1,13 @@
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--border-width-lg);
+}
+
+.on {
+  color: var(--icon-action-hover);
+}
+
+.off {
+  color: var(--icon-disabled);
+}

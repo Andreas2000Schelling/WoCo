@@ -189,6 +189,7 @@
   --border-radius-lg: 4px;
   --border-radius-xl: 8px;
   --border-radius-xxl: 12px;
+  --border-radius-xxxl: 16px;
   --border-radius-xxxxxxl: 999px;
 
   /* ==== WoCo - Mapped (Light) ==== */
@@ -315,6 +316,9 @@
   --badge-spacing: 6px;
   --badge-padding-start: 10px;
   --badge-font-size: 0.875rem; /* 14px */
+
+  /* Attraction card */
+  --attraction-card-gap: 14px;
 
   /* ==== Tekststyles: bruges med "font: var(--body-md-regular)" ==== */
   /* letter-spacing kan ikke ligge i font og har derfor egne tokens */

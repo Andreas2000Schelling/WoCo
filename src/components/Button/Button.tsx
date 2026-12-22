@@ -7,6 +7,7 @@ export type ButtonVariant = 'default' | 'outline' | 'transparent'
 type CommonProps = {
   children: ReactNode
   variant?: ButtonVariant
+  size?: 'default' | 'small'
   iconStart?: IconName
   iconEnd?: IconName
   className?: string
@@ -19,8 +20,8 @@ type AsButton = CommonProps & { href?: undefined } & Omit<ButtonHTMLAttributes<H
 export type ButtonProps = AsLink | AsButton
 
 export function Button(props: ButtonProps) {
-  const { children, variant = 'default', iconStart, iconEnd, className, ...rest } = props
-  const classes = [styles.button, styles[variant], className].filter(Boolean).join(' ')
+  const { children, variant = 'default', size = 'default', iconStart, iconEnd, className, ...rest } = props
+  const classes = [styles.button, styles[variant], size === 'small' && styles.small, className].filter(Boolean).join(' ')
   const content = (
     <>
       {iconStart && <Icon name={iconStart} />}

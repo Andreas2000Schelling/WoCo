@@ -1,0 +1,88 @@
+/* Accessibility card fra designsystemet. Den er tegnet i Mobile-tilstand i Figma (titel 24 px), som svarer til H5 med Desktop-tokens. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+  padding: var(--spacing-xl);
+  background-color: var(--surface-page);
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+}
+
+.title {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h5);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-block-start: calc(-1 * var(--spacing-md));
+}
+
+.details[hidden] {
+  display: none;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.featureIcon {
+  margin-block-start: var(--border-width-lg);
+  color: var(--icon-action-hover);
+}
+
+.featureName {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--body-md-semi-bold);
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+}
+
+.featureText {
+  margin: 0;
+  color: var(--text-caption);
+  font: var(--body-md-medium);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin: 0;
+  color: var(--text-caption);
+  font: var(--body-caption-regular);
+  letter-spacing: var(--body-caption-regular-letter-spacing);
+}
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}

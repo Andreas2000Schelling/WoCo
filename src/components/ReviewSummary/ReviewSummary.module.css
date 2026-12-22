@@ -1,0 +1,25 @@
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin: 0;
+}
+
+.star {
+  color: var(--icon-action-hover);
+}
+
+.score {
+  color: var(--text-heading);
+  font: var(--body-md-semi-bold);
+}
+
+.divider {
+  inline-size: var(--spacing-md);
+  border-block-start: var(--border-width-sm) solid var(--surface-information);
+}
+
+.count {
+  color: var(--text-body);
+  font: var(--body-md-semi-bold);
+}

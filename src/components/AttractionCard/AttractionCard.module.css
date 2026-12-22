@@ -1,0 +1,84 @@
+/*
+ * Attraction card fra designsystemet. Billedet er 88 × 88 (fast geometri).
+ */
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--attraction-card-gap);
+  padding-block: var(--padding-md);
+  border-block-end: var(--border-width-sm) solid var(--border-default);
+}
+
+.image {
+  flex-shrink: 0;
+  inline-size: 5.5rem;
+  block-size: 5.5rem;
+  border-radius: var(--border-radius-xxl);
+  object-fit: cover;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  min-inline-size: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: var(--spacing-md);
+}
+
+.name {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--body-md-semi-bold);
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Linket dækker hele kortet. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.card:has(.link:focus-visible) {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+  border-radius: var(--border-radius-xxl);
+}
+
+@media (hover: hover) {
+  .card:has(.link:hover) .name {
+    color: var(--text-action-hover);
+    text-decoration: underline;
+  }
+}
+
+.meta {
+  margin: 0;
+  flex-shrink: 0;
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+.category {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-md-regular);
+}
