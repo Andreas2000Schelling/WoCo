@@ -1,0 +1,121 @@
+/*
+ * Forsiden ligger på et foto i både lyst og mørkt tema. Teksten bruger derfor Foundation/White og ikke Text/On action,
+ * som bliver sort i mørkt tema.
+ */
+.screen {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--front-page-rating-gap);
+  box-sizing: border-box;
+  min-block-size: 100dvh;
+  padding: var(--padding-xl) var(--padding-xl) var(--front-page-padding-bottom);
+  background-color: var(--foundation-black);
+  color: var(--foundation-white);
+}
+
+.image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Toningen måles fra bunden, så den følger teksten på både lave og høje skærme.
+ * De to mørke trin ligger højere end i Figma (299 og 425 px), så den lille tekst har kontrast nok på alle mobiler.
+ */
+.screen::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(
+    to top,
+    var(--overlay-strong) 25rem,
+    var(--overlay-medium) 30rem,
+    transparent 36.0625rem
+  );
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--spacing-xxl);
+}
+
+/* I koden kommer overskriften først, så skærmlæsere hører den først. Visuelt er det omvendt. */
+.heading {
+  display: flex;
+  flex-direction: column-reverse;
+  align-self: stretch;
+  gap: var(--spacing-md);
+}
+
+.eyebrow {
+  margin: 0;
+  font: var(--body-caption-semi-bold);
+  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
+}
+
+/* 24 px i prototypen, som er H5 med Desktop-tokens. */
+.title {
+  margin: 0;
+  font: var(--heading-h5);
+}
+
+/* Overskriften får kun fokus fra koden og kan ikke betjenes, så den har ingen fokusramme. */
+.title:focus {
+  outline: none;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--spacing-lg);
+}
+
+.buttons .voucher {
+  color: inherit;
+  cursor: default;
+}
+
+.content .guide {
+  color: inherit;
+}
+
+.content .guide span {
+  text-decoration-color: currentColor;
+}
+
+/* Grøn fokusramme kan ikke ses på fotoet. */
+.content a:focus-visible,
+.content button:focus-visible {
+  outline-color: var(--foundation-white);
+}
+
+.rating {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: var(--spacing-md) var(--spacing-lg);
+}
+
+.score {
+  margin: 0;
+  font: var(--body-lg-semi-bold);
+}
+
+.count {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: var(--body-md-medium);
+}

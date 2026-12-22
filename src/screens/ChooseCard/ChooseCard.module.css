@@ -1,0 +1,52 @@
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--choose-card-header-gap);
+  box-sizing: border-box;
+  min-block-size: 100dvh;
+  padding: var(--choose-card-padding-top) var(--padding-xl) var(--padding-xl);
+  background-color: var(--surface-page);
+}
+
+/* I koden kommer overskriften først, så skærmlæsere hører den først. Visuelt er det omvendt. */
+.heading {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--spacing-md);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--text-caption);
+  font: var(--body-caption-semi-bold);
+  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
+}
+
+/* 24 px i prototypen, som er H5 med Desktop-tokens. */
+.title {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h5);
+}
+
+/* Overskriften får kun fokus fra koden og kan ikke betjenes, så den har ingen fokusramme. */
+.title:focus {
+  outline: none;
+}
+
+.close {
+  position: absolute;
+  inset-block-start: var(--padding-xl);
+  inset-inline-end: var(--padding-xl);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--choose-card-option-gap);
+}
+
+.buy {
+  cursor: default;
+}

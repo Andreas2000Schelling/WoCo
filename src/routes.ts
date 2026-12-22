@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 
 /* Adresserne ligger efter # i URL'en, så tilbageknappen virker uden et routerbibliotek. */
 export const routes = {
+  home: '#/',
   onboarding: '#/behov',
   list: '#/liste',
   map: '#/kort',

@@ -6,7 +6,9 @@ import { matchesFilters, matchesQuery, needTags, noFilters } from './data/filter
 import { navigate, routes, useRoute } from './routes'
 import { AttractionDetail } from './screens/AttractionDetail/AttractionDetail'
 import { AttractionList } from './screens/AttractionList/AttractionList'
+import { ChooseCard } from './screens/ChooseCard/ChooseCard'
 import { FilterForm } from './screens/Filters/FilterForm'
+import { FrontPage } from './screens/FrontPage/FrontPage'
 import { NotBuilt } from './screens/NotBuilt/NotBuilt'
 import { Onboarding } from './screens/Onboarding/Onboarding'
 import { Search } from './screens/Search/Search'
@@ -24,8 +26,12 @@ function App() {
   /* Lukker kun den dialog, der beder om det, så Søgning kan lukke, mens Filtre åbner. */
   const close = (closing: Overlay) => setOverlay((current) => (current === closing ? null : current))
 
-  /* Onboarding er startskærm, indtil forsiden er bygget. Den fører til listen, indtil kortet er bygget. */
-  if (route === '' || route === routes.onboarding) {
+  if (route === '' || route === routes.home) return <FrontPage />
+
+  if (route === routes.chooseCard) return <ChooseCard onShowAttractions={setProduct} />
+
+  /* Onboarding fører til listen, indtil kortet er bygget. */
+  if (route === routes.onboarding) {
     return (
       <Onboarding
         needs={filters.needs}

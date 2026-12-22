@@ -10,6 +10,14 @@
   transition: color 150ms ease;
 }
 
+/* Lidt mindre luft til ikonet end i Figma (8 px), hvor linket på Option er 1 px bredere end kortet. */
+.small {
+  gap: var(--spacing-sm);
+  color: var(--text-action-hover);
+  font: var(--body-caption-semi-bold);
+  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
+}
+
 .underline .label {
   text-decoration-line: underline;
   text-decoration-color: var(--border-action);

@@ -66,6 +66,10 @@
   --foundation-white: #ffffff;
   --foundation-black: #000000;
 
+  /* Black alpha */
+  --black-alpha-33: rgb(0 0 0 / 33%);
+  --black-alpha-60: rgb(0 0 0 / 60%);
+
   /* Grey */
   --grey-950: #0c0c0c;
   --grey-900: #191919;
@@ -249,6 +253,10 @@
   --icon-information: var(--green-500-default);
   --icon-disabled: var(--neutral-400);
 
+  /* Overlay: toning oven på fotos. Ens i lyst og mørkt tema. */
+  --overlay-medium: var(--black-alpha-33);
+  --overlay-strong: var(--black-alpha-60);
+
   /* ==== WoCo - Responsive (Desktop) ==== */
   /* H1 */
   --h1-font-size: 3.75rem; /* 60px */
@@ -330,6 +338,18 @@
   --onboarding-padding-top: 56px;
   --onboarding-padding-bottom: 40px;
   --onboarding-title-gap: 10px;
+
+  /* Front page */
+  --front-page-padding-bottom: 32px;
+  --front-page-rating-gap: 51px;
+
+  /* Choose card */
+  --choose-card-padding-top: 44px;
+  --choose-card-header-gap: 53px;
+  --choose-card-option-gap: 29px;
+
+  /* Option */
+  --option-benefit-gap: 10px;
 
   /* List */
   --list-side-padding: 10px;

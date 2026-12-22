@@ -1,7 +1,7 @@
 /*
  * Option fra designsystemet. Figma bruger ubundne produktfarver til fluebenene
  * (#384936/#f9cab8 og #ccd0eb/#c95b42). Vi bruger de nærmeste tokens: Discover/500 med hvidt flueben og Hop/500 med Orange/500.
- * Kortbilledet er 85 × 54 og drejet 15° som i Figma (fast geometri).
+ * Kortbilledet er 85 × 54 og drejet 15° mod uret som i Figma (fast geometri).
  * Option er tegnet i Mobile-tilstand i Figma (navn 24 px, pris 20 px). Med Desktop-tokens svarer det til H5 og H6.
  */
 .option {
@@ -50,18 +50,26 @@
 
 .image {
   position: absolute;
-  inset-block-start: var(--spacing-sm);
-  inset-inline-start: calc(-1 * var(--spacing-lg));
+  inset-block-start: -0.625rem;
+  inset-inline-start: -0.4rem;
   inline-size: 5.3125rem;
   block-size: 3.375rem;
   border-radius: var(--border-radius-xl);
-  transform: rotate(15deg);
+  transform: rotate(-15deg);
 }
 
 .name {
   margin: 0;
   color: var(--text-heading);
   font: var(--heading-h5);
+}
+
+/* På smalle skærme ville et centreret navn ramme kortbilledet. */
+@media (max-width: 22rem) {
+  .header {
+    justify-content: flex-end;
+    padding-inline-end: var(--spacing-xl);
+  }
 }
 
 .benefits {
@@ -87,7 +95,7 @@
 .benefit {
   display: flex;
   align-items: center;
-  gap: var(--spacing-lg);
+  gap: var(--option-benefit-gap);
   color: var(--text-body);
   font: var(--body-md-medium);
 }
