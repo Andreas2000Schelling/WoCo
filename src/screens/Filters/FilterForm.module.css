@@ -37,8 +37,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-md);
-  /* 10 px i Figma: Spacing/Sm plus 6 px, som er samme mål som mærkets egen luft. */
-  padding-block-start: calc(var(--spacing-sm) + var(--badge-spacing));
+  padding-block-start: var(--padding-sm-md);
 }
 
 .submit {

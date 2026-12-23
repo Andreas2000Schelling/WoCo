@@ -9,10 +9,10 @@
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  gap: var(--front-page-rating-gap);
+  gap: var(--spacing-xxxxxl);
   box-sizing: border-box;
   min-block-size: 100dvh;
-  padding: var(--padding-xl) var(--padding-xl) var(--front-page-padding-bottom);
+  padding: var(--padding-xl) var(--padding-xl) var(--padding-xxl);
   background-color: var(--foundation-black);
   color: var(--foundation-white);
 }

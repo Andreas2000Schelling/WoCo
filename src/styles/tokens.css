@@ -2,7 +2,7 @@
  * WoCo designtokens, hentet fra Figma-filen "Design system WoCo".
  * Navne: Figma "Surface/Action-hover" bliver til --surface-action-hover.
  *
- * Collections: Brand (rå værdier) -> Alias -> Mapped (semantisk, light/dark) samt Responsive (kun Desktop i v1, som prototypen er tegnet med).
+ * Collections: Brand (rå værdier) -> Alias -> Mapped (semantisk, light/dark) samt Responsive (kun Desktop i v1, som prototypen er tegnet med; undtagelsen er --paragraph-small-font-size-mobile).
  * Brug Mapped-farver (surface, text, border, icon) i UI; Brand og Alias er grundlaget under dem.
  * Typografi er i rem (Figma-px / 16), så den følger brugerens tekststørrelse.
  */
@@ -304,6 +304,7 @@
 
   /* Paragraph Small */
   --paragraph-small-font-size: 0.75rem; /* 12px */
+  --paragraph-small-font-size-mobile: 0.875rem; /* 14px, Mobile-værdien: bruges kun til mærker */
   --paragraph-small-line-height: 1rem; /* 16px */
   --paragraph-small-paragraph-spacing: 0.75rem; /* 12px */
 
@@ -315,49 +316,29 @@
   /* Spacing */
   --spacing-none: 0px;
   --spacing-sm: 4px;
+  --spacing-sm-md: 6px;
   --spacing-md: 8px;
+  --spacing-md-lg: 10px;
   --spacing-lg: 12px;
+  --spacing-lg-xl: 14px;
   --spacing-xl: 16px;
   --spacing-xxl: 20px;
   --spacing-xxxl: 24px;
+  --spacing-xxxxl: 28px;
+  --spacing-xxxxxl: 52px;
 
   /* Padding */
   --padding-none: 0px;
+  --padding-xs: 6px;
   --padding-sm: 8px;
+  --padding-sm-md: 10px;
   --padding-md: 12px;
   --padding-lg: 16px;
   --padding-xl: 24px;
-
-  /* Badge */
-  --badge-spacing: 6px;
-  --badge-padding-start: 10px;
-  --badge-font-size: 0.875rem; /* 14px */
-
-  /* Attraction card */
-  --attraction-card-gap: 14px;
-
-  /* Attraction page */
-  --attraction-page-title-gap: 10px;
-
-  /* Onboarding */
-  --onboarding-padding-top: 56px;
-  --onboarding-padding-bottom: 40px;
-  --onboarding-title-gap: 10px;
-
-  /* Front page */
-  --front-page-padding-bottom: 32px;
-  --front-page-rating-gap: 51px;
-
-  /* Choose card */
-  --choose-card-padding-top: 44px;
-  --choose-card-header-gap: 53px;
-  --choose-card-option-gap: 29px;
-
-  /* Option */
-  --option-benefit-gap: 10px;
-
-  /* List */
-  --list-side-padding: 10px;
+  --padding-xxl: 32px;
+  --padding-xxxl: 40px;
+  --padding-xxxxl: 44px;
+  --padding-xxxxxl: 56px;
 
   /* ==== Tekststyles: bruges med "font: var(--body-md-regular)" ==== */
   /* letter-spacing kan ikke ligge i font og har derfor egne tokens */

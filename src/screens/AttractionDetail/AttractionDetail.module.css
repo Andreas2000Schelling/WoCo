@@ -97,7 +97,7 @@
 .heading {
   display: flex;
   flex-direction: column-reverse;
-  gap: var(--attraction-page-title-gap);
+  gap: var(--spacing-md-lg);
 }
 
 .category {

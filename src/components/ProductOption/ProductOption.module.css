@@ -95,7 +95,7 @@
 .benefit {
   display: flex;
   align-items: center;
-  gap: var(--option-benefit-gap);
+  gap: var(--spacing-md-lg);
   color: var(--text-body);
   font: var(--body-md-medium);
 }

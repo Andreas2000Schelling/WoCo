@@ -2,10 +2,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--choose-card-header-gap);
+  gap: var(--spacing-xxxxxl);
   box-sizing: border-box;
   min-block-size: 100dvh;
-  padding: var(--choose-card-padding-top) var(--padding-xl) var(--padding-xl);
+  padding: var(--padding-xxxxl) var(--padding-xl) var(--padding-xl);
   background-color: var(--surface-page);
 }
 
@@ -44,7 +44,7 @@
 .options {
   display: flex;
   flex-direction: column;
-  gap: var(--choose-card-option-gap);
+  gap: var(--spacing-xxxxl);
 }
 
 .buy {

@@ -60,7 +60,7 @@
 
 /* Afstanden til headeren er den samme i begge visninger, så skifteren ikke flytter sig. */
 .controls {
-  padding: var(--attraction-card-gap) var(--list-side-padding) var(--spacing-lg);
+  padding: var(--spacing-lg-xl) var(--padding-sm-md) var(--spacing-lg);
 }
 
 .screen[data-view='list'] .controls {

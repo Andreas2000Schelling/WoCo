@@ -5,7 +5,7 @@
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: var(--attraction-card-gap);
+  gap: var(--spacing-lg-xl);
   padding-block: var(--padding-md);
   border-block-end: var(--border-width-sm) solid var(--border-default);
 }

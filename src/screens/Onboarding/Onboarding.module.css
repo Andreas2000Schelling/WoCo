@@ -4,14 +4,14 @@
   gap: var(--padding-xl);
   box-sizing: border-box;
   min-block-size: 100dvh;
-  padding: var(--onboarding-padding-top) var(--padding-xl) var(--onboarding-padding-bottom);
+  padding: var(--padding-xxxxxl) var(--padding-xl) var(--padding-xxxl);
   background-color: var(--surface-page);
 }
 
 .heading {
   display: flex;
   flex-direction: column;
-  gap: var(--onboarding-title-gap);
+  gap: var(--spacing-md-lg);
 }
 
 /* 32/40 px i prototypen, som er H4 med Desktop-tokens. */
