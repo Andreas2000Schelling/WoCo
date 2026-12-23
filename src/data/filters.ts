@@ -76,8 +76,8 @@ export function matchesFilters(attraction: Attraction, { needs, features, levels
   )
 }
 
-/* Søger i navn og kategori. */
-export function matchesQuery({ name, category }: Attraction, query: string) {
-  const text = `${name} ${category}`.toLocaleLowerCase('da-DK')
+/* Søger i navn, fuldt navn og kategori. */
+export function matchesQuery({ name, fullName = '', category }: Attraction, query: string) {
+  const text = `${name} ${fullName} ${category}`.toLocaleLowerCase('da-DK')
   return text.includes(query.trim().toLocaleLowerCase('da-DK'))
 }

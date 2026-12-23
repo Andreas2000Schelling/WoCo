@@ -152,10 +152,28 @@
 }
 
 .hours {
-  margin: 0;
   padding-inline-start: calc(1rem + var(--spacing-md));
   color: var(--text-caption);
   font: var(--body-md-regular);
+}
+
+/* Dagene står i én kolonne og tiderne i den næste. */
+.week {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--spacing-sm) var(--spacing-xl);
+  margin: 0;
+}
+
+.day {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.time {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .website {

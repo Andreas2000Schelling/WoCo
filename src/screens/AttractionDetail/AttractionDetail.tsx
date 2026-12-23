@@ -9,7 +9,7 @@ import { IconButton } from '../../components/IconButton/IconButton'
 import type { Product } from '../../components/ProductSwitch/ProductSwitch'
 import { ReviewSummary } from '../../components/ReviewSummary/ReviewSummary'
 import { Testimonial } from '../../components/Testimonial/Testimonial'
-import type { Attraction } from '../../data/attractions'
+import type { Attraction, OpeningHours as Hours } from '../../data/attractions'
 import { directionsUrl } from '../../data/directionsUrl'
 import { formatDistance } from '../../data/formatDistance'
 import { goBack, routes } from '../../routes'
@@ -105,7 +105,7 @@ export function AttractionDetail({ attraction, needs, favorite, onFavoriteChange
               <InfoRow icon="link" label="Hjemmeside">
                 {website ? (
                   <a href={`https://${website}`} target="_blank" rel="noreferrer" className={styles.website}>
-                    {website}
+                    {website.split('/')[0]}
                     <span className="visually-hidden"> (åbner i ny fane)</span>
                   </a>
                 ) : (
@@ -180,7 +180,7 @@ function InfoRow({ icon, label, children }: { icon: IconName; label: string; chi
 }
 
 /* Åbningstiderne foldes ud under rækken. */
-function OpeningHours({ hours }: { hours: string | null }) {
+function OpeningHours({ hours }: { hours: Hours | null }) {
   const id = useId()
   const [expanded, setExpanded] = useState(false)
   return (
@@ -196,9 +196,20 @@ function OpeningHours({ hours }: { hours: string | null }) {
         Åbningstider
         <Icon name={expanded ? 'chevron-up' : 'chevron-down'} />
       </button>
-      <p id={id} hidden={!expanded} className={styles.hours}>
-        {hours ?? 'Åbningstider mangler'}
-      </p>
+      <div id={id} hidden={!expanded} className={styles.hours}>
+        {hours ? (
+          <dl className={styles.week}>
+            {hours.map(({ day, hours: time }) => (
+              <div key={day} className={styles.day}>
+                <dt>{day}</dt>
+                <dd className={styles.time}>{time}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          'Åbningstider mangler'
+        )}
+      </div>
     </li>
   )
 }

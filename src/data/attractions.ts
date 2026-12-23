@@ -3,22 +3,25 @@ import type { AccessFeature } from '../components/AccessibilityCard/Accessibilit
 import type { Feature } from './filters'
 import type { Product } from '../components/ProductSwitch/ProductSwitch'
 import danskJoediskMuseum from '../assets/attractions/dansk-joedisk-museum.jpg'
-import kongensHave from '../assets/attractions/kongens-have.jpg'
 import nationalmuseet from '../assets/attractions/nationalmuseet.jpg'
-import nyhavn from '../assets/attractions/nyhavn.jpg'
+import planetarium from '../assets/attractions/planetarium.jpg'
+import rosenborgSlot from '../assets/attractions/rosenborg-slot.jpg'
+import smk from '../assets/attractions/smk.jpg'
 import tivoli from '../assets/attractions/tivoli.jpg'
 import danskJoediskMuseumHero from '../assets/attractions/hero/dansk-joedisk-museum.jpg'
-import kongensHaveHero from '../assets/attractions/hero/kongens-have.jpg'
 import nationalmuseetHero from '../assets/attractions/hero/nationalmuseet.jpg'
-import nyhavnHero from '../assets/attractions/hero/nyhavn.jpg'
+import planetariumHero from '../assets/attractions/hero/planetarium.jpg'
+import rosenborgSlotHero from '../assets/attractions/hero/rosenborg-slot.jpg'
+import smkHero from '../assets/attractions/hero/smk.jpg'
 import tivoliHero from '../assets/attractions/hero/tivoli.jpg'
 
 /*
- * De seks attraktioner fra prototypen.
+ * Tivoli og Dansk Jødisk Museum er fra prototypen. Rosenborg Slot, Planetarium, Nationalmuseet og SMK har
+ * tekst, åbningstider og tilgængelighed fra det rigtige produkt.
  *
- * - Tekst, afstande, anmeldelser og tilgængelighed er prototypens demoindhold, ikke kontrollerede oplysninger.
+ * - Afstandene og resten af indholdet er prototypens demoindhold, ikke kontrollerede oplysninger.
  * - Koordinaterne er rigtige og kommer fra OpenStreetMap.
- * - Det, prototypen mangler, er null. Skærmene viser en pladsholder i stedet.
+ * - Det, vi mangler, er null. Skærmene viser en pladsholder i stedet.
  */
 
 export type AttractionGroup = 'Familie og sjov' | 'Kunst og kultur'
@@ -32,10 +35,14 @@ export type Review = {
   text: string
 }
 
+export type OpeningHours = { day: string; hours: string }[]
+
 export type Attraction = {
   id: string
   name: string
-  /* Sektionen på listen. Den kan være en anden end kategorien, f.eks. ligger Nyhavn (Byliv) under Familie og sjov. */
+  /* Det fulde navn, når name er en forkortelse. Søgningen finder begge. */
+  fullName?: string
+  /* Sektionen på listen. Den kan være en anden end kategorien, f.eks. ligger Planetarium (Museum) under Familie og sjov. */
   group: AttractionGroup
   category: string
   /* De kort, attraktionen er inkluderet i. */
@@ -50,17 +57,17 @@ export type Attraction = {
    * Trinfrie steder har trinfri indgang. Elevatoren på Dansk Jødisk Museum er nævnt i anmeldelsen.
    */
   features: Feature[]
-  /* Prototypen har kun det samlede niveau, så detaljerne mangler for alle seks. */
+  /* Vi har kun det samlede niveau, så detaljerne mangler for alle seks. */
   accessDetails: { features: AccessFeature[]; source: string; lastChecked: string } | null
   /* Lille billede til listen og pins. */
   imageSrc: string
   /* Stort billede øverst på attraktionssiden. */
   heroSrc: string
   address: string | null
-  /* Domænet uden https://, som det vises. */
+  /* Adressen uden https://. Kun domænet vises. */
   website: string | null
   food: string | null
-  openingHours: string | null
+  openingHours: OpeningHours | null
   about: { title: string; text: string | null }
   /*
    * Den første i items er den, der fremhæves på attraktionssiden. count er prototypens tal og kan være større end items.
@@ -72,6 +79,13 @@ export type Attraction = {
 const stepFree = { level: 'success', label: 'Trinfri' } as const
 const fewSteps = { level: 'warning', label: 'Få trin' } as const
 const manySteps = { level: 'error', label: 'Mange trin' } as const
+
+const days = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag']
+
+/* Én tid pr. dag, fra mandag til søndag. */
+function week(...hours: [string, string, string, string, string, string, string]): OpeningHours {
+  return days.map((day, index) => ({ day, hours: hours[index] }))
+}
 
 export const attractions: Attraction[] = [
   {
@@ -139,23 +153,26 @@ export const attractions: Attraction[] = [
     },
   },
   {
-    id: 'nyhavn',
-    name: 'Nyhavn',
+    id: 'planetarium',
+    name: 'Planetarium',
     group: 'Familie og sjov',
-    category: 'Byliv',
+    category: 'Museum',
     products: ['discover', 'hop'],
-    coordinates: { lat: 55.679736, lng: 12.590886 },
+    coordinates: { lat: 55.674526, lng: 12.558195 },
     distance: 900,
-    access: fewSteps,
-    features: [],
+    access: stepFree,
+    features: ['step-free-entrance'],
     accessDetails: null,
-    imageSrc: nyhavn,
-    heroSrc: nyhavnHero,
-    address: null,
-    website: null,
+    imageSrc: planetarium,
+    heroSrc: planetariumHero,
+    address: 'Gammel Kongevej 10, 1610 København V',
+    website: 'planetarium.dk',
     food: null,
-    openingHours: null,
-    about: { title: 'Nyhavn', text: null },
+    openingHours: week('12:00 - 18:30', '09:30 - 20:00', '09:30 - 20:00', '09:30 - 20:30', '09:30 - 21:30', '09:30 - 20:30', '09:30 - 19:00'),
+    about: {
+      title: 'Planetarium',
+      text: 'Fordyb dig i stjernehimlen – se filmforestillinger i Planetariums unikke Planetariekuppel, som har Europas største tiltede dome, et omsluttende lærred med knivskarp visualisering i 8K og et lydbillede uden sidestykke. Gå på opdagelse i udstillingen Kosmos og bliv klogere på Big Bang, og hvor vi kommer fra.',
+    },
     reviews: null,
   },
   {
@@ -198,62 +215,70 @@ export const attractions: Attraction[] = [
     id: 'nationalmuseet',
     name: 'Nationalmuseet',
     group: 'Kunst og kultur',
-    category: 'Kultur og historie',
+    category: 'Museum',
     products: ['discover', 'hop'],
     coordinates: { lat: 55.67471, lng: 12.574355 },
     distance: 1500,
-    access: manySteps,
-    features: [],
-    accessDetails: null,
-    imageSrc: nationalmuseet,
-    heroSrc: nationalmuseetHero,
-    address: null,
-    website: null,
-    food: null,
-    openingHours: null,
-    about: { title: 'Nationalmuseet', text: null },
-    reviews: null,
-  },
-  {
-    id: 'kongens-have',
-    name: 'Kongens Have',
-    group: 'Kunst og kultur',
-    category: 'Natur',
-    products: ['discover'],
-    coordinates: { lat: 55.685078, lng: 12.579981 },
-    distance: 1800,
     access: stepFree,
     features: ['step-free-entrance'],
     accessDetails: null,
-    imageSrc: kongensHave,
-    heroSrc: kongensHaveHero,
-    address: null,
-    website: null,
+    imageSrc: nationalmuseet,
+    heroSrc: nationalmuseetHero,
+    address: 'Prinsens Palæ, Ny Vestergade 10',
+    website: 'nationalmuseet.dk',
     food: null,
-    openingHours: null,
-    about: { title: 'Kongens Have', text: null },
+    openingHours: week('Lukket', '10:00 - 17:00', '10:00 - 17:00', 'Lukket', 'Lukket', '10:00 - 17:00', '10:00 - 17:00'),
+    about: {
+      title: 'Nationalmuseet',
+      text: 'Midt i hjertet af København ligger Nationalmuseet, stedet hvor fortidens fortællinger møder nutidens nysgerrighed. Her kan du gå på opdagelse i alt fra vikinger og middelalder til hverdagens Danmark og mærke, hvordan historien stadig former os i dag.',
+    },
     reviews: null,
   },
   {
-    id: 'overgaden',
-    name: 'O – Overgaden',
+    id: 'rosenborg-slot',
+    name: 'Rosenborg Slot',
     group: 'Kunst og kultur',
-    category: 'Kunst og design',
+    category: 'Historie og royal',
     products: ['discover'],
-    /* Overgaden Neden Vandet 17 */
-    coordinates: { lat: 55.672432, lng: 12.59012 },
+    coordinates: { lat: 55.685694, lng: 12.57742 },
+    distance: 1800,
+    access: manySteps,
+    features: [],
+    accessDetails: null,
+    imageSrc: rosenborgSlot,
+    heroSrc: rosenborgSlotHero,
+    address: 'Øster Voldgade 4A, 1350 København K',
+    website: 'denkongeligesamling.dk/en/rosenborg-castle/',
+    food: 'Café',
+    openingHours: week('Lukket', '11:00 - 16:00', '11:00 - 16:00', '11:00 - 16:00', '11:00 - 16:00', '11:00 - 16:00', '11:00 - 16:00'),
+    about: {
+      title: 'Rosenborg Slot',
+      text: 'Tag på slotsbesøg og udforsk nogle af Rigets største skatte. Christian 4. byggede Rosenborg for 400 år siden, og slottet dannede ramme om både hverdag og fest for kongen og hans store familie. I kælderen finder du kronjuvelerne og kongekronerne.',
+    },
+    reviews: null,
+  },
+  {
+    id: 'smk',
+    name: 'SMK',
+    fullName: 'Statens Museum for Kunst',
+    group: 'Kunst og kultur',
+    category: 'Museum',
+    products: ['discover'],
+    coordinates: { lat: 55.688764, lng: 12.57837 },
     distance: 2000,
     access: stepFree,
     features: ['step-free-entrance'],
     accessDetails: null,
-    /* Pladsholder: prototypen genbruger billedet af Kongens Have. */
-    imageSrc: kongensHave,
-    heroSrc: kongensHaveHero,
-    address: null,
-    website: null,
+    imageSrc: smk,
+    heroSrc: smkHero,
+    address: 'Sølvgade 48-50, 1307 København K',
+    website: 'smk.dk',
     food: null,
-    openingHours: null,
-    about: { title: 'O – Overgaden', text: null },
+    openingHours: week('10:00 - 18:00', '10:00 - 18:00', '10:00 - 20:00', 'Lukket', 'Lukket', '10:00 - 18:00', '10:00 - 18:00'),
+    about: {
+      title: 'Statens Museum for Kunst',
+      text: 'SMK ligger i hjertet af København og rummer mere end 700 års kunst og kunsthistorie, der udfolder sig gennem udstillinger, omvisninger i voksen- og børnehøjde, kreative værksteder, film, koncerter, art talks, performances og meget andet.',
+    },
     reviews: null,
   },
 ]
