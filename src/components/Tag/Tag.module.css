@@ -6,7 +6,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-md);
-  padding: var(--spacing-md) var(--spacing-lg);
+  padding: var(--padding-sm) var(--padding-md);
   border: none;
   border-radius: var(--border-radius-xxxxxxl);
   box-shadow: 0 0 0 var(--_ring-width) var(--_ring-color);
