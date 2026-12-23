@@ -396,6 +396,10 @@
   /* ==== Kun i kode, findes ikke i Figma ==== */
   --app-max-width: 430px;
 
+  /* Bevægelse: ease-out til det, der kommer frem, ease-in-out til det, der flytter sig på skærmen */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
   /* Telefonrammen om appen på store skærme */
   --phone-screen-width: 390px;
   --phone-screen-height: 844px;

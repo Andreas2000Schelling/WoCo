@@ -1,14 +1,14 @@
-/* Kortet fylder skærmen. Toppen og navigationen ligger ovenpå. */
-.screen {
-  position: relative;
-  block-size: 100dvh;
-  overflow: hidden;
-  background-color: var(--surface-page);
-}
-
+/* Kortet fylder skærmen og toner ind. Toppen (i Attractions) og navigationen ligger ovenpå. */
 .main {
   position: absolute;
   inset: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+@starting-style {
+  .main {
+    opacity: 0;
+  }
 }
 
 /* MapLibre sætter selv position: relative på elementet. */
@@ -16,6 +16,16 @@
   inline-size: 100%;
   block-size: 100%;
   isolation: isolate;
+}
+
+/* Selve kortbilledet toner ind, når det er hentet, så det ikke popper frem bag de andre lag. */
+.map :global(.maplibregl-canvas) {
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.map[data-ready='true'] :global(.maplibregl-canvas) {
+  opacity: 1;
 }
 
 .map :global(.maplibregl-canvas):focus-visible {
@@ -32,8 +42,7 @@
   z-index: calc(var(--_order) * 2);
 }
 
-/* Toningerne gør toppen og bunden tydelige. Kortet kan betjenes gennem de tomme områder. */
-.top,
+/* Toningen gør bunden tydelig. Kortet kan betjenes gennem de tomme områder. */
 .bottom {
   position: absolute;
   z-index: 1;
@@ -41,20 +50,8 @@
   pointer-events: none;
 }
 
-.top > *,
-.bottom > *,
-.controls > * {
+.bottom > * {
   pointer-events: auto;
-}
-
-.top {
-  inset-block-start: 0;
-  background-image: linear-gradient(to bottom, var(--overlay-medium) 55%, transparent);
-}
-
-.top .controls {
-  padding: var(--attraction-card-gap) var(--list-side-padding) var(--spacing-lg);
-  pointer-events: none;
 }
 
 .bottom {

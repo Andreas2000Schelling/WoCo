@@ -1,0 +1,115 @@
+/* Fælles ramme om kortet og listen. Toppen bliver stående, når visningen skifter. */
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background-color: var(--surface-page);
+}
+
+.screen[data-view='map'] {
+  block-size: 100dvh;
+  overflow: hidden;
+}
+
+.main {
+  display: contents;
+}
+
+/* Listen glider ind under toppen. Over kortet ligger toppen ovenpå, og kortet kan betjenes gennem de tomme områder. */
+.top {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+}
+
+.screen[data-view='map'] .top {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+.screen[data-view='map'] .top > header,
+.controls > * {
+  pointer-events: auto;
+}
+
+/* To toninger ligger oven på hinanden, så de kan tone over: mørk på kortet, og hvid på listen (Figma: de sidste 6 %). */
+.top::before,
+.top::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.top::before {
+  background-image: linear-gradient(to bottom, var(--overlay-medium) 55%, transparent);
+}
+
+.top::after {
+  background-image: linear-gradient(to bottom, var(--surface-page) 94%, transparent);
+}
+
+.screen[data-view='list'] .top::before,
+.screen[data-view='map'] .top::after {
+  opacity: 0;
+}
+
+/* Afstanden til headeren er den samme i begge visninger, så skifteren ikke flytter sig. */
+.controls {
+  padding: var(--attraction-card-gap) var(--list-side-padding) var(--spacing-lg);
+}
+
+.screen[data-view='list'] .controls {
+  padding-block-end: var(--spacing-xl);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-sm) var(--spacing-md);
+  padding-inline: var(--spacing-xl);
+  padding-block-end: var(--padding-xl);
+}
+
+.count {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--list-result-count);
+  letter-spacing: var(--list-result-count-letter-spacing);
+}
+
+.sort {
+  margin: 0;
+  color: var(--text-action);
+  font: var(--list-sort);
+  letter-spacing: var(--list-sort-letter-spacing);
+}
+
+/* Mens kortet hentes første gang: navigationen står, hvor den plejer. */
+.loading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl) var(--spacing-xl) max(var(--spacing-xxl), env(safe-area-inset-bottom));
+}
+
+.loadingText {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+/* Lave skærme (liggende mobil, kraftig zoom): toppen ruller med, så der er plads til listen. */
+@media (max-height: 30rem) {
+  .screen[data-view='list'] .top {
+    position: relative;
+  }
+}

@@ -29,10 +29,14 @@ function initialCamera(container: HTMLElement) {
   return { bounds, fitBoundsOptions: { padding: roomy ? overlaySpace : 0 } }
 }
 
-/* Opretter kortet i containeren. failed er sand, hvis kortet ikke kan tegnes eller hentes. */
+/*
+ * Opretter kortet i containeren. ready er sand, når det første kortbillede er hentet,
+ * og failed, hvis kortet ikke kan tegnes eller hentes.
+ */
 export function useMap() {
   const containerRef = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<Map | null>(null)
+  const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
@@ -66,6 +70,9 @@ export function useMap() {
     created.on('error', () => {
       if (!styleLoaded) setFailed(true)
     })
+    created.on('sourcedata', (event) => {
+      if (event.tile) setReady(true)
+    })
     created.on('moveend', () => {
       savedCamera = { center: created.getCenter(), zoom: created.getZoom() }
     })
@@ -77,10 +84,11 @@ export function useMap() {
     return () => {
       created.remove()
       setMap(null)
+      setReady(false)
     }
   }, [])
 
-  return { containerRef, map, failed }
+  return { containerRef, map, ready, failed }
 }
 
 /* Flytter kortet, hvis punktet ligger uden for det område, toppen og navigationen ikke dækker. */

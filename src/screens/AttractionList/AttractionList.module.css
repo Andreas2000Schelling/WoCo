@@ -1,49 +1,24 @@
-.screen {
-  display: flex;
-  flex-direction: column;
-  min-block-size: 100dvh;
-  background-color: var(--surface-page);
-}
-
-/* Listen glider ind under toppen, som toner ud nederst (Figma: de sidste 6 %). */
-.top {
-  position: sticky;
-  z-index: 1;
-  inset-block-start: 0;
-  padding-block-end: var(--padding-xl);
-  background-image: linear-gradient(to bottom, var(--surface-page) 94%, transparent);
-}
-
-.controls {
-  padding: var(--spacing-md) var(--list-side-padding) var(--spacing-xl);
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--spacing-sm) var(--spacing-md);
-  padding-inline: var(--spacing-xl);
-}
-
-.count {
-  margin: 0;
-  color: var(--text-body);
-  font: var(--list-result-count);
-  letter-spacing: var(--list-result-count-letter-spacing);
-}
-
-.sort {
-  margin: 0;
-  color: var(--text-action);
-  font: var(--list-sort);
-  letter-spacing: var(--list-sort-letter-spacing);
-}
-
+/* Listen toner ind og løfter sig en smule, når den kommer frem. */
 .results {
   flex: 1;
   padding-inline: var(--spacing-xl);
   padding-block-end: var(--padding-xl);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+@starting-style {
+  .results {
+    opacity: 0;
+    transform: translateY(var(--spacing-md));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results {
+    transition: opacity 200ms var(--ease-out);
+  }
 }
 
 .group + .group {
@@ -95,12 +70,8 @@
   pointer-events: auto;
 }
 
-/* Lave skærme (liggende mobil, kraftig zoom): toppen ruller med, så der er plads til listen. */
+/* Lave skærme (liggende mobil, kraftig zoom): toppen ruller med (se Attractions). */
 @media (max-height: 30rem) {
-  .top {
-    position: static;
-  }
-
   .list a {
     scroll-margin-block-start: var(--spacing-xxl);
   }

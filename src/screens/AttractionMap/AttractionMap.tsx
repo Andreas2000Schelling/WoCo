@@ -1,18 +1,15 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { Button } from '../../components/Button/Button'
 import { Dialog } from '../../components/Dialog/Dialog'
-import { Header } from '../../components/Header/Header'
 import { IconButton } from '../../components/IconButton/IconButton'
 import { Link } from '../../components/Link/Link'
 import { MapPin } from '../../components/MapPin/MapPin'
 import { Navigation } from '../../components/Navigation/Navigation'
 import type { Product } from '../../components/ProductSwitch/ProductSwitch'
-import { ViewSwitch } from '../../components/ViewSwitch/ViewSwitch'
 import type { Attraction } from '../../data/attractions'
 import { needTags, type Need } from '../../data/filters'
 import { mainNavigation } from '../../data/navigation'
-import { products } from '../../data/products'
-import { navigate, routes } from '../../routes'
+import { routes } from '../../routes'
 import { AttractionSheet } from './AttractionSheet'
 import styles from './AttractionMap.module.css'
 import { MapMarker } from './MapMarker'
@@ -20,44 +17,34 @@ import { revealPoint, useMap } from './useMap'
 
 type AttractionMapProps = {
   product: Product
-  onProductChange: (product: Product) => void
   /* Attraktionerne i kortet, der passer til søgning og filtre. */
   results: Attraction[]
   needs: Need[]
   favorites: string[]
   onFavoriteChange: (id: string, favorite: boolean) => void
-  onSearch: () => void
   onResetFilters: () => void
 }
 
 /*
  * "02 kort med Discover kort" og "02 Kort med Hop kort" fra prototypen, med et rigtigt kort.
- * Listen er det tilgængelige alternativ til kortet.
+ * Listen er det tilgængelige alternativ til kortet. Toppen og overskriften ligger i Attractions.
  */
 export default function AttractionMap({
   product,
-  onProductChange,
   results,
   needs,
   favorites,
   onFavoriteChange,
-  onSearch,
   onResetFilters,
 }: AttractionMapProps) {
-  const titleRef = useRef<HTMLHeadingElement>(null)
-  const { containerRef, map, failed } = useMap()
+  const { containerRef, map, ready, failed } = useMap()
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [position, setPosition] = useState<{ lat: number; lng: number } | null>(null)
   const [locationMessage, setLocationMessage] = useState('')
 
-  /* Ny skærm: flyt fokus til overskriften, så skærmlæsere hører, hvor man er. */
+  /* Kortet fylder skærmen, så siden må ikke være rullet ned fra listen. */
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
-    titleRef.current?.focus({ preventScroll: true })
-  }, [])
-
-  useEffect(() => {
-    document.title = 'Attraktioner på kort – WoCo'
   }, [])
 
   /* Når placeringen er fundet, flyttes kortet dertil. */
@@ -81,33 +68,13 @@ export default function AttractionMap({
     )
   }
 
-  const { title, subtitle, total } = products[product]
   const empty = results.length === 0
   const selected = results.find(({ id }) => id === selectedId)
 
   return (
-    <div className={styles.screen}>
-      <div className={styles.top}>
-        <Header
-          product={product}
-          title={title}
-          subtitle={subtitle}
-          onSwitchProduct={() => onProductChange(product === 'discover' ? 'hop' : 'discover')}
-          onSearch={onSearch}
-        />
-        <div className={styles.controls}>
-          <ViewSwitch value="map" onChange={(view) => view === 'list' && navigate(routes.list)} />
-        </div>
-      </div>
-
-      <main className={styles.main}>
-        <h1 ref={titleRef} tabIndex={-1} className="visually-hidden">
-          Attraktioner på kort
-        </h1>
-        <p role="status" className="visually-hidden">
-          {`${results.length}/${total} attraktioner`}
-        </p>
-        <div ref={containerRef} className={styles.map} />
+    <>
+      <div className={styles.main}>
+        <div ref={containerRef} className={styles.map} data-ready={ready} />
         {map &&
           !failed &&
           results.map((attraction) => {
@@ -148,20 +115,13 @@ export default function AttractionMap({
                 Prøv en anden søgning, eller fjern et filter. Vi mangler oplysninger om nogle steder, så de vises ikke
                 her.
               </p>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  onResetFilters()
-                  /* Knappen forsvinder, så fokus flyttes til overskriften. */
-                  titleRef.current?.focus()
-                }}
-              >
+              <Button variant="outline" onClick={onResetFilters}>
                 Nulstil søgning og filtre
               </Button>
             </div>
           )
         )}
-      </main>
+      </div>
 
       <div className={styles.bottom}>
         <p role="status" className={styles.locationMessage}>
@@ -194,6 +154,6 @@ export default function AttractionMap({
           />
         )}
       </Dialog>
-    </div>
+    </>
   )
 }

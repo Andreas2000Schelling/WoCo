@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { useState } from 'react'
 import { Dialog } from './components/Dialog/Dialog'
 import type { Product } from './components/ProductSwitch/ProductSwitch'
 import { attractions } from './data/attractions'
@@ -7,7 +7,7 @@ import { useFavorites } from './data/useFavorites'
 import { useFilters } from './data/useFilters'
 import { navigate, routes, useRoute } from './routes'
 import { AttractionDetail } from './screens/AttractionDetail/AttractionDetail'
-import { AttractionList } from './screens/AttractionList/AttractionList'
+import { Attractions } from './screens/Attractions/Attractions'
 import { ChooseCard } from './screens/ChooseCard/ChooseCard'
 import { Favorites } from './screens/Favorites/Favorites'
 import { FilterForm } from './screens/Filters/FilterForm'
@@ -16,9 +16,6 @@ import { Menu } from './screens/Menu/Menu'
 import { Onboarding } from './screens/Onboarding/Onboarding'
 import { Reviews } from './screens/Reviews/Reviews'
 import { Search } from './screens/Search/Search'
-
-/* Kortet hentes først, når det skal bruges, fordi MapLibre fylder meget. */
-const AttractionMap = lazy(() => import('./screens/AttractionMap/AttractionMap'))
 
 type Overlay = 'search' | 'filters'
 
@@ -66,28 +63,22 @@ function App() {
       )
       .sort((a, b) => a.distance - b.distance)
 
-    /* Listen og kortet er to visninger af de samme resultater. */
-    const viewProps = {
-      product,
-      onProductChange: setProduct,
-      results,
-      needs: filters.needs,
-      onSearch: () => setOverlay('search'),
-      onResetFilters: () => {
-        setFilters(noFilters)
-        setQuery('')
-      },
-    }
-
     return (
       <>
-        {route === routes.map ? (
-          <Suspense fallback={<p role="status">Henter kortet …</p>}>
-            <AttractionMap {...viewProps} favorites={favorites} onFavoriteChange={changeFavorite} />
-          </Suspense>
-        ) : (
-          <AttractionList {...viewProps} />
-        )}
+        <Attractions
+          view={route === routes.map ? 'map' : 'list'}
+          product={product}
+          onProductChange={setProduct}
+          results={results}
+          needs={filters.needs}
+          favorites={favorites}
+          onFavoriteChange={changeFavorite}
+          onSearch={() => setOverlay('search')}
+          onResetFilters={() => {
+            setFilters(noFilters)
+            setQuery('')
+          }}
+        />
         <Dialog
           open={overlay === 'search'}
           onClose={() => close('search')}

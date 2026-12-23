@@ -19,17 +19,16 @@
   font: var(--body-md-medium);
 }
 
+/* Banen ser ens ud i begge visninger. Kun cirklen flytter sig. */
 .track {
   position: relative;
   display: flex;
   border-radius: var(--border-radius-xxxxxxl);
-  box-shadow: 0 0 0 var(--border-width-lg) var(--border-input);
+  box-shadow: 0 0 0 var(--border-width-lg) var(--border-default);
   background-color: var(--surface-default);
-  transition: background-color 200ms ease;
-}
-
-.track[data-view='list'] {
-  background-color: var(--surface-action);
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
 .knob {
@@ -39,13 +38,14 @@
   inline-size: var(--_cell);
   block-size: var(--_cell);
   border-radius: var(--border-radius-xxxxxxl);
-  background-color: var(--surface-page);
-  transition: transform 200ms ease;
+  background-color: var(--surface-action);
+  transition:
+    transform 200ms var(--ease-in-out),
+    background-color 200ms ease;
 }
 
 .track[data-view='list'] .knob {
   transform: translateX(100%);
-  background-color: var(--icon-on-action);
 }
 
 .option {
@@ -56,27 +56,40 @@
   inline-size: var(--_cell);
   block-size: var(--_cell);
   border-radius: var(--border-radius-xxxxxxl);
-  color: var(--icon-action-hover);
+  color: var(--icon-default);
   cursor: pointer;
+  transition: color 200ms ease;
 }
 
-.option:has(:checked) {
-  color: var(--icon-action);
+@media (hover: hover) and (pointer: fine) {
+  .track:hover {
+    box-shadow: 0 0 0 var(--border-width-lg) var(--border-input);
+    background-color: var(--surface-action-hover-light);
+  }
+
+  .track:hover .knob {
+    background-color: var(--surface-action-hover);
+  }
+
+  .track:hover .option {
+    color: var(--icon-action-hover);
+  }
 }
 
-.track[data-view='list'] .option:not(:has(:checked)) {
+/* Står efter hover, så det valgte ikon altid er lyst. */
+.track .option:has(:checked) {
   color: var(--icon-on-action);
 }
 
-.option:has(:focus-visible) {
+.track:has(:focus-visible) {
   outline: var(--border-width-lg) solid var(--border-focus);
   outline-offset: var(--spacing-sm);
 }
 
+/* Cirklen skifter plads uden at glide. Farverne må gerne tone. */
 @media (prefers-reduced-motion: reduce) {
-  .track,
   .knob {
-    transition: none;
+    transition: background-color 200ms ease;
   }
 }
 
