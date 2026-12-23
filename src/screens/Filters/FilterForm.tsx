@@ -25,19 +25,16 @@ type FilterFormProps = {
  */
 export function FilterForm({ filters, onApply }: FilterFormProps) {
   const [draft, setDraft] = useState(filters)
-  const [addingNeeds, setAddingNeeds] = useState(false)
 
   const toggleFeature = (feature: Feature) => setDraft({ ...draft, features: toggle(draft.features, feature) })
 
-  /* "Tilføj" viser de behov, der ikke er valgt, som mærker med et plus. */
-  const needs = needOptions
-    .filter(({ value }) => addingNeeds || draft.needs.includes(value))
-    .map(({ value, tag }) => ({
-      key: value,
-      label: tag,
-      selected: draft.needs.includes(value),
-      onClick: () => setDraft({ ...draft, needs: toggle(draft.needs, value) }),
-    }))
+  /* Alle behov ligger fremme: de valgte med et kryds, de andre med et plus. */
+  const needs = needOptions.map(({ value, tag }) => ({
+    key: value,
+    label: tag,
+    selected: draft.needs.includes(value),
+    onClick: () => setDraft({ ...draft, needs: toggle(draft.needs, value) }),
+  }))
 
   return (
     <form
@@ -51,7 +48,7 @@ export function FilterForm({ filters, onApply }: FilterFormProps) {
         <h3 id="filter-needs" className={styles.legend}>
           Dine behov
         </h3>
-        <TagList items={needs} onAdd={addingNeeds ? undefined : () => setAddingNeeds(true)} />
+        <TagList items={needs} />
       </section>
 
       {[

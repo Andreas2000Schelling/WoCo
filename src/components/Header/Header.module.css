@@ -13,3 +13,8 @@
   background-color: var(--surface-page);
   box-shadow: var(--elevation-top);
 }
+
+/* Hvid med gråt ikon i Figma, hvor de andre ikonknapper har grønt. */
+.header .search {
+  color: var(--icon-default);
+}

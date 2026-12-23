@@ -19,7 +19,7 @@ export function Header({ product, title, subtitle, onSwitchProduct, onSearch, cl
   return (
     <header className={[styles.header, className].filter(Boolean).join(' ')}>
       <ProductSwitch product={product} title={title} subtitle={subtitle} onClick={onSwitchProduct} />
-      <IconButton label="Søg" icon="search" variant="default" onClick={onSearch} aria-haspopup="dialog" />
+      <IconButton label="Søg" icon="search" className={styles.search} onClick={onSearch} aria-haspopup="dialog" />
     </header>
   )
 }
