@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
+import { Button } from '../../components/Button/Button'
 import { Header } from '../../components/Header/Header'
 import { Navigation } from '../../components/Navigation/Navigation'
+import { NumberBadge } from '../../components/NumberBadge/NumberBadge'
 import type { Product } from '../../components/ProductSwitch/ProductSwitch'
 import { ViewSwitch, type View } from '../../components/ViewSwitch/ViewSwitch'
 import type { Attraction } from '../../data/attractions'
@@ -29,6 +31,8 @@ type AttractionsProps = {
   favorites: string[]
   onFavoriteChange: (id: string, favorite: boolean) => void
   onSearch: () => void
+  filterCount: number
+  onFilter: () => void
   onResetFilters: () => void
 }
 
@@ -45,6 +49,8 @@ export function Attractions({
   favorites,
   onFavoriteChange,
   onSearch,
+  filterCount,
+  onFilter,
   onResetFilters,
 }: AttractionsProps) {
   const topRef = useRef<HTMLDivElement>(null)
@@ -83,6 +89,17 @@ export function Attractions({
         />
         <div className={styles.controls}>
           <ViewSwitch value={view} onChange={(next) => navigate(next === 'map' ? routes.map : routes.list)} />
+          <Button
+            variant="outline"
+            iconEnd="filter"
+            className={styles.filterButton}
+            aria-label={filterCount > 0 ? `Filtre, ${filterCount} valgt` : undefined}
+            aria-haspopup="dialog"
+            onClick={onFilter}
+          >
+            Filtre
+            {filterCount > 0 && <NumberBadge value={filterCount} className={styles.filterCount} />}
+          </Button>
         </div>
         {/* role="status": antallet læses op, når kortet skiftes. */}
         <div className={view === 'list' ? styles.meta : 'visually-hidden'}>

@@ -38,7 +38,7 @@ export function Onboarding({ needs, onSubmit, nextHref }: OnboardingProps) {
           Hvordan kommer du rundt?
         </h1>
         <p className={styles.intro}>
-          Så viser vi kun de steder, du kan komme ind. Du kan altid ændre det under filtre i søgefunktionen.
+          Så viser vi kun de steder, du kan komme ind. Du kan altid ændre det under Filtre.
         </p>
       </div>
       <form

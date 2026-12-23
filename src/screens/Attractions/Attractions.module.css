@@ -60,11 +60,41 @@
 
 /* Afstanden til headeren er den samme i begge visninger, så skifteren ikke flytter sig. */
 .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
   padding: var(--spacing-lg-xl) var(--padding-sm-md) var(--spacing-lg);
 }
 
 .screen[data-view='list'] .controls {
   padding-block-end: var(--spacing-xl);
+}
+
+/* Teksten er grå og Medium i Figma, hvor Button ellers er grøn og SemiBold. */
+.controls .filterButton {
+  position: relative;
+  margin-inline-end: var(--spacing-lg);
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+@media (hover: hover) {
+  .controls .filterButton:hover {
+    color: var(--text-action-hover);
+  }
+}
+
+.controls .filterButton:active {
+  color: var(--text-on-action);
+}
+
+/* Antallet ligger på knappens øverste højre hjørne. */
+.filterCount {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--spacing-md));
+  inset-inline-end: calc(-1 * var(--spacing-sm));
 }
 
 .meta {

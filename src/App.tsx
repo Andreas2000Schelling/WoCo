@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Dialog } from './components/Dialog/Dialog'
 import type { Product } from './components/ProductSwitch/ProductSwitch'
 import { attractions } from './data/attractions'
-import { matchesFilters, matchesQuery, needTags, noFilters } from './data/filters'
+import { countFilters, matchesFilters, matchesQuery, needTags, noFilters } from './data/filters'
 import { useFavorites } from './data/useFavorites'
 import { useFilters } from './data/useFilters'
 import { navigate, routes, useRoute } from './routes'
@@ -74,6 +74,8 @@ function App() {
           favorites={favorites}
           onFavoriteChange={changeFavorite}
           onSearch={() => setOverlay('search')}
+          filterCount={countFilters(filters)}
+          onFilter={() => setOverlay('filters')}
           onResetFilters={() => {
             setFilters(noFilters)
             setQuery('')

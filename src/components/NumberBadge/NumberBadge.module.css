@@ -1,0 +1,20 @@
+/* 24 px rund som i Figma. Bredden kan vokse, så der er plads til to cifre. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: var(--border-radius-xxxxxxl);
+  background-color: var(--surface-action);
+  color: var(--text-on-action);
+  font: var(--body-md-semi-bold);
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+}
+
+@media (forced-colors: active) {
+  .badge {
+    border: var(--border-width-sm) solid CanvasText;
+  }
+}

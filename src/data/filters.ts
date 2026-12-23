@@ -12,6 +12,11 @@ export type Filters = {
 
 export const noFilters: Filters = { needs: [], features: [], levels: [] }
 
+/* Antallet af valgte filtre: de samme, som Søgning viser under "Aktive filtre". */
+export function countFilters({ needs, features, levels }: Filters) {
+  return needs.length + features.length + levels.length
+}
+
 type Option<Value> = { value: Value; label: string }
 
 /* label bruges i onboarding, tag er den korte tekst på mærkerne. */
