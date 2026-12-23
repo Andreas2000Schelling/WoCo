@@ -1,0 +1,28 @@
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.label {
+  color: var(--text-caption);
+  font: var(--body-caption-semi-bold);
+  letter-spacing: var(--body-caption-semi-bold-letter-spacing);
+}
+
+.amount {
+  color: var(--text-action);
+  font: var(--heading-h5);
+  font-variant-numeric: tabular-nums;
+}
+
+.amount[data-empty='true'] {
+  color: var(--text-caption);
+}

@@ -1,0 +1,44 @@
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.travellers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.label {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--body-md-semi-bold);
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+}
+
+.price {
+  margin: var(--spacing-sm) 0 0;
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-block-start: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--border-radius-xxl);
+}
+
+.infoText {
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}

@@ -1,0 +1,12 @@
+/* 324 px høj som i Figma. På lave skærme bliver den lavere, så bjælken i bunden ikke dækker den. */
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  max-block-size: 20.25rem;
+  padding-block: var(--padding-xl);
+  box-sizing: border-box;
+  border-radius: var(--border-radius-xxl);
+  background-color: var(--surface-subtle);
+}

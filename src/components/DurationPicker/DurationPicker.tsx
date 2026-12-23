@@ -12,6 +12,7 @@ type DurationPickerProps = {
 /*
  * "Antal timer" fra prototypen: det valgte tal er stort og ligger i midten.
  * Det er radioknapper i en række, der kan stryges. Piletaster virker derfor af sig selv.
+ * Er der højst tre valg (Hop), er der plads til dem alle. Så står rækken stille i midten, og kun størrelsen skifter.
  */
 export function DurationPicker({ label, options, value, onChange, className }: DurationPickerProps) {
   const id = useId()
@@ -48,7 +49,14 @@ export function DurationPicker({ label, options, value, onChange, className }: D
       <span id={id} className={styles.label}>
         {label}
       </span>
-      <div ref={rowRef} className={styles.row} onTouchMove={startSwipe} onWheel={startSwipe} onScroll={followSwipe}>
+      <div
+        ref={rowRef}
+        className={styles.row}
+        data-centered={options.length <= 3}
+        onTouchMove={startSwipe}
+        onWheel={startSwipe}
+        onScroll={followSwipe}
+      >
         {options.map((option, index) => (
           <label key={option} className={styles.option} data-distance={Math.min(2, Math.abs(index - selected))}>
             <input

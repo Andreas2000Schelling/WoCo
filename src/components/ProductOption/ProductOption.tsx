@@ -1,11 +1,8 @@
 import { useId, type ReactNode } from 'react'
-import discoverImage from '../../assets/cards/discover.png'
-import hopImage from '../../assets/cards/hop.png'
+import { productImages } from '../../data/products'
 import type { Product } from '../ProductSwitch/ProductSwitch'
 import { Icon } from '../Icon/Icon'
 import styles from './ProductOption.module.css'
-
-const productImage: Record<Product, string> = { discover: discoverImage, hop: hopImage }
 
 type ProductOptionProps = {
   product: Product
@@ -17,7 +14,7 @@ type ProductOptionProps = {
   highlight?: string
   /* Link under fordelene, f.eks. Link til attraktionerne. */
   link?: ReactNode
-  /* Købsknappen. Købsflowet er ikke med i v1, så skærmen bestemmer, hvad den gør. */
+  /* Købsknappen. */
   action?: ReactNode
   className?: string
 }
@@ -42,7 +39,7 @@ export function ProductOption({
     >
       {highlight && <p className={styles.highlight}>{highlight}</p>}
       <div className={styles.header}>
-        <img className={styles.image} src={productImage[product]} alt="" />
+        <img className={styles.image} src={productImages[product]} alt="" />
         <h2 id={titleId} className={styles.name}>
           {name}
         </h2>

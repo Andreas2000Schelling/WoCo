@@ -11,10 +11,11 @@ import styles from './ChooseCard.module.css'
 type ChooseCardProps = {
   /* Kaldes, når man vil se attraktionerne i et kort, så listen viser det rigtige. */
   onShowAttractions: (product: Product) => void
+  onBuy: (product: Product) => void
 }
 
-/* "Vælg kort" fra prototypen. Købsflowet er ikke med i v1, så KØB er uden handling (se CLAUDE.md). */
-export function ChooseCard({ onShowAttractions }: ChooseCardProps) {
+/* "Vælg kort" fra prototypen. KØB starter købsflowet. */
+export function ChooseCard({ onShowAttractions, onBuy }: ChooseCardProps) {
   const titleRef = useRef<HTMLHeadingElement>(null)
 
   /* Ny skærm: start øverst, og flyt fokus til overskriften, så skærmlæsere hører, hvor man er. */
@@ -50,7 +51,7 @@ export function ChooseCard({ onShowAttractions }: ChooseCardProps) {
               </Link>
             }
             action={
-              <Button size="small" iconEnd="cart" aria-disabled="true" className={styles.buy}>
+              <Button size="small" iconEnd="cart" onClick={() => onBuy(product)}>
                 KØB<span className="visually-hidden"> {name}</span>
               </Button>
             }

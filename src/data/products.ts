@@ -1,9 +1,27 @@
+import discoverImage from '../assets/cards/discover.png'
+import hopImage from '../assets/cards/hop.png'
 import type { Product } from '../components/ProductSwitch/ProductSwitch'
 
 /* Teksterne om de to kort. total er antallet af attraktioner i det rigtige kort, ikke i datasættet. */
-export const products: Record<Product, { title: string; subtitle: string; total: string }> = {
-  discover: { title: 'DISCOVER KORT', subtitle: '80+ Attraktioner', total: '80+' },
-  hop: { title: 'HOP KORT', subtitle: 'Indre by + Hop-busser', total: '40+' },
+type ProductText = { title: string; subtitle: string; total: string; checkoutTitle: string; checkoutText: string }
+
+export const productImages: Record<Product, string> = { discover: discoverImage, hop: hopImage }
+
+export const products: Record<Product, ProductText> = {
+  discover: {
+    title: 'DISCOVER KORT',
+    subtitle: '80+ Attraktioner',
+    total: '80+',
+    checkoutTitle: 'Køb discover kort',
+    checkoutText: '80+ attraktioner + fri offentlig transport',
+  },
+  hop: {
+    title: 'HOP KORT',
+    subtitle: 'Indre by + Hop-busser',
+    total: '40+',
+    checkoutTitle: 'Køb hop kort',
+    checkoutText: '40+ attraktioner + Hop-busser',
+  },
 }
 
 export const currencies = ['DKK', 'EUR', 'GBP', 'USD'] as const
@@ -13,8 +31,8 @@ export type Price = Record<Currency, number>
 /* Aldersgrupperne på "Hvem skal med?", i den rækkefølge de vises. */
 export const travellerOptions = [
   { type: 'adult', label: 'Voksen' },
-  { type: 'junior', label: 'Junior', age: '12 - 15 år' },
-  { type: 'child', label: 'Børn', age: '3 - 11 år' },
+  { type: 'junior', label: 'Junior', age: '12 - 15\u00a0år' },
+  { type: 'child', label: 'Børn', age: '3 - 11\u00a0år' },
 ] as const satisfies { type: string; label: string; age?: string }[]
 export type Traveller = (typeof travellerOptions)[number]['type']
 

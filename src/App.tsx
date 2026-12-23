@@ -1,14 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Dialog } from './components/Dialog/Dialog'
 import type { Product } from './components/ProductSwitch/ProductSwitch'
 import { attractions } from './data/attractions'
 import { countFilters, matchesFilters, matchesQuery, needTags, noFilters } from './data/filters'
+import { newOrder, type Order } from './data/order'
 import { useFavorites } from './data/useFavorites'
 import { useFilters } from './data/useFilters'
-import { navigate, routes, useRoute } from './routes'
+import { navigate, replaceRoute, routes, useRoute } from './routes'
 import { AttractionDetail } from './screens/AttractionDetail/AttractionDetail'
 import { Attractions } from './screens/Attractions/Attractions'
 import { ChooseCard } from './screens/ChooseCard/ChooseCard'
+import { Duration } from './screens/Checkout/Duration'
+import { Travellers } from './screens/Checkout/Travellers'
 import { Favorites } from './screens/Favorites/Favorites'
 import { FilterForm } from './screens/Filters/FilterForm'
 import { FrontPage } from './screens/FrontPage/FrontPage'
@@ -25,14 +28,38 @@ function App() {
   const [favorites, changeFavorite] = useFavorites()
   const [filters, setFilters] = useFilters()
   const [query, setQuery] = useState('')
+  /* Ordren indeholder navn og email, så den bliver kun i hukommelsen og gemmes aldrig i browseren. */
+  const [order, setOrder] = useState<Order | null>(null)
   const [overlay, setOverlay] = useState<Overlay | null>(null)
+
+  /* Et trin i købsflowet uden en ordre, f.eks. efter genindlæsning, fører til Vælg kort. */
+  const missingOrder = !order && route.startsWith(routes.checkout)
+  useEffect(() => {
+    if (missingOrder) replaceRoute(routes.chooseCard)
+  }, [missingOrder])
 
   /* Lukker kun den dialog, der beder om det, så Søgning kan lukke, mens Filtre åbner. */
   const close = (closing: Overlay) => setOverlay((current) => (current === closing ? null : current))
 
   if (route === '' || route === routes.home) return <FrontPage />
 
-  if (route === routes.chooseCard) return <ChooseCard onShowAttractions={setProduct} />
+  if (order) {
+    if (route === routes.duration) return <Duration order={order} onChange={setOrder} />
+    if (route === routes.travellers) return <Travellers order={order} onChange={setOrder} />
+  }
+
+  if (route === routes.chooseCard || missingOrder) {
+    return (
+      <ChooseCard
+        onShowAttractions={setProduct}
+        onBuy={(chosen) => {
+          /* Vælger man det samme kort igen, fortsætter man på sin ordre. */
+          if (order?.product !== chosen) setOrder(newOrder(chosen))
+          navigate(routes.duration)
+        }}
+      />
+    )
+  }
 
   if (route === routes.favorites) {
     return <Favorites favorites={favorites} onFavoriteChange={changeFavorite} needs={filters.needs} />

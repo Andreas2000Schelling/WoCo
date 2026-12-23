@@ -38,6 +38,15 @@
   flex: 0 0 calc(50% - var(--_cell) / 2);
 }
 
+.row[data-centered='true'] {
+  justify-content: center;
+}
+
+.row[data-centered='true']::before,
+.row[data-centered='true']::after {
+  content: none;
+}
+
 .option {
   position: relative;
   display: flex;

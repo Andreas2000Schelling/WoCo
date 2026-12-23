@@ -46,7 +46,3 @@
   flex-direction: column;
   gap: var(--spacing-xxxxl);
 }
-
-.buy {
-  cursor: default;
-}

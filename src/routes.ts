@@ -9,6 +9,8 @@ export const routes = {
   favorites: '#/favoritter',
   menu: '#/menu',
   chooseCard: '#/vaelg-kort',
+  /* Fælles start på adresserne i købsflowet. */
+  checkout: '#/koeb/',
   duration: '#/koeb/varighed',
   travellers: '#/koeb/personer',
   details: '#/koeb/oplysninger',

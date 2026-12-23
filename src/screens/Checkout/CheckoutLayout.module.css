@@ -1,0 +1,69 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background-color: var(--surface-page);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+  padding: var(--padding-xl);
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg-xl);
+}
+
+/* 56 × 35 som i Figma (fast geometri). */
+.image {
+  flex-shrink: 0;
+  inline-size: 3.5rem;
+  block-size: 2.1875rem;
+  border-radius: var(--border-radius-xl);
+}
+
+.productText,
+.productTitle {
+  margin: 0;
+}
+
+.productText {
+  color: var(--text-caption);
+  font: var(--body-sm-medium);
+}
+
+.productTitle {
+  color: var(--text-heading);
+  font: var(--heading-h6);
+}
+
+.title {
+  margin: var(--spacing-md) 0 0;
+  color: var(--text-heading);
+  font: var(--heading-h6);
+}
+
+/* Overskriften får kun fokus fra koden og kan ikke betjenes, så den har ingen fokusramme. */
+.title:focus {
+  outline: none;
+}
+
+.footer {
+  position: sticky;
+  z-index: 2;
+  inset-block-end: 0;
+  padding: var(--spacing-xl);
+  border-block-start: var(--border-width-sm) solid var(--border-default);
+  background-color: var(--surface-page);
+  box-shadow: var(--elevation-top);
+}
