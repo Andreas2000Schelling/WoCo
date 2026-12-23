@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import discoverImage from '../../assets/cards/discover.png'
 import hopImage from '../../assets/cards/hop.png'
 import { AccessibilityCard } from '../../components/AccessibilityCard/AccessibilityCard'
@@ -9,7 +9,8 @@ import { IconButton } from '../../components/IconButton/IconButton'
 import type { Product } from '../../components/ProductSwitch/ProductSwitch'
 import { ReviewSummary } from '../../components/ReviewSummary/ReviewSummary'
 import { Testimonial } from '../../components/Testimonial/Testimonial'
-import type { Attraction, OpeningHours as Hours } from '../../data/attractions'
+import { TextDropdown } from '../../components/TextDropdown/TextDropdown'
+import type { Attraction } from '../../data/attractions'
 import { directionsUrl } from '../../data/directionsUrl'
 import { formatDistance } from '../../data/formatDistance'
 import { goBack, routes } from '../../routes'
@@ -20,6 +21,9 @@ const cards: { product: Product; name: string; image: string }[] = [
   { product: 'hop', name: 'Hop kort', image: hopImage },
   { product: 'discover', name: 'Discover kort', image: discoverImage },
 ]
+
+const hoursDisclaimer =
+  'Åbningstider kan variere, især på helligdage. Tjek attraktionens hjemmeside for aktuelle tider.'
 
 /* Linket til anmeldelserne, som man lander ved igen, når man går tilbage. */
 const reviewsLinkId = 'alle-anmeldelser'
@@ -55,7 +59,7 @@ type AttractionDetailProps = {
 
 /* "04 Attraktion" og "05 Attraktion" fra prototypen. */
 export function AttractionDetail({ attraction, needs, favorite, onFavoriteChange }: AttractionDetailProps) {
-  const { name, category, address, website, food, about, reviews } = attraction
+  const { name, category, openingHours, address, website, food, about, reviews } = attraction
   const titleRef = useRef<HTMLHeadingElement>(null)
 
   /* Tilbage fra anmeldelserne: land ved linket igen. Ellers en ny skærm: start øverst, og flyt fokus til overskriften, så skærmlæsere hører, hvor man er. */
@@ -98,7 +102,14 @@ export function AttractionDetail({ attraction, needs, favorite, onFavoriteChange
               <p className={styles.category}>{category}</p>
             </div>
             <ul className={styles.info}>
-              <OpeningHours hours={attraction.openingHours} />
+              <li>
+                <TextDropdown
+                  label="Åbningstider"
+                  icon="clock"
+                  rows={openingHours?.map(({ day, hours }) => ({ name: day, value: hours })) ?? 'Åbningstider mangler'}
+                  disclaimer={openingHours && hoursDisclaimer}
+                />
+              </li>
               <InfoRow icon="location" label="Adresse">
                 {address ?? 'Adresse mangler'}
               </InfoRow>
@@ -175,41 +186,6 @@ function InfoRow({ icon, label, children }: { icon: IconName; label: string; chi
         <span className="visually-hidden">{label}: </span>
         {children}
       </span>
-    </li>
-  )
-}
-
-/* Åbningstiderne foldes ud under rækken. */
-function OpeningHours({ hours }: { hours: Hours | null }) {
-  const id = useId()
-  const [expanded, setExpanded] = useState(false)
-  return (
-    <li>
-      <button
-        type="button"
-        className={`${styles.row} ${styles.hoursButton}`}
-        aria-expanded={expanded}
-        aria-controls={id}
-        onClick={() => setExpanded((value) => !value)}
-      >
-        <Icon name="clock" className={styles.rowIcon} />
-        Åbningstider
-        <Icon name={expanded ? 'chevron-up' : 'chevron-down'} />
-      </button>
-      <div id={id} hidden={!expanded} className={styles.hours}>
-        {hours ? (
-          <dl className={styles.week}>
-            {hours.map(({ day, hours: time }) => (
-              <div key={day} className={styles.day}>
-                <dt>{day}</dt>
-                <dd className={styles.time}>{time}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : (
-          'Åbningstider mangler'
-        )}
-      </div>
     </li>
   )
 }

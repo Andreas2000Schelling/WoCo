@@ -11,6 +11,14 @@
   line-height: normal;
 }
 
+/* Disclaimer: uden ikon, i fuld bredde og med mindre tekst og hjørner. */
+.note {
+  display: flex;
+  padding-inline-start: var(--spacing-lg);
+  border-radius: var(--border-radius-xxl);
+  font: var(--body-sm-semi-bold);
+}
+
 .success {
   background-color: var(--surface-success);
   color: var(--text-success);

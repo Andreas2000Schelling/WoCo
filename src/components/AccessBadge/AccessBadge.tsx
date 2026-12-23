@@ -16,11 +16,16 @@ type AccessBadgeProps = {
   className?: string
 }
 
+type StaticBadgeProps = AccessBadgeProps & {
+  /* Uden ikon og i fuld bredde, til en kort besked som disclaimeren i TextDropdown. */
+  note?: boolean
+}
+
 /* Statisk mærke på kort og attraktioner, f.eks. "Trinfri". Teksten bærer betydningen, ikke farven. */
-export function AccessBadge({ level, label, className }: AccessBadgeProps) {
+export function AccessBadge({ level, label, note = false, className }: StaticBadgeProps) {
   return (
-    <span className={[styles.badge, styles[level], className].filter(Boolean).join(' ')}>
-      <Icon name={levelIcon[level]} className={styles.icon} />
+    <span className={[styles.badge, note && styles.note, styles[level], className].filter(Boolean).join(' ')}>
+      {!note && <Icon name={levelIcon[level]} className={styles.icon} />}
       {label}
     </span>
   )
