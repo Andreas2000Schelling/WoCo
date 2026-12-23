@@ -17,7 +17,7 @@ type AccessBadgeProps = {
 }
 
 type StaticBadgeProps = AccessBadgeProps & {
-  /* Uden ikon og i fuld bredde, til en kort besked som disclaimeren i TextDropdown. */
+  /* Uden ikon og baggrund og i fuld bredde, til en kort besked som disclaimeren i TextDropdown. */
   note?: boolean
 }
 
