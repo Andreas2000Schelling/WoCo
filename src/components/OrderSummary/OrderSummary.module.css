@@ -1,0 +1,32 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.title {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h6);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+.label {
+  flex: 1;
+}

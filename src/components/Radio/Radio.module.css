@@ -1,0 +1,74 @@
+/* Cirklen er 32 px og prikken 16 px som i Figma. Rækken er 44 px, så den er let at ramme. */
+.radio {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  min-block-size: 2.75rem;
+  color: var(--text-heading);
+  font: var(--body-lg-medium);
+  cursor: pointer;
+}
+
+.circle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--border-radius-xxxxxxl);
+  box-shadow: 0 0 0 var(--border-width-sm) var(--border-input);
+  background-color: var(--surface-page);
+  transition: background-color 150ms ease;
+}
+
+.circle::after {
+  content: '';
+  inline-size: 50%;
+  block-size: 50%;
+  border-radius: inherit;
+  background-color: var(--surface-default);
+  opacity: 0;
+}
+
+:checked + .circle {
+  background-color: var(--surface-action);
+}
+
+:checked + .circle::after {
+  opacity: 1;
+}
+
+.label {
+  flex: 1;
+}
+
+@media (hover: hover) {
+  .radio:hover :not(:checked) + .circle {
+    box-shadow: 0 0 0 var(--border-width-sm) var(--border-action-hover);
+    background-color: var(--surface-action-hover-light);
+  }
+}
+
+.radio :focus-visible + .circle {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .circle {
+    border: var(--border-width-sm) solid CanvasText;
+  }
+
+  .circle::after {
+    background-color: Highlight;
+    forced-color-adjust: none;
+  }
+}

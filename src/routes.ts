@@ -9,6 +9,11 @@ export const routes = {
   favorites: '#/favoritter',
   menu: '#/menu',
   chooseCard: '#/vaelg-kort',
+  duration: '#/koeb/varighed',
+  travellers: '#/koeb/personer',
+  details: '#/koeb/oplysninger',
+  payment: '#/koeb/betaling',
+  receipt: '#/koeb/kvittering',
   attraction: (id: string) => `#/attraktion/${id}`,
   reviews: (id: string) => `#/attraktion/${id}/anmeldelser`,
 }
@@ -30,6 +35,11 @@ export function useRoute() {
 
 export function navigate(route: string) {
   window.location.hash = route
+}
+
+/* Skifter skærm uden at lægge den gamle i historikken, så tilbageknappen ikke fører dertil. */
+export function replaceRoute(route: string) {
+  window.location.replace(route)
 }
 
 /* Åbnes en skærm direkte fra et link, fører tilbageknappen til fallback i stedet for ud af appen. */

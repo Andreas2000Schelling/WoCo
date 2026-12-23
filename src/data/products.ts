@@ -6,6 +6,44 @@ export const products: Record<Product, { title: string; subtitle: string; total:
   hop: { title: 'HOP KORT', subtitle: 'Indre by + Hop-busser', total: '40+' },
 }
 
+export const currencies = ['DKK', 'EUR', 'GBP', 'USD'] as const
+export type Currency = (typeof currencies)[number]
+export type Price = Record<Currency, number>
+
+/* Aldersgrupperne på "Hvem skal med?", i den rækkefølge de vises. */
+export const travellerOptions = [
+  { type: 'adult', label: 'Voksen' },
+  { type: 'junior', label: 'Junior', age: '12 - 15 år' },
+  { type: 'child', label: 'Børn', age: '3 - 11 år' },
+] as const satisfies { type: string; label: string; age?: string }[]
+export type Traveller = (typeof travellerOptions)[number]['type']
+
+type DurationOffer = { hours: number; prices: Record<Traveller, Price> }
+
+const price = (DKK: number, EUR: number, GBP: number, USD: number): Price => ({ DKK, EUR, GBP, USD })
+
+/* Priserne fra copenhagencard.com/view/prices, hentet 23. december 2026. */
+export const durations: Record<Product, DurationOffer[]> = {
+  discover: [
+    { hours: 24, prices: { adult: price(599, 81, 68, 86), junior: price(399, 54, 45, 58), child: price(100, 14, 12, 15) } },
+    { hours: 48, prices: { adult: price(879, 118, 99, 126), junior: price(499, 67, 56, 72), child: price(140, 19, 16, 21) } },
+    { hours: 72, prices: { adult: price(1069, 143, 120, 154), junior: price(599, 81, 68, 86), child: price(180, 25, 21, 26) } },
+    { hours: 96, prices: { adult: price(1259, 169, 141, 181), junior: price(699, 94, 79, 101), child: price(220, 30, 25, 32) } },
+    { hours: 120, prices: { adult: price(1469, 197, 165, 211), junior: price(799, 107, 90, 115), child: price(260, 35, 30, 38) } },
+  ],
+  hop: [
+    { hours: 24, prices: { adult: price(600, 81, 68, 86), junior: price(400, 54, 45, 58), child: price(100, 14, 12, 15) } },
+    { hours: 48, prices: { adult: price(900, 121, 101, 129), junior: price(500, 67, 56, 72), child: price(140, 19, 16, 21) } },
+    { hours: 72, prices: { adult: price(1100, 148, 124, 158), junior: price(600, 81, 68, 86), child: price(180, 25, 21, 26) } },
+  ],
+}
+
+/* Den korteste varighed er den billigste og vises på "Vælg kort". */
+function fromPrice(product: Product) {
+  const { hours, prices } = durations[product][0]
+  return { price: `${prices.adult.DKK} DKK / EUR ${prices.adult.EUR}`, duration: `${hours}-timers kort` }
+}
+
 type ProductOffer = {
   product: Product
   name: string
@@ -15,7 +53,7 @@ type ProductOffer = {
   highlight?: string
 }
 
-/* Indholdet på "Vælg kort". Priser og fordele er prototypens demoindhold. */
+/* Indholdet på "Vælg kort". Fordelene er prototypens indhold. */
 export const productOffers: ProductOffer[] = [
   {
     product: 'discover',
@@ -25,8 +63,7 @@ export const productOffers: ProductOffer[] = [
       'Gratis entré til 80+ attraktioner',
       'Tilgængelig i 24, 48, 72, 96 eller 120 timer',
     ],
-    price: '589 DKK / EUR 79',
-    duration: '24-timers kort',
+    ...fromPrice('discover'),
     highlight: 'MEST VALGTE',
   },
   {
@@ -37,7 +74,6 @@ export const productOffers: ProductOffer[] = [
       'Gratis entré til 40+ attraktioner (Alle i byens centrum)',
       'Tilgængelig i 24, 48 og 72 timer',
     ],
-    price: '600 DKK / EUR 81',
-    duration: '24-timers kort',
+    ...fromPrice('hop'),
   },
 ]

@@ -1,0 +1,21 @@
+/* Knapperne er 44 px i stedet for Figmas 40 px som på de andre ikonknapper. */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* Fast bredde til to cifre, så knapperne ikke flytter sig. 2,5rem holder Figmas afstand ved ét ciffer. */
+.value {
+  min-inline-size: 2.5rem;
+  color: var(--text-heading);
+  font: var(--heading-h6);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.stepper .button[aria-disabled='true'] {
+  background-color: var(--foundation-white);
+  color: var(--icon-disabled);
+  cursor: not-allowed;
+}

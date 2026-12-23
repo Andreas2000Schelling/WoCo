@@ -1,0 +1,75 @@
+/* Banen er 64 × 32 med en 2 px kant udenom, og cirklen er 32 px som i Figma. */
+.switch {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-xl);
+  min-block-size: 2.75rem;
+  color: var(--text-action);
+  font: var(--body-md-semi-bold);
+  letter-spacing: var(--body-md-semi-bold-letter-spacing);
+  cursor: pointer;
+}
+
+.track {
+  flex-shrink: 0;
+  inline-size: 4rem;
+  block-size: 2rem;
+  margin-inline-end: var(--border-width-lg);
+  border-radius: var(--border-radius-xxxxxxl);
+  box-shadow: 0 0 0 var(--border-width-lg) var(--border-default);
+  background-color: var(--surface-page);
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.track::before {
+  content: '';
+  display: block;
+  inline-size: 50%;
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--surface-action);
+  transition:
+    transform 200ms var(--ease-in-out),
+    background-color 200ms ease;
+}
+
+:checked + .track {
+  background-color: var(--surface-default);
+}
+
+:checked + .track::before {
+  transform: translateX(100%);
+}
+
+@media (hover: hover) {
+  .switch:hover .track::before {
+    background-color: var(--surface-action-hover);
+  }
+}
+
+.switch :focus-visible + .track {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--spacing-sm);
+}
+
+/* Cirklen skifter plads uden at glide. Farverne må gerne tone. */
+@media (prefers-reduced-motion: reduce) {
+  .track::before {
+    transition: background-color 200ms ease;
+  }
+}
+
+@media (forced-colors: active) {
+  .track {
+    border: var(--border-width-sm) solid CanvasText;
+  }
+
+  .track::before {
+    background-color: Highlight;
+    forced-color-adjust: none;
+  }
+}

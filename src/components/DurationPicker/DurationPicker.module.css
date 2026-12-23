@@ -1,0 +1,97 @@
+/*
+ * Hvert tal har en lige bred plads (4,5rem, så store tal kan stå ved siden af hinanden).
+ * Alle tal er H2 (48 px) og gøres mindre med scale, så intet flytter sig, når valget skifter:
+ * 2/3 giver 32 px og 1/2 giver 24 px som i Figma.
+ */
+.picker {
+  --_cell: 4.5rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxxl);
+  min-inline-size: 0;
+}
+
+.label {
+  color: var(--text-heading);
+  font: var(--body-md-medium);
+  text-align: center;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tom plads i begge ender, så det første og det sidste tal også kan stå i midten. */
+.row::before,
+.row::after {
+  content: '';
+  flex: 0 0 calc(50% - var(--_cell) / 2);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--_cell);
+  /* "120" er bredere end pladsen og må gerne rage ud over den. */
+  min-inline-size: 0;
+  justify-content: center;
+  align-items: center;
+  scroll-snap-align: center;
+  cursor: pointer;
+}
+
+.number {
+  padding-inline: var(--padding-xs);
+  border-radius: var(--border-radius-xl);
+  color: var(--text-caption);
+  font: var(--heading-h2);
+  transition:
+    transform 200ms var(--ease-out),
+    color 200ms ease;
+}
+
+.option[data-distance='0'] .number {
+  color: var(--text-heading);
+}
+
+.option[data-distance='1'] .number {
+  transform: scale(calc(2 / 3));
+}
+
+.option[data-distance='2'] .number {
+  transform: scale(0.5);
+}
+
+/* Rækken klipper, så rammen ligger tæt på tallet. */
+.option :focus-visible + .number {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: calc(-1 * var(--border-width-lg));
+}
+
+@media (hover: hover) {
+  .option:hover .number {
+    color: var(--text-action-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .option[data-distance='0'] .number {
+    color: Highlight;
+  }
+}

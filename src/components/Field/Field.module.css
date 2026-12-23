@@ -1,0 +1,166 @@
+/*
+ * Field fra designsystemet. Kanten tegnes med box-shadow, så 1 og 1,5 px ikke flytter layoutet.
+ * Hjælpeknappen fylder 44 px, så feltet er lige så højt som i Figma (44 px).
+ */
+.field {
+  --_ring-width: var(--border-width-md);
+  --_ring-color: var(--border-default);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--border-radius-xxl);
+  box-shadow: inset 0 0 0 var(--_ring-width) var(--_ring-color);
+  background-color: var(--surface-page);
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.field:has(.input:focus),
+.field:has(.input:not(:placeholder-shown)) {
+  --_ring-width: var(--border-width-sm);
+  --_ring-color: var(--border-input);
+}
+
+.input {
+  flex: 1;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: var(--padding-md);
+  border: none;
+  border-radius: inherit;
+  background: none;
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+/* Fokus vises på hele feltet. */
+.input:focus {
+  outline: none;
+}
+
+.field:has(.input:focus-visible) {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: var(--border-width-sm);
+}
+
+/* Teksten i feltet. Den går på kanten, når feltet er i brug eller udfyldt. */
+.label {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--padding-md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  translate: 0 -50%;
+  color: var(--text-placeholder);
+  font: var(--body-md-medium);
+  pointer-events: none;
+  transition: inset-block-start 150ms var(--ease-out);
+}
+
+.input:focus ~ .label,
+.input:not(:placeholder-shown) ~ .label {
+  inset-block-start: 0;
+  inset-inline-start: var(--padding-sm);
+  padding-inline: var(--spacing-sm);
+  background-color: var(--surface-page);
+  font: var(--body-sm-regular);
+}
+
+.input:focus ~ .label .icon,
+.input:not(:placeholder-shown) ~ .label .icon {
+  display: none;
+}
+
+.help {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: var(--padding-md);
+  border: none;
+  border-radius: var(--border-radius-xxl);
+  background: none;
+  color: var(--icon-default);
+  cursor: pointer;
+}
+
+.help:focus-visible {
+  outline: var(--border-width-lg) solid var(--border-focus);
+  outline-offset: calc(-1 * var(--spacing-sm));
+}
+
+.message {
+  margin: var(--spacing-sm) 0 0;
+  padding-inline: var(--padding-md);
+  color: var(--text-caption);
+  font: var(--body-caption-regular);
+}
+
+.error {
+  color: var(--text-error);
+}
+
+@media (hover: hover) {
+  .field:hover:not(:has(.input:focus, :disabled)) {
+    --_ring-width: var(--border-width-sm);
+    --_ring-color: var(--border-action-hover);
+    background-color: var(--surface-action-hover-light);
+  }
+
+  .field:hover:not(:has(.input:focus, :disabled)) .label {
+    color: var(--text-action-hover);
+  }
+}
+
+/* Står efter de andre tilstande og er mindst lige så specifik, så fejlfarven altid vinder. */
+.field.invalid:has(.input, .label),
+.field.invalid:hover:not(:has(.input:focus, :disabled)) {
+  --_ring-width: var(--border-width-sm);
+  --_ring-color: var(--border-error);
+}
+
+.invalid .label,
+.invalid .input {
+  color: var(--text-error);
+}
+
+.invalid:has(.input:focus-visible) {
+  outline-color: var(--border-error);
+}
+
+@media (hover: hover) {
+  .field.invalid:hover:not(:has(.input:focus, :disabled)) {
+    background-color: var(--surface-error);
+  }
+
+  .field.invalid:hover:not(:has(.input:focus, :disabled)) .label {
+    color: var(--text-error);
+  }
+}
+
+.field:has(.input:disabled) {
+  --_ring-width: var(--border-width-sm);
+  --_ring-color: var(--border-disabled);
+  background-color: var(--surface-disabled);
+}
+
+.input:disabled,
+.input:disabled ~ .label,
+.input:disabled ~ .help {
+  color: var(--text-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field,
+  .label {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .field {
+    border: var(--border-width-sm) solid CanvasText;
+  }
+}
