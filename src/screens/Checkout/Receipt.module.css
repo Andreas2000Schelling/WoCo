@@ -1,0 +1,109 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxxl);
+  box-sizing: border-box;
+  min-block-size: 100dvh;
+  padding: var(--padding-xxxxxl) var(--padding-xl) var(--padding-xxxl);
+  background-color: var(--surface-page);
+}
+
+/* 288 × 210 som i Figma (fast geometri). Bliver mindre på smalle skærme. */
+.hero {
+  position: relative;
+  align-self: center;
+  inline-size: 100%;
+  max-inline-size: 18rem;
+  aspect-ratio: 288 / 210;
+  margin-block-end: var(--padding-xxxl);
+}
+
+/*
+ * Kortet er 238 × 150 og drejet 9,27° mod uret som i Figma.
+ * Hjørnerne (23 px i Figma) følger kortet på billedet, så baggrunden bag det ikke ses.
+ */
+.card {
+  position: absolute;
+  inset-block-start: 56%;
+  inset-inline-start: 49%;
+  inline-size: 82.7%;
+  border-radius: 9.7% / 15.4%;
+  transform: translate(-50%, -50%) rotate(-9.27deg);
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+}
+
+/* Figmas løse farver (#c2fffd, #ffe3c2, #dfffc2 og #ffc2c2) er erstattet af de nærmeste i paletten. */
+.blue {
+  fill: var(--blue-500);
+}
+
+.orange {
+  fill: var(--orange-100);
+}
+
+.green {
+  fill: var(--green-100);
+}
+
+.red {
+  fill: var(--red-200);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin: 0;
+  color: var(--text-body);
+  font: var(--body-lg-medium);
+}
+
+/* Overskriften får kun fokus fra koden og kan ikke betjenes, så den har ingen fokusramme. */
+.title:focus {
+  outline: none;
+}
+
+.cardName {
+  color: var(--text-action);
+  font: var(--heading-h5);
+}
+
+.mail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius-xxxl);
+  background-color: var(--surface-default);
+  text-align: center;
+}
+
+.mailIcon {
+  margin-block-end: var(--spacing-md);
+  color: var(--text-heading);
+}
+
+.mailTitle,
+.mailText {
+  margin: 0;
+}
+
+.mailTitle {
+  color: var(--text-heading);
+  font: var(--body-lg-medium);
+}
+
+.mailText {
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+/* Nederst på skærmen, når der er plads. */
+.explore {
+  margin-block-start: auto;
+}

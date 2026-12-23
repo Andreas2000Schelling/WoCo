@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react'
 import { productImages } from '../../data/products'
 import type { Product } from '../ProductSwitch/ProductSwitch'
-import { Icon } from '../Icon/Icon'
+import { BenefitList } from '../BenefitList/BenefitList'
 import styles from './ProductOption.module.css'
 
 type ProductOptionProps = {
@@ -35,7 +35,7 @@ export function ProductOption({
   return (
     <article
       aria-labelledby={titleId}
-      className={[styles.option, styles[product], className].filter(Boolean).join(' ')}
+      className={[styles.option, className].filter(Boolean).join(' ')}
     >
       {highlight && <p className={styles.highlight}>{highlight}</p>}
       <div className={styles.header}>
@@ -45,16 +45,7 @@ export function ProductOption({
         </h2>
       </div>
       <div className={styles.benefits}>
-        <ul className={styles.list}>
-          {benefits.map((benefit) => (
-            <li key={benefit} className={styles.benefit}>
-              <span className={styles.check} aria-hidden="true">
-                <Icon name="check" />
-              </span>
-              {benefit}
-            </li>
-          ))}
-        </ul>
+        <BenefitList product={product} benefits={benefits} />
         {link}
       </div>
       <div className={styles.purchase}>

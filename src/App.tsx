@@ -13,6 +13,7 @@ import { ChooseCard } from './screens/ChooseCard/ChooseCard'
 import { Details } from './screens/Checkout/Details'
 import { Duration } from './screens/Checkout/Duration'
 import { Payment } from './screens/Checkout/Payment'
+import { Receipt } from './screens/Checkout/Receipt'
 import { Travellers } from './screens/Checkout/Travellers'
 import { Favorites } from './screens/Favorites/Favorites'
 import { FilterForm } from './screens/Filters/FilterForm'
@@ -24,8 +25,9 @@ import { Search } from './screens/Search/Search'
 
 type Overlay = 'search' | 'filters'
 
-function findMissingStep(order: Order | null, route: string) {
+function findMissingStep(order: Order | null, purchased: Product | null, route: string) {
   if (!route.startsWith(routes.checkout)) return null
+  if (route === routes.receipt) return purchased ? null : routes.chooseCard
   if (!order) return routes.chooseCard
   const afterTravellers = route === routes.details || route === routes.payment
   if (afterTravellers && lineItems(order).length === 0) return routes.travellers
@@ -41,10 +43,12 @@ function App() {
   const [query, setQuery] = useState('')
   /* Ordren indeholder navn og email, så den bliver kun i hukommelsen og gemmes aldrig i browseren. */
   const [order, setOrder] = useState<Order | null>(null)
+  /* Det kort, der senest er købt, til kvitteringen. */
+  const [purchased, setPurchased] = useState<Product | null>(null)
   const [overlay, setOverlay] = useState<Overlay | null>(null)
 
   /* Mangler noget til trinnet, f.eks. efter genindlæsning, fører adressen til det trin, hvor det udfyldes. */
-  const missingStep = findMissingStep(order, route)
+  const missingStep = findMissingStep(order, purchased, route)
   useEffect(() => {
     if (missingStep) replaceRoute(missingStep)
   }, [missingStep])
@@ -60,7 +64,24 @@ function App() {
     if (route === routes.duration) return <Duration order={order} onChange={setOrder} />
     if (route === routes.travellers) return <Travellers order={order} onChange={setOrder} />
     if (route === routes.details) return <Details order={order} onChange={setOrder} />
-    if (route === routes.payment) return <Payment order={order} onChange={setOrder} />
+    if (route === routes.payment) {
+      return (
+        <Payment
+          order={order}
+          onChange={setOrder}
+          onPay={() => {
+            /* Adressen skifter først, så betalingstrinnet ikke når at mangle sin ordre. */
+            replaceRoute(routes.receipt)
+            setPurchased(order.product)
+            setOrder(null)
+          }}
+        />
+      )
+    }
+  }
+
+  if (route === routes.receipt && purchased) {
+    return <Receipt product={purchased} onExplore={() => setProduct(purchased)} />
   }
 
   if (route === routes.chooseCard || missingStep) {

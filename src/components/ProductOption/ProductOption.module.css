@@ -1,6 +1,5 @@
 /*
- * Option fra designsystemet. Figma bruger ubundne produktfarver til fluebenene
- * (#384936/#f9cab8 og #ccd0eb/#c95b42). Vi bruger de nærmeste tokens: Discover/500 med hvidt flueben og Hop/500 med Orange/500.
+ * Option fra designsystemet.
  * Kortbilledet er 85 × 54 og drejet 15° mod uret som i Figma (fast geometri).
  * Option er tegnet i Mobile-tilstand i Figma (navn 24 px, pris 20 px). Med Desktop-tokens svarer det til H5 og H6.
  */
@@ -11,16 +10,6 @@
   border: var(--border-width-sm) solid var(--border-default);
   border-radius: var(--border-radius-xxxl);
   background-color: var(--surface-default);
-}
-
-.discover {
-  --_check-bg: var(--discover-500);
-  --_check-fg: var(--icon-on-action);
-}
-
-.hop {
-  --_check-bg: var(--hop-500);
-  --_check-fg: var(--orange-500);
 }
 
 .highlight {
@@ -81,35 +70,6 @@
   border-end-start-radius: var(--border-radius-xxl);
   border-end-end-radius: var(--border-radius-xxl);
   background-color: var(--surface-page);
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xl);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.benefit {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-md-lg);
-  color: var(--text-body);
-  font: var(--body-md-medium);
-}
-
-.check {
-  display: inline-flex;
-  flex-shrink: 0;
-  border-radius: var(--border-radius-xxxxxxl);
-  background-color: var(--_check-bg);
-  color: var(--_check-fg);
-}
-
-.check svg {
-  transform: scale(0.7);
 }
 
 .purchase {

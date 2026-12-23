@@ -15,7 +15,8 @@ Mobil webapp i React, TypeScript og Vite, bygget fra en Figma-prototype.
 
 ## Beslutninger for v1
 
-- Købsflowet er ikke med. "Køb et CPH Card" og "DIT KORT" fører til Vælg kort, og dér stopper det. Det bygges senere.
+- Købsflowet er Vælg kort → Kort varighed → Hvem skal med? → Dine oplysninger → Betaling → Kvittering (`src/screens/Checkout/`). Det er en demo: der betales ikke, og navn og email må aldrig gemmes, sendes eller stå i adressen. Demo-linjerne på Dine oplysninger og Betaling skal blive stående.
+- Priserne er de officielle fra copenhagencard.com (hentet 23. december 2026) og står kun i `src/data/products.ts`. Børnekort koster penge, og der er højst 2 pr. voksen. Alle voucherkoder giver "Koden findes ikke".
 - Kortet er et rigtigt kort: MapLibre GL JS med kortbilleder fra OpenFreeMap (OpenStreetMap-data), ikke et skærmbillede. Kildeangivelsen "© OpenStreetMap" skal være synlig. Pins ligger på rigtige koordinater. Listevisningen er det tilgængelige alternativ til kortet.
 - Flowet er Forside → Behov onboarding → kort. Skærmen "Hvem er du?" udgår.
 - Knapper er pilleformede: `border-radius: var(--border-radius-xxxxxxl)` (999 px), som i prototypen.

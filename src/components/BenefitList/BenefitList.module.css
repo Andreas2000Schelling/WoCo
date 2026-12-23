@@ -1,0 +1,42 @@
+/*
+ * Figma bruger ubundne produktfarver til fluebenene (#384936/#f9cab8 og #ccd0eb/#c95b42).
+ * Vi bruger de nærmeste tokens: Discover/500 med hvidt flueben og Hop/500 med Orange/500.
+ */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.discover {
+  --_check-bg: var(--discover-500);
+  --_check-fg: var(--icon-on-action);
+}
+
+.hop {
+  --_check-bg: var(--hop-500);
+  --_check-fg: var(--orange-500);
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md-lg);
+  color: var(--text-body);
+  font: var(--body-md-medium);
+}
+
+.check {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: var(--border-radius-xxxxxxl);
+  background-color: var(--_check-bg);
+  color: var(--_check-fg);
+}
+
+.check svg {
+  transform: scale(0.7);
+}

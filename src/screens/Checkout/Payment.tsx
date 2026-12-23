@@ -8,7 +8,7 @@ import { Field } from '../../components/Field/Field'
 import { OrderSummary } from '../../components/OrderSummary/OrderSummary'
 import { Radio } from '../../components/Radio/Radio'
 import { formatPrice, lineItems, orderTotal, type Order, type PaymentMethod } from '../../data/order'
-import { navigate, routes } from '../../routes'
+import { routes } from '../../routes'
 import { CheckoutLayout } from './CheckoutLayout'
 import styles from './Payment.module.css'
 
@@ -31,10 +31,11 @@ const methods: { value: PaymentMethod; label: string; logos: ReactNode }[] = [
 type PaymentProps = {
   order: Order
   onChange: (order: Order) => void
+  onPay: () => void
 }
 
 /* "Betaling" fra prototypen. Det er en demo, så der bliver ikke bedt om kortoplysninger. */
-export function Payment({ order, onChange }: PaymentProps) {
+export function Payment({ order, onChange, onPay }: PaymentProps) {
   const [voucher, setVoucher] = useState('')
   const [voucherRejected, setVoucherRejected] = useState(false)
 
@@ -60,7 +61,7 @@ export function Payment({ order, onChange }: PaymentProps) {
             <span>Total</span>
             <span className={styles.amount}>{formatPrice(orderTotal(order), order.currency)}</span>
           </p>
-          <Button iconEnd="cart" onClick={() => navigate(routes.receipt)}>
+          <Button iconEnd="cart" onClick={onPay}>
             Til betaling
           </Button>
         </div>

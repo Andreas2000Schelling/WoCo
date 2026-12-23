@@ -3,7 +3,15 @@ import hopImage from '../assets/cards/hop.png'
 import type { Product } from '../components/ProductSwitch/ProductSwitch'
 
 /* Teksterne om de to kort. total er antallet af attraktioner i det rigtige kort, ikke i datasættet. */
-type ProductText = { title: string; subtitle: string; total: string; checkoutTitle: string; checkoutText: string }
+type ProductText = {
+  title: string
+  subtitle: string
+  total: string
+  checkoutTitle: string
+  checkoutText: string
+  receiptTitle: string
+  receiptBenefits: string[]
+}
 
 export const productImages: Record<Product, string> = { discover: discoverImage, hop: hopImage }
 
@@ -14,6 +22,12 @@ export const products: Record<Product, ProductText> = {
     total: '80+',
     checkoutTitle: 'Køb discover kort',
     checkoutText: '80+ attraktioner + fri offentlig transport',
+    receiptTitle: 'DISCOVER CARD',
+    receiptBenefits: [
+      'Gratis entré til 80+ attraktioner',
+      'Fri offentlig transport',
+      'Gratis transport til og fra lufthavnen',
+    ],
   },
   hop: {
     title: 'HOP KORT',
@@ -21,6 +35,8 @@ export const products: Record<Product, ProductText> = {
     total: '40+',
     checkoutTitle: 'Køb hop kort',
     checkoutText: '40+ attraktioner + Hop-busser',
+    receiptTitle: 'HOP CARD',
+    receiptBenefits: ['Gratis entré til 40+ attraktioner', 'Fri adgang til Hop On - Hop Off-busser'],
   },
 }
 
