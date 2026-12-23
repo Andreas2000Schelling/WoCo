@@ -105,7 +105,7 @@ export const attractions: Attraction[] = [
     address: 'Vesterbrogade 3, 1630 København V',
     website: 'tivoli.dk',
     food: 'Mad og drikke',
-    openingHours: null,
+    openingHours: week('11:00 - 22:00', '11:00 - 22:00', '11:00 - 22:00', '11:00 - 22:00', '11:00 - 23:00', '11:00 - 23:00', '11:00 - 22:00'),
     about: {
       title: 'Grundlagt i 1843',
       text: 'Tivoli er et overflødighedshorn af oplevelser, fra vilde forlystelser til gode middage og store koncerter, og et must for alle, der besøger København.',
@@ -191,7 +191,7 @@ export const attractions: Attraction[] = [
     address: 'Proviantpassagen 6',
     website: 'jewmus.dk',
     food: 'Café',
-    openingHours: null,
+    openingHours: week('Lukket', 'Lukket', '11:00 - 17:00', '11:00 - 17:00', '11:00 - 17:00', '11:00 - 17:00', '11:00 - 17:00'),
     about: {
       title: 'Dansk Jødisk Museum',
       /* Fra prototypens pop-up. Teksten på attraktionssiden er afbrudt midt i en sætning i Figma. */
