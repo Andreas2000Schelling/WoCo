@@ -66,3 +66,20 @@ export function formatPrice(amount: number, currency: Currency) {
   const number = wholeNumber.format(amount)
   return currency === 'DKK' ? `${number}\u00a0kr.` : `${currency}\u00a0${number}`
 }
+
+export type DetailField = 'name' | 'email' | 'emailRepeat'
+
+const normalizeEmail = (email: string) => email.trim().toLowerCase()
+
+/* Fejlene i "Dine oplysninger". Et felt uden fejl er ikke med. */
+export function detailErrors({ name, email, emailRepeat }: Order): Partial<Record<DetailField, string>> {
+  const errors: Partial<Record<DetailField, string>> = {}
+  if (!name.trim()) errors.name = 'Skriv dit fulde navn'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = 'Skriv en gyldig email, f.eks. navn@mail.dk'
+  if (!emailRepeat.trim()) errors.emailRepeat = 'Skriv din email igen'
+  else if (normalizeEmail(email) !== normalizeEmail(emailRepeat)) errors.emailRepeat = 'De to emails er ikke ens'
+  return errors
+}
+
+export const detailsComplete = (order: Order) =>
+  order.termsAccepted && Object.keys(detailErrors(order)).length === 0

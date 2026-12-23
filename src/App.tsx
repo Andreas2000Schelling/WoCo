@@ -3,14 +3,16 @@ import { Dialog } from './components/Dialog/Dialog'
 import type { Product } from './components/ProductSwitch/ProductSwitch'
 import { attractions } from './data/attractions'
 import { countFilters, matchesFilters, matchesQuery, needTags, noFilters } from './data/filters'
-import { newOrder, type Order } from './data/order'
+import { detailsComplete, lineItems, newOrder, type Order } from './data/order'
 import { useFavorites } from './data/useFavorites'
 import { useFilters } from './data/useFilters'
 import { navigate, replaceRoute, routes, useRoute } from './routes'
 import { AttractionDetail } from './screens/AttractionDetail/AttractionDetail'
 import { Attractions } from './screens/Attractions/Attractions'
 import { ChooseCard } from './screens/ChooseCard/ChooseCard'
+import { Details } from './screens/Checkout/Details'
 import { Duration } from './screens/Checkout/Duration'
+import { Payment } from './screens/Checkout/Payment'
 import { Travellers } from './screens/Checkout/Travellers'
 import { Favorites } from './screens/Favorites/Favorites'
 import { FilterForm } from './screens/Filters/FilterForm'
@@ -22,6 +24,15 @@ import { Search } from './screens/Search/Search'
 
 type Overlay = 'search' | 'filters'
 
+function findMissingStep(order: Order | null, route: string) {
+  if (!route.startsWith(routes.checkout)) return null
+  if (!order) return routes.chooseCard
+  const afterTravellers = route === routes.details || route === routes.payment
+  if (afterTravellers && lineItems(order).length === 0) return routes.travellers
+  if (route === routes.payment && !detailsComplete(order)) return routes.details
+  return null
+}
+
 function App() {
   const route = useRoute()
   const [product, setProduct] = useState<Product>('discover')
@@ -32,23 +43,27 @@ function App() {
   const [order, setOrder] = useState<Order | null>(null)
   const [overlay, setOverlay] = useState<Overlay | null>(null)
 
-  /* Et trin i købsflowet uden en ordre, f.eks. efter genindlæsning, fører til Vælg kort. */
-  const missingOrder = !order && route.startsWith(routes.checkout)
+  /* Mangler noget til trinnet, f.eks. efter genindlæsning, fører adressen til det trin, hvor det udfyldes. */
+  const missingStep = findMissingStep(order, route)
   useEffect(() => {
-    if (missingOrder) replaceRoute(routes.chooseCard)
-  }, [missingOrder])
+    if (missingStep) replaceRoute(missingStep)
+  }, [missingStep])
 
   /* Lukker kun den dialog, der beder om det, så Søgning kan lukke, mens Filtre åbner. */
   const close = (closing: Overlay) => setOverlay((current) => (current === closing ? null : current))
 
   if (route === '' || route === routes.home) return <FrontPage />
 
+  if (missingStep && order) return null
+
   if (order) {
     if (route === routes.duration) return <Duration order={order} onChange={setOrder} />
     if (route === routes.travellers) return <Travellers order={order} onChange={setOrder} />
+    if (route === routes.details) return <Details order={order} onChange={setOrder} />
+    if (route === routes.payment) return <Payment order={order} onChange={setOrder} />
   }
 
-  if (route === routes.chooseCard || missingOrder) {
+  if (route === routes.chooseCard || missingStep) {
     return (
       <ChooseCard
         onShowAttractions={setProduct}

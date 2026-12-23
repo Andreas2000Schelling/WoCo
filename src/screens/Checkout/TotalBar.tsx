@@ -5,11 +5,13 @@ import styles from './TotalBar.module.css'
 type TotalBarProps = {
   order: Order
   disabled?: boolean
-  onContinue: () => void
+  onContinue?: () => void
+  /* Med formId sender knappen formularen i stedet, så Enter i et felt også virker. */
+  formId?: string
 }
 
 /* Totalen og "Fortsæt" i bunden af de første tre trin. */
-export function TotalBar({ order, disabled, onContinue }: TotalBarProps) {
+export function TotalBar({ order, disabled, onContinue, formId }: TotalBarProps) {
   const total = orderTotal(order)
   return (
     <div className={styles.bar}>
@@ -19,7 +21,13 @@ export function TotalBar({ order, disabled, onContinue }: TotalBarProps) {
           {formatPrice(total, order.currency)}
         </span>
       </p>
-      <Button iconEnd="arrow" disabled={disabled} onClick={onContinue}>
+      <Button
+        iconEnd="arrow"
+        type={formId ? 'submit' : 'button'}
+        form={formId}
+        disabled={disabled}
+        onClick={onContinue}
+      >
         Fortsæt
       </Button>
     </div>

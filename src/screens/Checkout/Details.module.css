@@ -1,0 +1,17 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxxxl);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.note {
+  margin: 0;
+  color: var(--text-caption);
+  font: var(--body-sm-regular);
+}

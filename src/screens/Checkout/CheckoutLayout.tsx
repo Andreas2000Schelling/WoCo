@@ -19,6 +19,8 @@ type CheckoutLayoutProps = {
   closable?: boolean
   /* Bjælken i bunden, som bliver stående, når man ruller. */
   footer: ReactNode
+  /* En høj bjælke ville dække for meget på lave skærme. Dér ruller den med. */
+  tallFooter?: boolean
   children: ReactNode
 }
 
@@ -31,6 +33,7 @@ export function CheckoutLayout({
   backHref,
   closable = true,
   footer,
+  tallFooter = false,
   children,
 }: CheckoutLayoutProps) {
   const titleRef = useRef<HTMLHeadingElement>(null)
@@ -66,7 +69,7 @@ export function CheckoutLayout({
         </h1>
         {children}
       </main>
-      <div className={styles.footer}>{footer}</div>
+      <div className={[styles.footer, tallFooter && styles.tall].filter(Boolean).join(' ')}>{footer}</div>
     </div>
   )
 }

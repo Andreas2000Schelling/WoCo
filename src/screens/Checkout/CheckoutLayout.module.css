@@ -67,3 +67,9 @@
   background-color: var(--surface-page);
   box-shadow: var(--elevation-top);
 }
+
+@media (max-height: 45rem) {
+  .tall {
+    position: static;
+  }
+}

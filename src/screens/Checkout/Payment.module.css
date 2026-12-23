@@ -1,0 +1,64 @@
+.methods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.logos {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.voucher {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-block-start: var(--spacing-md);
+}
+
+.voucherTitle {
+  margin: 0;
+  color: var(--text-heading);
+  font: var(--heading-h6);
+}
+
+/* Fejlen vokser nedad under feltet, så knappen bliver ud for selve feltet. */
+.voucherRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+}
+
+.voucherField {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.note {
+  margin: 0;
+  color: var(--text-caption);
+  font: var(--body-sm-regular);
+}
+
+.checkout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding-block-start: var(--spacing-lg);
+  border-block-start: var(--border-width-md) solid var(--border-default);
+  color: var(--text-caption);
+  font: var(--body-lg-semi-bold);
+}
+
+.amount {
+  color: var(--text-action);
+  font: var(--heading-h5);
+}
